@@ -1,6 +1,6 @@
 == Overview ==
 
-This document describes the process for avCA Agent to submit a certificate request to the Certificate Authority and approve it immediately.
+This document describes the process for avCA Agent to submit a certificate request to the Certificate Authority, approve the request, and retrieve the issued certificate immediately.
 It assumes that the certificate request has been previously link:Generating-Certificate-Request[generated].
 
 == Issuing Certificate with PKCS #10 Request ==
