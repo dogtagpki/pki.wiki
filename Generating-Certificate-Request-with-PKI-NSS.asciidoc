@@ -88,7 +88,7 @@ $ pki nss-cert-request \
     --type crmf \
     --subject "CN=$HOSTNAME" \
     --ext /usr/share/pki/server/certs/sslserver.conf \
-    --transport kra_transport.crt \
+    --transport transport \
     --csr sslserver.csr
 ----
 
