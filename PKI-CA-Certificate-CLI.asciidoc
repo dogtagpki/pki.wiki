@@ -38,11 +38,15 @@ $ pki ca-cert-show <certificate ID>
 
 == Generating a Certificate Request ==
 
-To generate a certificate request, see link:Generating-Certificate-Request[Generating Certificate Request].
+See link:Generating-Certificate-Request[Generating Certificate Request].
 
 == Submitting a Certificate Request ==
 
-To submit a certificate request, See also link:Submitting-Certificate-Request[Submitting Certificate Request].
+See link:Submitting-Certificate-Request[Submitting Certificate Request].
+
+== Issuing a Certificate Request ==
+
+See link:Issuing-Certificates[Issuing Certificates].
 
 == Retrieving a Certificate ==
 
