@@ -1,6 +1,6 @@
 = Overview =
 
-The `pki nss-cert-request` command can be used to generate a PKCS #10 request. The request extensions can be defined in a file (e.g. link:https://github.com/dogtagpki/pki/blob/master/base/server/certs/sslserver.conf[/usr/share/pki/server/certs/sslserver.conf]).
+The `pki nss-cert-request` command can be used to generate a PKCS #10 or CRMF request. The request extensions can be defined in a file (e.g. link:https://github.com/dogtagpki/pki/blob/master/base/server/certs/sslserver.conf[/usr/share/pki/server/certs/sslserver.conf]).
 
 ----
 basicConstraints       = critical, CA:FALSE
@@ -28,7 +28,7 @@ $ pki nss-cert-request \
     --csr sslserver.csr
 ----
 
-By default it will create a new RSA key. The request will be stored in `sslserver.csr`.
+By default it will create a PKCS #10 request with a new RSA key. The request will be stored in `sslserver.csr`.
 
 **Availability:** Since PKI 10.9.
 
@@ -78,6 +78,21 @@ $ pki nss-cert-request \
 The `--subjectAltName` option will override the `subjectAltName` parameter in the extension configuration file.
 
 **Availability:** Since PKI 11.5.
+
+= Generating CRMF Request =
+
+To generate a CRMF request:
+
+----
+$ pki nss-cert-request \
+    --type crmf \
+    --subject "CN=$HOSTNAME" \
+    --ext /usr/share/pki/server/certs/sslserver.conf \
+    --transport kra_transport.crt \
+    --csr sslserver.csr
+----
+
+**Availability:** Since PKI 11.7.
 
 = See Also =
 
