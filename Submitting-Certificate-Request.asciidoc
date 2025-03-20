@@ -3,7 +3,8 @@
 This document describes the process to submit a certificate request to the Certificate Authority.
 It assumes that the certificate request has been previously link:Generating-Certificate-Request[generated].
 
-Note that the link:PKI-Client-CLI[PKI Client CLI] provides a simplified mechanism to generate and submit a CSR for client certificates. See link:Certificate-Profiles[Certificate Profiles].
+Note that the request still needs to be approved by a CA agent, then the certificate needs to be retrieved by the client.
+To submit the certificate request, approve the request, and immediately retrieve the certificate, see link:Issuing-Certificates[Issuing Certificates].
 
 == Submitting New Certificate Request ==
 
