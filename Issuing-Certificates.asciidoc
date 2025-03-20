@@ -1,6 +1,6 @@
 == Overview ==
 
-This document describes the process for a CA Agent to submit a certificate request to the Certificate Authority and approve it immediately.
+This document describes the process for avCA Agent to submit a certificate request to the Certificate Authority and approve it immediately.
 It assumes that the certificate request has been previously link:Generating-Certificate-Request[generated].
 
 == Issuing Certificate with PKCS #10 Request ==
@@ -13,6 +13,8 @@ $ pki \
     --csr-file testuser.csr
     --output-file testuser.crt
 ----
+
+**Availability:** Since PKI 11.6.
 
 == Issuing Certificate with CRMF Request ==
 
