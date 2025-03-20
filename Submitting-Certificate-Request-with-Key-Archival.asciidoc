@@ -72,3 +72,5 @@ Submitted certificate request
 ----
 
 See also link:Generating-Certificate-Request-with-PKI-NSS[Generating Certificate Request with PKI NSS].
+
+**Availability:** Since PKI 11.7.
