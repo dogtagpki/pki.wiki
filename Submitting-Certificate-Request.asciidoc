@@ -1,42 +1,51 @@
-= Overview =
+== Overview ==
 
 This document describes the process to submit a certificate request to the Certificate Authority.
 It assumes that the certificate request has been previously link:Generating-Certificate-Request[generated].
 
 Note that the link:PKI-Client-CLI[PKI Client CLI] provides a simplified mechanism to generate and submit a CSR for client certificates. See link:Certificate-Profiles[Certificate Profiles].
 
-= Simplified Procedure =
-
-== New Certificate Request ==
+== Submitting New Certificate Request ==
 
 To generate a new key, new CSR, and submit the CSR to the CA, execute the following command:
  
 ----
-$ pki \
-    client-cert-request \
+$ pki client-cert-request \
     --profile caDualCert \
     --type crmf \
-    --transport transport.pem \
+    --transport transport.crt \
      uid=testuser
 ----
 
-== Existing Certificate Request ==
+== Submitting Existing PKCS #10 Request ==
 
-Since PKI 10.3 an existing certificate request can be submitted with the following command: 
-
-----
-$ pki ca-cert-request-submit --profile <profile> --csr-file <CSR file>
-----
-
-For example:
+To submit an existing PKCS #10 request: 
 
 ----
-$ pki ca-cert-request-submit --profile caServerCert --csr-file sslserver.csr
+$ pki ca-cert-request-submit \
+    --profile caServerCert \
+    --csr-file sslserver.csr
 ----
 
-= Advanced Procedure =
+**Availability:** Since PKI 10.3.
 
-== Getting Request Template ==
+== Submitting Existing CRMF Request ==
+
+To submit an existing CRMF request:
+
+----
+$ pki ca-cert-request-submit \
+    --request-type crmf \
+    --csr-file testuser.csr \
+    --profile caUserCert \
+    --subject UID=testuser
+----
+
+**Availability:** Since PKI 11.7.
+
+== Submitting Certificate Request with XML Request ==
+
+=== Getting XML Request Template ===
 
 Download the request template into a file:
 
@@ -44,7 +53,7 @@ Download the request template into a file:
 $ pki ca-cert-request-profile-show <profile> --output request.xml
 ----
 
-== Populate Request Template ==
+=== Populate XML Request ===
 
 Edit the template and enter the requested information (e.g. CSR, subject DN):
 
@@ -85,7 +94,7 @@ hA==
 </CertEnrollmentRequest>
 ----
 
-== Submitting Certificate Request ==
+=== Submitting XML Request ===
 
 Submit the request with the following command:
 
