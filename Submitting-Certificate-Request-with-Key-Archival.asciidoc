@@ -1,31 +1,26 @@
-= Overview =
+== Overview ==
 
-This page describes the process to generate a certificate request and submit it with key archival.
-
-There are several ways to generate and submit the request:
-
-* using `CRMFPopClient`
-* using `pki client-cert-request`
+This page describes the process to generate and submit a CRMF request for key archival.
 
 The following certificate profiles support key archival:
 
 * `caUserCert`
 * `caECUserCert`
-* `caDualCert`
 * `caSigningUserCert`
+* `caDualCert`
 
-= Submitting Certificate Request with CRMFPopClient =
+== Generating and Submitting New CRMF Request with CRMFPopClient ==
 
 First, obtain KRA transport certificate (see link:Getting-KRA-Transport-Certificate[Getting KRA Transport Certificate]).
 
-Then submit the certificate request with the following command: 
+To generate and submit a new CRMF request: 
 
 ----
 $ CRMFPopClient \
     -d ~/.dogtag/nssdb \
     -p "" \
     -m pki.example.com:8080 \
-    -f caDualCert \
+    -f caUserCert \
     -n UID=testuser \
     -u testuser \
     -b kra_transport.crt
@@ -35,14 +30,15 @@ Request Status: pending
 Reason:
 ----
 
-= Submitting Certificate Request with PKI CLI =
+== Generating and Submitting New CRMF Request with pki client-cert-request ==
 
-Submit a certificate request with the following command: 
+To generate and submit a new CRMF request: 
 
 ----
-$ pki client-cert-request UID=testuser \
-    --profile caDualCert \
-    --type crmf
+$ pki client-cert-request \
+    --type crmf \
+    --profile caUserCert \
+    UID=testuser
 -----------------------------
 Submitted certificate request
 -----------------------------
@@ -55,3 +51,24 @@ Submitted certificate request
 By default it will download the transport certificate from the CA. To use a transport certificate stored in a local file, specify `--transport <filename>`. Either way, the transport certificate will be imported into the client’s NSS database.
 
 See also link:PKI-Client-CLI#CRMF_Request[requesting client certificate with CRMF request].
+
+== Submitting Existing CRMF Request with pki ca-cert-request-submit ==
+
+To submit an existing CRMF request: 
+
+----
+$ pki ca-cert-request-submit \
+    --request-type crmf \
+    --csr-file testuser.csr \
+    --profile caUserCert \
+    --subject UID=testuser
+-----------------------------
+Submitted certificate request
+-----------------------------
+  Request ID: 0x9f727c2f06ee07568c6e7eada5755d8a
+  Type: enrollment
+  Request Status: pending
+  Operation Result: success
+----
+
+See also link:Generating-Certificate-Request-with-PKI-NSS[Generating Certificate Request with PKI NSS].
