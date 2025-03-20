@@ -17,6 +17,7 @@ If key archival is not needed, a PKCS #10 request can be generated with the foll
 
 If key archival is needed, generate a CRMF request with KRA transport certificate (see link:Getting-KRA-Transport-Certificate[Getting KRA Transport Certificate]):
 
+* link:Generating-Certificate-Request-with-PKI-NSS[Generating Certificate Request with PKI NSS]
 * link:Generating-Certificate-Request-with-CRMFPopClient[Generating Certificate Request with CRMFPopClient]
 
 = See Also =
