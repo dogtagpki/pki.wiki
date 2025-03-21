@@ -1,0 +1,13 @@
+== CertificateRepository ==
+
+* link:https://github.com/dogtagpki/pki/blob/master/base/ca/src/main/java/com/netscape/cmscore/dbs/CertificateRepository.java#L1389[findCertRecordsInList()]
+* link:https://github.com/dogtagpki/pki/blob/master/base/ca/src/main/java/com/netscape/cmscore/dbs/CertificateRepository.java#L1443[findCertRecordsInList()]
+* link:https://github.com/dogtagpki/pki/blob/master/base/ca/src/main/java/com/netscape/cmscore/dbs/CertificateRepository.java#L1493[findCertRecordsInListRawJumpto()]
+
+== ActivityService ==
+
+* link:https://github.com/dogtagpki/pki/blob/master/base/tps/src/main/java/org/dogtagpki/server/tps/rest/v1/ActivityService.java#L146[retrieveActivitiesWithVLV()]
+
+== TokenService ==
+
+* link:https://github.com/dogtagpki/pki/blob/master/base/tps/src/main/java/org/dogtagpki/server/tps/rest/v1/TokenService.java#L345[retrieveTokensWithVLV()]
