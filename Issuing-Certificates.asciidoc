@@ -24,6 +24,7 @@ $ pki \
     ca-cert-issue \
     --request-type crmf \
     --profile caUserCert \
+    --subject UID=testuser \
     --csr-file testuser.csr \
     --output-file testuser.crt
 ----
