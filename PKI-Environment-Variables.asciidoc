@@ -102,6 +102,8 @@ SSL_DEFAULT_CIPHERS="false"
 
 * `PKISPAWN_STARTUP_TIMEOUT_SECONDS`: Server startup timeout during installation in seconds (default: `60`)
 
+See also link:https://www.freeipa.org/page/ARM.html[IPA - ARM].
+
 = PKI Server Runtime Configuration =
 
 * `PKI_SERVER_AUTO_ENABLE_SUBSYSTEMS`: Auto-enable subsystems (default: `true`)
