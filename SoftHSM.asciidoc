@@ -224,3 +224,5 @@ $ pki --token HSM -c Secret.HSM pkcs11-key-find
 * link:https://pagure.io/dogtagpki/issue/3087[Ticket #3087: SoftHSM support]
 * link:https://bugzilla.redhat.com/show_bug.cgi?id=1272423[Bug #1272423: Softhsm PKCS#11 module not visible to NSS becasue it is not in the search path]
 * link:https://bugzilla.redhat.com/show_bug.cgi?id=1625548[Bug #1625548: Make softhsm default directory usable for other applications]
+* link:https://github.com/vegardit/docker-softhsm2-pkcs11-proxy[docker-softhsm2-pkcs11-proxy]
+* link:https://p11-glue.github.io/p11-glue/p11-kit/manual/remoting.html[p11-kit Remoting/Forwarding]
