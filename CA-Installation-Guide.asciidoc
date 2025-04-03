@@ -9,8 +9,7 @@
 * link:Installing-CA-with-Random-Serial-Numbers[Installing CA with Random Serial Numbers]
 * link:Installing-CA-with-OpenSSL-CA-Certificate[Installing CA with OpenSSL CA Certificate]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-existing-keys-in-internal-token.adoc[Installing CA with Existing Keys in Internal Token]
-* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/
-.adoc[Installing CA with Existing Keys in HSM]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-existing-keys-in-hsm.adoc[Installing CA with Existing Keys in HSM]
 * link:Installing-CA-with-Existing-DS-Backend[Installing CA with Existing DS Backend]
 * link:Installing-CA-with-Existing-DS-Database[Installing CA with Existing DS Database]
 * link:Installing-Custom-CA[Installing Custom CA]
