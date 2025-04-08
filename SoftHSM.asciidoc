@@ -141,6 +141,16 @@ Alternatively:
 $ rm -rf /var/lib/softhsm/tokens/<token ID>
 ----
 
+= Remote Access =
+
+----
+$ dnf install -y p11-kit-server
+$ cat /usr/share/p11-kit/modules/p11-kit-client.module << EOF
+module: /usr/lib64/pkcs11/p11-kit-client.so
+remote: |ssh root@hsm.example.com p11-kit remote /usr/lib64/pkcs11/libsofthsm2.so
+EOF
+----
+
 = NSS Interoperability =
 
 To create NSS database:
