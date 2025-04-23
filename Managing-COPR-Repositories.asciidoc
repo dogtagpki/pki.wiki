@@ -76,15 +76,7 @@ $ copr edit-package-scm \
 
 = Building Packages =
 
-To build the packages:
-
-----
-$ copr build-package --name jss --nowait @pki/11.2
-$ copr build-package --name tomcatjss --nowait @pki/11.2
-$ copr build-package --name ldapjdk --nowait @pki/11.2
-$ copr build-package --name idm-console-framework --nowait @pki/11.2
-$ copr build-package --name pki --nowait @pki/11.2
-----
+See link:Building-Packages-in-COPR-Repository[Building Packages in COPR Repository].
 
 = Configuring GitHub Webhooks =
 
