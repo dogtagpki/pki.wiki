@@ -1,0 +1,10 @@
+= Building PKI Packages =
+
+To build PKI packages:
+
+----
+$ copr build-package --name jss --nowait @pki/master
+$ copr build-package --name ldapjdk --nowait @pki/master
+$ copr build-package --name pki --nowait @pki/master
+----
+
