@@ -2,6 +2,7 @@
 
 ----
 $ copr build-package --name replacer --nowait @pki/master
+$ copr build-package --name jaxb-api --nowait @pki/master
 $ copr build-package --name fasterxml-oss-parent --nowait @pki/master
 $ copr build-package --name jackson-parent --nowait @pki/master
 $ copr build-package --name jackson-bom --nowait @pki/master
