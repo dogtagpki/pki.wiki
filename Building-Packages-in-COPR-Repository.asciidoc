@@ -1,3 +1,11 @@
+= Building JBoss Packages =
+
+----
+$ copr build-package --name jboss-parent --nowait @pki/master
+$ copr build-package --name jboss-logging --nowait @pki/master
+$ copr build-package --name jboss-logging-tools --nowait @pki/master
+----
+
 = Building PKI Packages =
 
 To build PKI packages:
