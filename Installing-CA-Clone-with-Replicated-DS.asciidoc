@@ -98,7 +98,7 @@ $ pki-server ca-db-index-add
 $ pki-server ca-db-index-rebuild
 ----
 
-Create VLV indexes with the following commands:
+Optionally, create VLV indexes with the following commands:
 
 ----
 $ pki-server ca-db-vlv-add
