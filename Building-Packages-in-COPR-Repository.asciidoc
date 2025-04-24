@@ -1,8 +1,19 @@
+= Building Dependencies =
+
+----
+$ copr build-package --name apache-logging-parent --nowait @pki/master
+$ copr build-package --name jdeparser --nowait @pki/master
+$ copr build-package --name replacer --nowait @pki/master
+$ copr build-package --name jaxb-api --nowait @pki/master
+$ copr build-package --name jboss-parent --nowait @pki/master
+$ copr build-package --name jboss-logging --nowait @pki/master
+$ copr build-package --name jboss-logging-tools --nowait @pki/master
+$ copr build-package --name jboss-jaxrs-2.0-api --nowait @pki/master
+----
+
 = Building Jackson Packages =
 
 ----
-$ copr build-package --name replacer --nowait @pki/master
-$ copr build-package --name jaxb-api --nowait @pki/master
 $ copr build-package --name fasterxml-oss-parent --nowait @pki/master
 $ copr build-package --name jackson-parent --nowait @pki/master
 $ copr build-package --name jackson-bom --nowait @pki/master
@@ -16,12 +27,6 @@ $ copr build-package --name jackson-jaxrs-providers --nowait @pki/master
 = Building RESTEasy Packages =
 
 ----
-$ copr build-package --name apache-logging-parent --nowait @pki/master
-$ copr build-package --name jdeparser --nowait @pki/master
-$ copr build-package --name jboss-parent --nowait @pki/master
-$ copr build-package --name jboss-jaxrs-2.0-api --nowait @pki/master
-$ copr build-package --name jboss-logging --nowait @pki/master
-$ copr build-package --name jboss-logging-tools --nowait @pki/master
 $ copr build-package --name resteasy --nowait @pki/master
 ----
 
