@@ -1,40 +1,50 @@
+= Overview =
+
+This page describes the process to rebuild packages in a COPR repository (e.g. `@pki/master`).
+
+= Prerequisite =
+
+----
+$ dnf install -y copr-cli
+----
+
 = Building Dependencies =
 
 ----
-$ copr build-package --name apache-logging-parent --nowait @pki/master
-$ copr build-package --name jdeparser --nowait @pki/master
-$ copr build-package --name replacer --nowait @pki/master
-$ copr build-package --name jaxb-api --nowait @pki/master
-$ copr build-package --name jboss-parent --nowait @pki/master
-$ copr build-package --name jboss-logging --nowait @pki/master
-$ copr build-package --name jboss-logging-tools --nowait @pki/master
-$ copr build-package --name jboss-jaxrs-2.0-api --nowait @pki/master
+$ copr build-package --name apache-logging-parent @pki/master
+$ copr build-package --name jdeparser @pki/master
+$ copr build-package --name replacer @pki/master
+$ copr build-package --name jaxb-api @pki/master
+$ copr build-package --name jboss-parent @pki/master
+$ copr build-package --name jboss-logging @pki/master
+$ copr build-package --name jboss-logging-tools @pki/master
+$ copr build-package --name jboss-jaxrs-2.0-api @pki/master
 ----
 
 = Building Jackson Packages =
 
 ----
-$ copr build-package --name fasterxml-oss-parent --nowait @pki/master
-$ copr build-package --name jackson-parent --nowait @pki/master
-$ copr build-package --name jackson-bom --nowait @pki/master
-$ copr build-package --name jackson-annotations --nowait @pki/master
-$ copr build-package --name jackson-core --nowait @pki/master
-$ copr build-package --name jackson-databind --nowait @pki/master
-$ copr build-package --name jackson-modules-base --nowait @pki/master
-$ copr build-package --name jackson-jaxrs-providers --nowait @pki/master
+$ copr build-package --name fasterxml-oss-parent @pki/master
+$ copr build-package --name jackson-parent @pki/master
+$ copr build-package --name jackson-bom @pki/master
+$ copr build-package --name jackson-annotations @pki/master
+$ copr build-package --name jackson-core @pki/master
+$ copr build-package --name jackson-databind @pki/master
+$ copr build-package --name jackson-modules-base @pki/master
+$ copr build-package --name jackson-jaxrs-providers @pki/master
 ----
 
 = Building RESTEasy Packages =
 
 ----
-$ copr build-package --name resteasy --nowait @pki/master
+$ copr build-package --name resteasy @pki/master
 ----
 
 = Building PKI Packages =
 
 ----
-$ copr build-package --name jss --nowait @pki/master
-$ copr build-package --name ldapjdk --nowait @pki/master
-$ copr build-package --name pki --nowait @pki/master
+$ copr build-package --name jss @pki/master
+$ copr build-package --name ldapjdk @pki/master
+$ copr build-package --name pki @pki/master
 ----
 
