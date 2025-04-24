@@ -2,10 +2,23 @@
 
 This page describes the process to rebuild packages in a COPR repository (e.g. `@pki/master`).
 
-= Prerequisite =
+= Installing COPR CLI =
 
 ----
 $ dnf install -y copr-cli
+----
+
+= Configuring COPR Authentication =
+
+Obtain a link:https://copr.fedorainfracloud.org/api/[COPR API token] and store it in `~/.config/copr`:
+
+----
+[copr-cli]
+login = ...
+username = ...
+token = ...
+copr_url = https://copr.fedorainfracloud.org
+# expiration date: ...
 ----
 
 = Building Dependencies =
@@ -48,3 +61,6 @@ $ copr build-package --name ldapjdk @pki/master
 $ copr build-package --name pki @pki/master
 ----
 
+= See Also =
+
+* link:https://developer.fedoraproject.org/deployment/copr/copr-cli.html[COPR CLI]
