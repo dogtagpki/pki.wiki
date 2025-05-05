@@ -48,6 +48,8 @@ $ pki \
    --input-file kra-connector.json
 ----
 
+*Note:* Make sure the user executing the operation is a member of `Enterprise KRA Administrators`.
+
 = Setting up CA Subsystem User =
 
 == Setting up CA Subsystem User Locally ==
