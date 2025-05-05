@@ -1,0 +1,42 @@
+= Overview =
+
+This page describes the manual process to configure a KRA connector in CA after installation to support certificate enrollment with key archival.
+
+= Configuring KRA Connector =
+
+== Configuring KRA Connector Locally ==
+
+To configure KRA connector in the CA locally, execute the following commands:
+
+----
+$ pki-server ca-config-set ca.connector.KRA.enable true
+$ pki-server ca-config-set ca.connector.KRA.host kra.example.com
+$ pki-server ca-config-set ca.connector.KRA.local false
+$ pki-server ca-config-set ca.connector.KRA.nickName subsystem
+$ pki-server ca-config-set ca.connector.KRA.port 8443
+$ pki-server ca-config-set ca.connector.KRA.timeout 30
+$ pki-server ca-config-set ca.connector.KRA.uri /kra/agent/kra/connector
+$ pki-server ca-config-set ca.connector.KRA.transportCert <base64-encoded transport cert>
+----
+
+== Configuring KRA Connector Remotely ==
+
+To configure KRA connector in the CA remotely, prepare the following file (e.g. `kra-connector.json`):
+
+----
+{
+    "host": "kra.example.com",
+    "port": "8443",
+    "transportCert": "<base64-encoded transport cert>"
+}
+----
+
+Then execute the following command:
+
+----
+$ pki \
+   -U https://ca.example.com:8443 \
+   -n caadmin \
+   ca-kraconnector-add \
+   --input-file kra-connector.json
+----
