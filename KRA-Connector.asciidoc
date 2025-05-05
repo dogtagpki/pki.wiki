@@ -61,3 +61,7 @@ pki_kra_connector_port=%(pki_https_port)s
 * New optional parameter added to `pkidestroy --remove-kra-connector-vip` (default `false`)
 * If `--remove-kra-connector-vip` is `true`, read `kra.connector.host`, `kra.connector.port` from CS.cfg, and send those parameters in to the remove connector servlet.  This will remove the vip config.
 * Otherwise, send in `host`, `port` to the remove connector servlet.
+
+= See Also =
+
+* link:Setting-up-KRA-Connector[Setting up KRA Connector]
