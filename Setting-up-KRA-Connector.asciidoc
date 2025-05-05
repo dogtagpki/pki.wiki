@@ -83,5 +83,5 @@ $ pki \
     -n kraadmin \
     kra-user-membership-add \
     CA-ca.example.com-8443 \
-    Trusted Managers"
+    "Trusted Managers"
 ----
