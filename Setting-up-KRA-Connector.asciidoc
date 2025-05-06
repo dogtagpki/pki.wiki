@@ -17,7 +17,7 @@ To set up the CA subsystem user (e.g. `CA`) in KRA locally, execute the followin
 
 ----
 $ pki-server kra-user-add \
-    --full-name CA \
+    --full-name "CA" \
     --type agentType \
     --cert ca_subsystem.crt \
     CA
@@ -35,15 +35,15 @@ $ pki \
     -U https://kra.example.com:8443 \
     -n kraadmin \
     kra-user-add \
-    --fullName CA-ca.example.com-8443 \
+    --fullName "CA" \
     --type agentType \
     --cert-file ca_subsystem.crt \
-    CA-ca.example.com-8443
+    CA
 $ pki \
     -U https://kra.example.com:8443 \
     -n kraadmin \
     kra-user-membership-add \
-    CA-ca.example.com-8443 \
+    CA \
     "Trusted Managers"
 ----
 
