@@ -2,9 +2,13 @@
 
 This page describes the process to configure CA to publish CRLs to an OCSP responder.
 
-= Preparing OCSP Responder =
+This process consists of three steps:
 
-== Creating CA User ==
+* Setting up CA subsystem user in OCSP
+* Setting up CRL issuing point in OCSP
+* Configuring CRL publishing in CA
+
+= Creating CA Subsystem User in OCSP =
 
 Export the subsystem certificate from the CA:
 
@@ -20,7 +24,7 @@ $ pki-server ocsp-user-cert-add CA --cert subsystem.crt
 $ pki-server ocsp-group-member-add "Trusted Managers" CA
 ----
 
-== Creating CRL Issuing Point ==
+= Creating CRL Issuing Point in OCSP =
 
 Export the signing certificate chain from the CA:
 
@@ -35,7 +39,7 @@ Create a CRL issuing point in the OCSP with the CA signing certificate:
 $ pki-server ocsp-crl-issuingpoint-add --cert-chain ca_signing.p7
 ----
 
-= Configuring CRL Publishing =
+= Configuring CRL Publishing in CA =
 
 The CRL publishing configuration is stored in `/var/lib/pki/pki-tomcat/ca/conf/CS.cfg`.
 
