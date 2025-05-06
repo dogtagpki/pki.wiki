@@ -2,7 +2,7 @@
 
 This page describes the process to configure CA to publish CRLs to an OCSP responder.
 
-This process consists of three steps:
+The process consists of the following steps:
 
 * Setting up CA subsystem user in OCSP
 * Setting up CRL issuing point in OCSP
