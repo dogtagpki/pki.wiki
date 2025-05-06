@@ -8,7 +8,7 @@ This process consists of three steps:
 * Setting up CRL issuing point in OCSP
 * Configuring CRL publishing in CA
 
-= Creating CA Subsystem User in OCSP =
+= Setting up CA Subsystem User in OCSP =
 
 Export the subsystem certificate from the CA:
 
@@ -24,7 +24,7 @@ $ pki-server ocsp-user-cert-add CA --cert subsystem.crt
 $ pki-server ocsp-group-member-add "Trusted Managers" CA
 ----
 
-= Creating CRL Issuing Point in OCSP =
+= Setting up CRL Issuing Point in OCSP =
 
 Export the signing certificate chain from the CA:
 
