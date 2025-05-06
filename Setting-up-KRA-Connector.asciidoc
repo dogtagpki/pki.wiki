@@ -13,22 +13,22 @@ Each step can be done locally or remotely.
 
 == Setting up CA Subsystem User Locally ==
 
-To set up the CA subsystem user in KRA locally, execute the following commands:
+To set up the CA subsystem user (e.g. `CA`) in KRA locally, execute the following commands:
 
 ----
 $ pki-server kra-user-add \
-    --full-name CA-ca.example.com-8443 \
+    --full-name CA \
     --type agentType \
-    --cert ca-subsystem.crt \
-    CA-ca.example.com-8443
+    --cert ca_subsystem.crt \
+    CA
 $ pki-server kra-user-role-add \
-    CA-ca.example.com-8443 \
+    CA \
     "Trusted Managers"
 ----
 
 == Setting up CA Subsystem User Remotely ==
 
-To set up the CA subsystem user in KRA remotely, execute the following commands:
+To set up the CA subsystem user (e.g. `CA`) in KRA remotely, execute the following commands:
 
 ----
 $ pki \
@@ -37,7 +37,7 @@ $ pki \
     kra-user-add \
     --fullName CA-ca.example.com-8443 \
     --type agentType \
-    --cert-file ca-subsystem.crt \
+    --cert-file ca_subsystem.crt \
     CA-ca.example.com-8443
 $ pki \
     -U https://kra.example.com:8443 \
