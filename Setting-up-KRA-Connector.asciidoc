@@ -4,12 +4,50 @@ This page describes the manual process to set up a KRA connector after installin
 
 The process consists of two steps:
 
-* configuring KRA connector in CA
 * setting up CA subsystem user in KRA
+* configuring KRA connector in CA
 
 Each step can be done locally or remotely.
 
-= Configuring KRA Connector =
+= Setting up CA Subsystem User in KRA =
+
+== Setting up CA Subsystem User Locally ==
+
+To set up the CA subsystem user in KRA locally, execute the following commands:
+
+----
+$ pki-server kra-user-add \
+    --full-name CA-ca.example.com-8443 \
+    --type agentType \
+    --cert ca-subsystem.crt \
+    CA-ca.example.com-8443
+$ pki-server kra-user-role-add \
+    CA-ca.example.com-8443 \
+    "Trusted Managers"
+----
+
+== Setting up CA Subsystem User Remotely ==
+
+To set up the CA subsystem user in KRA remotely, execute the following commands:
+
+----
+$ pki \
+    -U https://kra.example.com:8443 \
+    -n kraadmin \
+    kra-user-add \
+    --fullName CA-ca.example.com-8443 \
+    --type agentType \
+    --cert-file ca-subsystem.crt \
+    CA-ca.example.com-8443
+$ pki \
+    -U https://kra.example.com:8443 \
+    -n kraadmin \
+    kra-user-membership-add \
+    CA-ca.example.com-8443 \
+    "Trusted Managers"
+----
+
+= Configuring KRA Connector in CA =
 
 == Configuring KRA Connector Locally ==
 
@@ -49,41 +87,3 @@ $ pki \
 ----
 
 *Note:* Make sure the user executing the operation is a member of `Enterprise KRA Administrators`.
-
-= Setting up CA Subsystem User =
-
-== Setting up CA Subsystem User Locally ==
-
-To set up the CA subsystem user in KRA locally, execute the following commands:
-
-----
-$ pki-server kra-user-add \
-    --full-name CA-ca.example.com-8443 \
-    --type agentType \
-    --cert ca-subsystem.crt \
-    CA-ca.example.com-8443
-$ pki-server kra-user-role-add \
-    CA-ca.example.com-8443 \
-    "Trusted Managers"
-----
-
-== Setting up CA Subsystem User Remotely ==
-
-To set up the CA subsystem user in KRA remotely, execute the following commands:
-
-----
-$ pki \
-    -U https://kra.example.com:8443 \
-    -n kraadmin \
-    kra-user-add \
-    --fullName CA-ca.example.com-8443 \
-    --type agentType \
-    --cert-file ca-subsystem.crt \
-    CA-ca.example.com-8443
-$ pki \
-    -U https://kra.example.com:8443 \
-    -n kraadmin \
-    kra-user-membership-add \
-    CA-ca.example.com-8443 \
-    "Trusted Managers"
-----
