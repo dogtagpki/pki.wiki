@@ -1,6 +1,6 @@
 = Overview =
 
-This page describes the process to set up a Token Management System (TMS) environment with CA, KRA (optional), TKS, and TPS.
+This page describes the process to set up a Token Management System (TMS) with standalone CA, KRA (optional), TKS, and TPS.
 
 The process consists of the following steps:
 
@@ -11,6 +11,13 @@ The process consists of the following steps:
 * Setting up TPS subsystem user in KRA (optional)
 * Setting up TPS subsystem user in TKS
 * Configuring TPS connector in TKS
+
+= Prerequisites =
+
+* Install standalone CA
+* Install standalone KRA (optional)
+* Install standalone TKS
+* Install standalone TPS
 
 = Configuring CA connector in TPS =
 
