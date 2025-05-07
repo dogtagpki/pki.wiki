@@ -1,0 +1,76 @@
+= Overview =
+
+This page describes the process to set up a Token Management System (TMS) environment with CA, KRA (optional), TKS, and TPS.
+
+The process consists of the following steps:
+
+* Configuring CA connector in TPS
+* Configuring KRA connector in TPS (optional)
+* Configuring TKS connector in TPS
+* Setting up TPS subsystem user in CA
+* Setting up TPS subsystem user in KRA (optional)
+* Setting up TPS subsystem user in TKS
+* Configuring TPS connector in TKS
+
+= Configuring CA connector in TPS =
+
+----
+$ pki-server tps-connector-add \
+    --type CA \
+    --url https://ca.example.com:8443 \
+    --nickname subsystem \
+    ca1
+----
+
+= Configuring TKS connector in TPS =
+
+----
+$ pki-server tps-connector-add \
+    --type TKS \
+    --url https://tks.example.com:8443 \
+    --nickname subsystem \
+    --keygen \
+    tks1
+----
+
+= Configuring KRA connector in TPS =
+
+----
+$ pki-server tps-connector-add \
+    --type KRA \
+    --url https://kra.example.com:8443 \
+    --nickname subsystem \
+    kra1
+----
+
+= Setting up TPS Subsystem User in CA =
+
+To set up the TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in CA, execute the following commands:
+
+----
+$ pki-server ca-user-add \
+    --full-name "TPS-tps.example.com-8443" \
+    --type agentType \
+    --cert tps_subsystem.crt \
+    TPS-tps.example.com-8443
+$ pki-server ca-user-role-add \
+    TPS-tps.example.com-8443 \
+    "Trusted Managers"
+----
+
+= Setting up TPS Subsystem User in KRA =
+
+To set up the TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in KRA, execute the following commands:
+
+----
+$ pki-server kra-user-add \
+    --full-name "TPS-tps.example.com-8443" \
+    --type agentType \
+    --cert tps_subsystem.crt \
+    TPS-tps.example.com-8443
+$ pki-server kra-user-role-add \
+    TPS-tps.example.com-8443 \
+    "Trusted Managers"
+----
+
+= Configuring TPS connector in TKS =
