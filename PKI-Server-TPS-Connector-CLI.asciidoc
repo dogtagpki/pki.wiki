@@ -3,6 +3,8 @@
 The `pki-server tps-connector-*` commands provide a way to manage connectors in TPS.
 These commands can only be executed by the system administrator.
 
+**Availability:** Since PKI 11.7.
+
 = Listing Connectors =
 
 ----
