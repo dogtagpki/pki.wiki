@@ -62,7 +62,10 @@ $ pki-server ca-user-add \
     TPS-tps.example.com-8443
 $ pki-server ca-user-role-add \
     TPS-tps.example.com-8443 \
-    "Trusted Managers"
+    "Certificate Manager Agents"
+$ pki-server ca-user-role-add \
+    TPS-tps.example.com-8443 \
+    "Subsystem Group"
 ----
 
 = Setting up TPS Subsystem User in KRA =
@@ -77,7 +80,23 @@ $ pki-server kra-user-add \
     TPS-tps.example.com-8443
 $ pki-server kra-user-role-add \
     TPS-tps.example.com-8443 \
-    "Trusted Managers"
+    "Data Recovery Manager Agents"
+----
+
+
+= Setting up TPS Subsystem User in TKS =
+
+To set up the TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in TKS, execute the following commands:
+
+----
+$ pki-server tks-user-add \
+    --full-name "TPS-tps.example.com-8443" \
+    --type agentType \
+    --cert tps_subsystem.crt \
+    TPS-tps.example.com-8443
+$ pki-server kra-user-role-add \
+    TPS-tps.example.com-8443 \
+    "Token Key Service Manager Agents"
 ----
 
 = Configuring TPS connector in TKS =
