@@ -121,3 +121,5 @@ $ pki-server kra-user-role-add \
 ----
 
 = Configuring TPS connector in TKS =
+
+T.B.A.
