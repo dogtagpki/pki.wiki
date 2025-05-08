@@ -192,7 +192,7 @@ By default the new certificate will be stored in `/var/lib/pki/<instance>/conf/c
 
 The following command can be used to import a certificate into the NSS database.
 
-**Note:** Prior to PKI 11.5 a copy of the certificate will be stored in the `CS.cfg` as well. In PKI 11.5 or later the certificate will no longer be stored in the `CS.cfg`.
+**Note:** Prior to PKI 11.5 a copy of the certificate will be stored in the `CS.cfg` as well. Since PKI 11.5 the certificate is no longer be stored in the `CS.cfg`.
 
 To import a certificate into internal NSS token:
 
@@ -205,6 +205,14 @@ By default it will import the certificate from `/var/lib/pki/<instance>/conf/cer
 To import the certificate into HSM, specify `--token <name>` option.
 
 By default it will import the certificate with the nickname specified in `CS.cfg` of the subsystem. If the subsystem does not exist yet, it will use the cert ID as the nickname. To change the nickname, specify `--nickname <nickname>` option.
+
+**Note:** Since PKI 11.7 the certificate ID parameter is optional so the command can be used to import non-system certificates into the server's NSS database.
+
+----
+$ pki-server cert-import \
+    --input <filename> \
+    --nickname <nickname>
+----
 
 = Exporting System Certificate =
 
