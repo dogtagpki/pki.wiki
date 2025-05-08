@@ -4,7 +4,7 @@ This page describes the manual process to set up a Token Management System (TMS)
 
 The process consists of the following steps:
 
-* Setting up transport certificate in TKS
+* Importing KRA transport certificate into TKS
 * Configuring CA connector in TPS
 * Configuring KRA connector in TPS (optional)
 * Configuring TKS connector in TPS
@@ -20,12 +20,22 @@ The process consists of the following steps:
 * Install standalone TKS
 * Install standalone TPS
 
-= Setting up Transport Certificate in TKS =
+= Importing KRA Transport Certificate into TKS =
+
+To import KRA transport certificate into TKS:
+
+----
+$ pki-server cert-import \
+    --input kra_transport.crt \
+    --nickname kra_transport
+----
+
+To configure TKS to use the certificate:
 
 ----
 $ pki-server tks-config-set \
     tks.drm_transport_cert_nickname \
-    transportCert-tps.example.com-8443
+    kra_transport
 ----
 
 = Configuring CA connector in TPS =
