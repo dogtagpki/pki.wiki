@@ -7,12 +7,9 @@ Optionally, KRA can be added if server-side key generation is required.
 The process consists of the following steps:
 
 * Importing KRA transport certificate into TKS (optional)
-* Adding TPS subsystem user in CA
-* Adding TPS subsystem user in KRA (optional)
-* Adding TPS subsystem user in TKS
-* Configuring CA connector in TPS
-* Configuring KRA connector in TPS (optional)
-* Configuring TKS connector in TPS
+* Setting up CA connector in TPS
+* Setting up KRA connector in TPS (optional)
+* Setting up TKS connector in TPS
 * Configuring TPS connector in TKS
 
 = Prerequisites =
@@ -40,9 +37,9 @@ $ pki-server tks-config-set \
     kra_transport
 ----
 
-= Adding TPS Subsystem User in CA =
+= Setting up CA connector in TPS =
 
-To add the TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in CA, execute the following commands:
+To add a TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in CA, execute the following commands:
 
 ----
 $ pki-server ca-user-add \
@@ -58,9 +55,19 @@ $ pki-server ca-user-role-add \
     "Subsystem Group"
 ----
 
-= Adding TPS Subsystem User in KRA =
+To add a CA connector (e.g. `ca1`) in TPS, execute the following command:
 
-To add the TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in KRA, execute the following commands:
+----
+$ pki-server tps-connector-add \
+    --type CA \
+    --url https://ca.example.com:8443 \
+    --nickname subsystem \
+    ca1
+----
+
+= Setting up KRA connector in TPS =
+
+To add a TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in KRA, execute the following commands:
 
 ----
 $ pki-server kra-user-add \
@@ -73,10 +80,19 @@ $ pki-server kra-user-role-add \
     "Data Recovery Manager Agents"
 ----
 
+To add a KRA connector (e.g. `kra1`) in TPS, execute the following command:
 
-= Adding TPS Subsystem User in TKS =
+----
+$ pki-server tps-connector-add \
+    --type KRA \
+    --url https://kra.example.com:8443 \
+    --nickname subsystem \
+    kra1
+----
 
-To add the TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in TKS, execute the following commands:
+= Setting up TKS connector in TPS =
+
+To add a TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in TKS, execute the following commands:
 
 ----
 $ pki-server tks-user-add \
@@ -89,17 +105,7 @@ $ pki-server kra-user-role-add \
     "Token Key Service Manager Agents"
 ----
 
-= Configuring CA connector in TPS =
-
-----
-$ pki-server tps-connector-add \
-    --type CA \
-    --url https://ca.example.com:8443 \
-    --nickname subsystem \
-    ca1
-----
-
-= Configuring TKS connector in TPS =
+To add a TKS connector (e.g. `tks1`) in TPS, execute the following command:
 
 ----
 $ pki-server tps-connector-add \
@@ -108,16 +114,6 @@ $ pki-server tps-connector-add \
     --nickname subsystem \
     --keygen \
     tks1
-----
-
-= Configuring KRA connector in TPS =
-
-----
-$ pki-server tps-connector-add \
-    --type KRA \
-    --url https://kra.example.com:8443 \
-    --nickname subsystem \
-    kra1
 ----
 
 = Configuring TPS connector in TKS =
