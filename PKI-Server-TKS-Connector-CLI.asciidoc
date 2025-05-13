@@ -1,0 +1,23 @@
+= Overview =
+
+The `pki-server tks-connector-*` commands provide a way to manage connectors in TKS.
+These commands can only be executed by the system administrator.
+
+**Availability:** Since PKI 11.7.
+
+= Listing Connectors =
+
+----
+$ pki-server tks-connector-find
+----
+
+= Adding TPS Connector =
+
+----
+$ pki-server tks-connector-add \
+    --url https://tps.example.com:8443 \
+    --nickname "TPS-tps.example.com-8443 sharedSecret" \
+    --uid TPS-tps.example.com-8443 \
+    0
+----
+
