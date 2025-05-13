@@ -119,6 +119,8 @@ $ pki-server tps-connector-add \
 
 = Setting up TPS connector in TKS =
 
+To add a TPS connector in TKS, execute the following command:
+
 ----
 $ pki \
     -U https://tks.example.com:8443 \
@@ -127,6 +129,8 @@ $ pki \
     --host tps.example.com \
     --port 8443
 ----
+
+To create a shared secret in TKS and export it, execute the following command:
 
 ----
 $ pki \
@@ -140,6 +144,8 @@ $ pki \
 
 = Importing Shared Secret into TPS =
 
+To import the shared secret into TKS, execute the following commands:
+
 ----
 $ cat shared-secret.json | pki \
     -d /var/lib/pki/pki-tomcat/conf/alias \
@@ -147,9 +153,6 @@ $ cat shared-secret.json | pki \
     nss-key-import \
     --wrapper subsystem \
     "TPS-tps.example.com-8443 sharedSecret"
-----
-
-----
 $ pki-server tps-config-set \
     conn.tks1.tksSharedSymKeyName \
     "TPS-tps.example.com-8443 sharedSecret"
