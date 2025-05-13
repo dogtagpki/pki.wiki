@@ -10,7 +10,8 @@ The process consists of the following steps:
 * Setting up CA connector in TPS
 * Setting up KRA connector in TPS (optional)
 * Setting up TKS connector in TPS
-* Configuring TPS connector in TKS
+* Setting up TPS connector in TKS
+* Importing shared secret into TPS
 
 = Prerequisites =
 
@@ -116,6 +117,40 @@ $ pki-server tps-connector-add \
     tks1
 ----
 
-= Configuring TPS connector in TKS =
+= Setting up TPS connector in TKS =
 
-T.B.A.
+----
+$ pki \
+    -U https://tks.example.com:8443 \
+    -n tps_subsystem \
+    tks-tpsconnector-add \
+    --host tps.example.com \
+    --port 8443
+----
+
+----
+$ pki \
+    -U https://tks.example.com:8443 \
+    -n tps_subsystem \
+    tks-key-create \
+    --output-format json \
+    0 \
+    > tee shared-secret.json
+----
+
+= Importing Shared Secret into TPS =
+
+----
+$ cat shared-secret.json | pki \
+    -d /var/lib/pki/pki-tomcat/conf/alias \
+    -f /var/lib/pki/pki-tomcat/conf/password.conf \
+    nss-key-import \
+    --wrapper subsystem \
+    "TPS-tps.example.com-8443 sharedSecret"
+----
+
+----
+$ pki-server tps-config-set \
+    conn.tks1.tksSharedSymKeyName \
+    "TPS-tps.example.com-8443 sharedSecret"
+----
