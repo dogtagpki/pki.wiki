@@ -134,6 +134,16 @@ $ pki \
     "TPS-tps.example.com-8443 sharedSecret"
 ----
 
+To add the TPS connector, execute the following command:
+
+----
+$ pki-server tks-connector-add \
+    --url https://tps.example.com:8443 \
+    --nickname "TPS-tps.example.com-8443 sharedSecret" \
+    --uid TPS-tps.example.com-8443 \
+    0
+----
+
 To export the shared secret, execute the following command:
 
 ----
@@ -144,16 +154,6 @@ $ pki \
     --wrapper-cert tps_subsystem.crt \
     --output shared-secret.json \
     "TPS-tps.example.com-8443 sharedSecret"
-----
-
-To add the TPS connector, execute the following command:
-
-----
-$ pki-server tks-connector-add \
-    --url https://tps.example.com:8443 \
-    --nickname "TPS-tps.example.com-8443 sharedSecret" \
-    --uid TPS-tps.example.com-8443 \
-    0
 ----
 
 == Setting up TPS connector remotely ==
