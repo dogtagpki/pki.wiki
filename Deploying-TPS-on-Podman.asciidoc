@@ -84,6 +84,10 @@ $ podman logs -f tps
 
 * link:Setting-up-TPS-Admin-User[Setting up TPS Admin User]
 
+= Setting up TPS Authentication =
+
+* link:Setting-up-TPS-Authentication[Setting up TPS Authentication]
+
 = Removing TPS Container =
 
 If the TPS container is no longer needed, it can be removed with the following command:
