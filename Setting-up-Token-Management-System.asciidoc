@@ -122,17 +122,7 @@ $ pki-server tps-connector-add \
 
 == Setting up TPS connector locally ==
 
-To add a TPS connector in TKS locally, execute the following command:
-
-----
-$ pki-server tks-connector-add \
-    --url https://tps.example.com:8443 \
-    --nickname "TPS-tps.example.com-8443 sharedSecret" \
-    --uid TPS-tps.example.com-8443 \
-    0
-----
-
-To create a shared secret, execute the following command:
+To create a shared secret in TKS locally, execute the following command:
 
 ----
 $ pki \
@@ -154,6 +144,16 @@ $ pki \
     --wrapper-cert tps_subsystem.crt \
     --output shared-secret.json \
     "TPS-tps.example.com-8443 sharedSecret"
+----
+
+To add the TPS connector, execute the following command:
+
+----
+$ pki-server tks-connector-add \
+    --url https://tps.example.com:8443 \
+    --nickname "TPS-tps.example.com-8443 sharedSecret" \
+    --uid TPS-tps.example.com-8443 \
+    0
 ----
 
 == Setting up TPS connector remotely ==
