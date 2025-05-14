@@ -1,6 +1,6 @@
 = Overview =
 
-This page describes the manual process to set up a Token Management System (TMS) with standalone CA, TKS, and TPS instances or their containers.
+This page describes the manual process to set up a Token Management System (TMS) with standalone CA, TKS, and TPS or their containers.
 
 Optionally, KRA can be added if server-side key generation is required.
 
@@ -16,10 +16,10 @@ The process consists of the following steps:
 
 = Prerequisites =
 
-* Install standalone CA instance or container
-* Install standalone KRA instance or container (optional)
-* Install standalone TKS instance or container
-* Install standalone TPS instance or container
+* Install standalone CA or its container
+* Install standalone KRA or its container (optional)
+* Install standalone TKS or its container
+* Install standalone TPS or its container
 
 = Importing KRA Transport Certificate into TKS =
 
