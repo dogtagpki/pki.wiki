@@ -83,10 +83,10 @@ Then execute the following command:
 
 ----
 $ pki \
-   -U https://ca.example.com:8443 \
-   -n caadmin \
-   ca-kraconnector-add \
-   --input-file kra-connector.json
+    -U https://ca.example.com:8443 \
+    -n caadmin \
+    ca-kraconnector-add \
+    --input-file kra-connector.json
 ----
 
 *Note:* Make sure the user executing the operation is a member of `Enterprise KRA Administrators`.
