@@ -1,13 +1,16 @@
 = Overview =
 
-This page describes the manual process to set up a KRA connector after installing CA and KRA to support certificate enrollment with key archival.
+This page describes the manual process to set up a KRA connector after installing standalone CA and KRA or their containers to support certificate enrollment with key archival.
 
 The process consists of the following steps:
 
 * Setting up CA subsystem user in KRA
 * Configuring KRA connector in CA
 
-Each step can be done locally or remotely.
+= Prerequisites =
+
+* Install standalone CA or its container
+* Install standalone KRA or its container
 
 = Setting up CA Subsystem User in KRA =
 
