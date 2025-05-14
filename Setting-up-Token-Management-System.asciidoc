@@ -12,6 +12,7 @@ The process consists of the following steps:
 * Setting up TKS connector in TPS
 * Setting up TPS connector in TKS
 * Importing shared secret into TPS
+* Setting up TPS authentication
 
 = Prerequisites =
 
@@ -139,7 +140,7 @@ $ pki \
     -f /var/lib/pki/pki-tomcat/conf/password.conf \
     nss-key-create \
     --key-type AES \
-    --key-size 256 \
+    --op-flags WRAP,UNWRAP,ENCRYPT,ENCRYPT \
     "TPS-tps.example.com-8443 sharedSecret"
 ----
 
@@ -196,3 +197,7 @@ $ pki-server tps-config-set \
     conn.tks1.tksSharedSymKeyName \
     "TPS-tps.example.com-8443 sharedSecret"
 ----
+
+= Setting up TPS Authentication =
+
+T.B.A.
