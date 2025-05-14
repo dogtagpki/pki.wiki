@@ -8,6 +8,7 @@ This page describes the process to set up a TPS admin user with PKI tools.
 $ pki-server tps-user-add \
     --full-name Administrator \
     --type adminType \
+    --tps-profiles "All Profiles" \
     tpsadmin
 ----
 
