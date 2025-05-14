@@ -1,0 +1,60 @@
+= Overview =
+
+This page describes the process to set up a subtree in DS to be used as TPS authentication database.
+TPS can use a new subtree or an existing one as long as it has the proper structure and permissions.
+
+= Creating Subtree =
+
+To create a new subtree, prepare an LDIF file that defines the base entry with the proper attributes.
+A sample base entry is available at link:https://github.com/dogtagpki/pki/blob/master/base/tps/auth/ds/create.ldif[/usr/share/pki/tps/auth/ds/create.ldif]:
+
+----
+dn: ou=people,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+ou: people
+aci: (target = "ldap:///ou=people,dc=example,dc=com")
+ (targetattr=objectClass||dc||ou||uid||cn||sn||givenName)
+ (version 3.0; acl "Allow anyone to read and search basic attributes"; allow (search, read) userdn = "ldap:///anyone";)
+aci: (target = "ldap:///ou=people,dc=example,dc=com")
+ (targetattr=*)
+ (version 3.0; acl "Allow anyone to read and search itself"; allow (search, read) userdn = "ldap:///self";)
+----
+
+To import the base entry, execute the following command:
+
+----
+$ ldapadd \
+    -H ldap://ds.example.com:3389 \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    -f /usr/share/pki/tps/auth/ds/create.ldif
+----
+
+= Adding Users =
+
+To add new users, prepare an LDIF file that defines the users with the proper attributes.
+Sample users are available at link:https://github.com/dogtagpki/pki/blob/master/base/tps/auth/ds/example.ldif[/usr/share/pki/tps/auth/ds/example.ldif]:
+
+----
+dn: uid=testuser,ou=people,dc=example,dc=com
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: testuser
+cn: Test User
+sn: User
+givenName: Test
+userPassword: Secret.123
+----
+
+To import the users, execute the following command:
+
+----
+$ ldapadd \
+    -H ldap://ds.example.com:3389 \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    -f /usr/share/pki/tps/auth/ds/example.ldif
+----
