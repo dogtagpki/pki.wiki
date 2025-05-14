@@ -1,7 +1,7 @@
 = Overview =
 
-This page describes the process to set up a subtree in DS to be used as TPS authentication database.
-TPS can use a new subtree or an existing one as long as it has the proper structure and permissions.
+This page describes the process to set up a subtree containing uses in DS to be used as the authentication database for TPS.
+The subtree can be new or existing as long as it has the proper structure and permissions.
 
 = Creating Subtree =
 
@@ -33,7 +33,7 @@ $ ldapadd \
 
 = Adding Users =
 
-To add new users, prepare an LDIF file that defines the users with the proper attributes.
+To add new users, prepare an LDIF file that defines the user entries with the proper attributes.
 Sample users are available at link:https://github.com/dogtagpki/pki/blob/master/base/tps/auth/ds/example.ldif[/usr/share/pki/tps/auth/ds/example.ldif]:
 
 ----
@@ -49,7 +49,7 @@ givenName: Test
 userPassword: Secret.123
 ----
 
-To import the users, execute the following command:
+To import the user entries, execute the following command:
 
 ----
 $ ldapadd \
