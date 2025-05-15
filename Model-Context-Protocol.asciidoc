@@ -1,5 +1,6 @@
 = See Also =
 
 * link:https://modelcontextprotocol.io/introduction[Model Context Protocol]
-* link:https://github.com/chrishayuk/mcp-cli[mcp-cli]
-* link:https://github.com/antonum/mcp-server-bash[mcp-server-bash]
+* link:https://github.com/chrishayuk/mcp-cli[chrishayuk/mcp-cli]
+* link:https://github.com/mark3labs/mcphost[mark3labs/mcphost]
+* link:https://github.com/antonum/mcp-server-bash[antonum/mcp-server-bash]
