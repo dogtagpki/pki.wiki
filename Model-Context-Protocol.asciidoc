@@ -4,4 +4,5 @@
 * link:https://github.com/chrishayuk/mcp-cli[chrishayuk/mcp-cli]
 * link:https://github.com/mark3labs/mcphost[mark3labs/mcphost]
 * link:https://github.com/antonum/mcp-server-bash[antonum/mcp-server-bash]
+* link:https://pypi.org/project/mcp/[MCP Python SDK]
 * link:https://dev.to/antonum/minimalistic-mcp-server-in-bash-script-10k5[Minimalistic MCP Server in bash script]
