@@ -56,7 +56,11 @@ To configure MCP CLI, edit the `server_config.json` in its source directory:
 }      
 ----
 
+**Note:** Make sure it points to MCP server's source directory.
+
 = Finding CA Users =
+
+To find CA users, run the following command in MCP CLI source directory:
 
 ----
 $ uv run mcp-cli cmd \
