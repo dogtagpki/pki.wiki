@@ -80,8 +80,8 @@ These users are currently active.
 
 * Some of the prerequisites are not available in Fedora.
 * There's no guarantee that the prompt will match the correct method in MCP server.
-* The MCP server uses `pki-server` CLI so it needs to run locally with the CA.
-* The MCP server uses STDIO transport so it needs to run locally with the MCP CLI.
+* The MCP server uses `pki-server` CLI so it only works with local CA.
+* The MCP server uses STDIO transport so it only works with local MCP CLI.
 * The MCP CLI only supports local Ollama.
 
 = See Also =
