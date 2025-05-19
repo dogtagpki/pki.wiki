@@ -76,7 +76,7 @@ The users in the CA subsystem are:
 These users are currently active.
 ----
 
-= Limitations =
+= Current Limitations =
 
 * Some of the prerequisites are not available in Fedora.
 * There's no guarantee that the prompt will match the correct method in MCP server.
