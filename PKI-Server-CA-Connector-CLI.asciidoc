@@ -10,3 +10,14 @@ These commands can only be executed by the system administrator.
 ----
 $ pki-server ca-connector-find
 ----
+
+= Adding KRA Connector =
+
+----
+$ pki-server ca-connector-add \
+    --url https://kra.example.com:8443 \
+    --nickname subsystem \
+    --transport-cert kra_transport.crt \
+    KRA
+----
+
