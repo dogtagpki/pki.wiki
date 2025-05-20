@@ -107,6 +107,9 @@ The test is disabled by default. To enable the test add a GitHub variable called
 = See Also =
 
 * link:https://modelcontextprotocol.io/introduction[Model Context Protocol]
+* link:https://www.youtube.com/watch?v=9rpziWRucuc[Using MCP to provide an LLM direct access to a Fedora Linux environment]
+* link:https://www.youtube.com/watch?v=pi4IixtFZhc[Using MCP to provide an LLM access to the filesystem on Fedora Linux]
+* link:https://www.youtube.com/watch?v=j-gE9TijEgA[Using MCP to provide an LLM direct access to Firefox on Fedora Linux]
 * link:https://github.com/chrishayuk/mcp-cli[chrishayuk/mcp-cli]
 * link:https://github.com/mark3labs/mcphost[mark3labs/mcphost]
 * link:https://github.com/antonum/mcp-server-bash[antonum/mcp-server-bash]
