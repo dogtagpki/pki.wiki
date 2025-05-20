@@ -97,7 +97,7 @@ The test is disabled by default. To enable the test add a GitHub variable called
 
 = Current Limitations =
 
-* Some of the prerequisites are not available in Fedora.
+* Some of the dependencies are not available in Fedora.
 * The MCP server uses `pki-server` CLI so it only works with local CA.
 * The MCP server uses STDIO transport so it only works with local MCP CLI.
 * The MCP CLI only supports local Ollama.
