@@ -90,7 +90,10 @@ These users are currently active.
 = Continuous Integration =
 
 The MCP server is automatically tested in CI:
-https://github.com/dogtagpki/pki/blob/master/.github/workflows/server-mcp-test.yml
+
+* link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/server-mcp-test.yml[.github/workflows/server-mcp-test.yml]
+
+The test is disabled by default. To enable the test add a GitHub variable called `MCP_TESTS_ENABLED` and set it to `true`.
 
 = Current Limitations =
 
