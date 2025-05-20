@@ -3,7 +3,24 @@
 This page describes the process to set up a subtree containing uses in DS to be used as the authentication database for TPS.
 The subtree can be new or existing as long as it has the proper structure and permissions.
 
-= Creating Subtree =
+= Configuring LDAP Connection =
+
+----
+$ pki-server tps-config-set \
+    auths.instance.ldap1.ldap.ldapconn.secureConn \
+    false
+$ pki-server tps-config-set \
+    auths.instance.ldap1.ldap.ldapconn.host \
+    ds.example.com
+$ pki-server tps-config-set \
+    auths.instance.ldap1.ldap.ldapconn.port \
+    3389
+$ pki-server tps-config-set \
+    auths.instance.ldap1.ldap.basedn \
+    ou=people,dc=example,dc=com
+----
+
+= Creating LDAP Subtree =
 
 To create a new subtree, prepare an LDIF file that defines the base entry with the proper attributes.
 A sample base entry is available at link:https://github.com/dogtagpki/pki/blob/master/base/tps/auth/ds/create.ldif[/usr/share/pki/tps/auth/ds/create.ldif]:
@@ -31,7 +48,7 @@ $ ldapadd \
     -f /usr/share/pki/tps/auth/ds/create.ldif
 ----
 
-= Adding Users =
+= Adding LDAP Users =
 
 To add new users, prepare an LDIF file that defines the user entries with the proper attributes.
 Sample users are available at link:https://github.com/dogtagpki/pki/blob/master/base/tps/auth/ds/example.ldif[/usr/share/pki/tps/auth/ds/example.ldif]:
