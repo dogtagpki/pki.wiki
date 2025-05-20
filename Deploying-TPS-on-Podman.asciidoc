@@ -23,7 +23,7 @@ Alternatively, use an existing network.
 
 = Preparing Certificates =
 
-To deploy the OCSP container, prepare the following files:
+To deploy the TPS container, prepare the following files:
 
 * `server.p12` which contains:
 ** `ca_signing` certificate (see link:Generating-CA-Signing-Certificate[Generating CA Signing Certificate])
