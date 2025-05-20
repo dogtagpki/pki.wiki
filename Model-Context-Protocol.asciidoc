@@ -14,6 +14,13 @@ Currently the MCP server is still a prototype so it's only available as a source
 * link:https://github.com/modelcontextprotocol/python-sdk[MCP Python SDK]
 * link:https://github.com/chrishayuk/mcp-cli[MCP CLI]
 
+= Installing Dependencies =
+
+----
+$ dnf install -y pip
+$ pip install uv
+----
+
 = Installing MCP Server =
 
 The MCP server can be used directly from its source directory at link:https://github.com/dogtagpki/pki/tree/master/base/server/mcp[`base/server/mcp`].
@@ -24,7 +31,7 @@ If necessary, the source directory can be copied into a different directory (e.g
 To install Ollama with LLama 3.2:
 
 ----
-$ curl -fsSL https://ollama.com/install.sh | docker exec -i pki sh
+$ curl -fsSL https://ollama.com/install.sh | sh
 $ ollama run llama3.2
 ----
 
