@@ -200,4 +200,4 @@ $ pki-server tps-config-set \
 
 = Setting up TPS Authentication =
 
-T.B.A.
+See link:Setting-up-TPS-Authentication[Setting up TPS Authentication].
