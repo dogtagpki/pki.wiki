@@ -63,7 +63,7 @@ To configure MCP CLI, edit the `server_config.json` in its source directory:
 }      
 ----
 
-**Note:** Make sure it points to MCP server's source directory.
+**Note:** Make sure the `--directory` parameter points to MCP server's source directory.
 
 = Finding CA Users =
 
