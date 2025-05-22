@@ -77,14 +77,10 @@ $ uv run mcp-cli cmd \
     --prompt "show me all users in CA subsystem"
 ...
 Processing request of type CallToolRequest
-Here is the answer to the user's question:
+Here is the list of users in the CA subsystem:
 
-The users in the CA subsystem are:
-
-* CA-pki.example.com-8443 (agentType)
-* caadmin (adminType)
-
-These users are currently active.
+* CA-pki.example.com-8443 (agent)
+* caadmin (admin)
 ----
 
 = Continuous Integration =
