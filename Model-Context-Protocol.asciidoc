@@ -95,6 +95,9 @@ The MCP server is automatically tested in CI:
 
 The test is disabled by default. To enable the test add a GitHub variable called `MCP_TESTS_ENABLED` and set it to `true`.
 
+See also link:https://github.com/dogtagpki/pki/actions/runs/15141169007/job/42565929240[the latest test execution].
+
+
 = Current Limitations =
 
 * Some of the dependencies are not available in Fedora.
