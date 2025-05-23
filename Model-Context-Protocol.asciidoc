@@ -45,7 +45,7 @@ $ git clone https://github.com/chrishayuk/mcp-cli.git
 
 = Configuring MCP CLI =
 
-To configure MCP CLI, edit the `server_config.json` in its source directory:
+To configure MCP CLI, open the `server_config.json` in its source directory and replace the content with the following:
 
 ----
 {
