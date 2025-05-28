@@ -4,7 +4,7 @@ This page describes the REST API v2 endpoints.
 
 WARNING: This feature is still under development. The API might still change. Do not use it in production.
 
-= General endpoints =
+= General Endpoints =
 [cols="4a,1a,2a,1a,2a,4a"]
 |===
 | Path | Method | Parameters | Return code | Mime | Input
@@ -52,23 +52,29 @@ curl --cacert ./ca_signing.crt   https://$HOSTNAME:8443/pki/v2/apps
 |===
 
 
-= Common endpoints =
+= Common Endpoints =
 
 * link:Common-REST-API-v2[Common REST API v2]
 
-= CA endpoints =
+= CA Endpoints =
 
 * link:CA-REST-API-v2[CA REST API v2]
 
-= KRA endpoints =
+= KRA Endpoints =
 
 * link:KRA-REST-API-v2[KRA REST API v2]
 
-
-= TPS endpoints =
+= TPS Endpoints =
 
 * link:TPS-REST-API-v2[TPS REST API v2]
 
+= ACME Endpoints =
+
+* link:ACME-REST-API[ACME REST API]
+
+= EST Endpoints =
+
+* link:EST-REST-API[EST REST API]
 
 = See Also =
 
