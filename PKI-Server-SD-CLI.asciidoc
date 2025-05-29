@@ -5,6 +5,8 @@ These commands can be used to fix security domain issues.
 
 = Creating Security Domain Database =
 
+To create the initial entries for link:Security-Domain-Database[security domain database] execute the following command:
+
 ----
 $ pki-server sd-create
 ----
@@ -30,3 +32,7 @@ $ pki-server sd-subsystem-add \
 ----
 $ pki-server sd-subsystem-del "CA pki.example.com 8443"
 ----
+
+= See Also =
+
+* link:Security-Domain[Security Domain]
