@@ -1,11 +1,11 @@
 = Overview =
 
-The `pki-server sd-*` commands provide a way to manage security domain database directly without a running PKI server.
+The `pki-server sd-*` commands provide a way to manage link:Security-Domain-Database[security domain database] directly without a running PKI server.
 These commands can be used to fix security domain issues.
 
 = Creating Security Domain Database =
 
-To create the initial entries for link:Security-Domain-Database[security domain database] execute the following command:
+To create an empty security domain database:
 
 ----
 $ pki-server sd-create
@@ -13,11 +13,15 @@ $ pki-server sd-create
 
 = Listing Subsystems in Security Domain =
 
+To list the subsystems in the security domain:
+
 ----
 $ pki-server sd-subsystem-find
 ----
 
 = Adding Subsystem into Security Domain =
+
+To add a subsystem into the security domain:
 
 ----
 $ pki-server sd-subsystem-add \
@@ -28,6 +32,8 @@ $ pki-server sd-subsystem-add \
 ----
 
 = Removing Subsystem from Security Domain =
+
+To remove a subsystem from the security domain:
 
 ----
 $ pki-server sd-subsystem-del "CA pki.example.com 8443"
