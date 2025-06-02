@@ -15,5 +15,5 @@
 = See Also =
 
 * link:Displaying-Certificate-Info[Displaying Certificate Info]
-* link:https://openssl-ca.readthedocs.io/en/latest/[OpenSSL CA]
+* link:OpenSSL-CA[OpenSSL CA]
 * link:https://www.ejbca.org/[EJBCA]
