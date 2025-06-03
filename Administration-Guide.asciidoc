@@ -26,7 +26,7 @@
 * link:Renewing-System-Certificates[Renewing System Certificates]
 * link:Renewing-Admin-Certificate[Renewing Admin Certificate]
 * link:Renewing-System-User-Certificate[Renewing System User Certificate]
-* link:https://github.com/dogtagpki/pki/blob/master/docs/admin/Offline_System_Certificate_Renewal.md[Offline System Certificate Renewal]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/admin/offline-system-certificate-renewal.adoc[Offline System Certificate Renewal]
 * link:Certificate-Revocation-Checking[Certificate Revocation Checking]
 
 = Internal Database =
