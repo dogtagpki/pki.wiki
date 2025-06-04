@@ -5,7 +5,7 @@ It assumes that the DS database has been installed as described in link:DS-Insta
 
 *Availability:* Since PKI 11.5
 
-= Configuring Connection to OCSP Database =
+= Configuring OCSP Database Connection =
 
 ```
 $ pki-server ocsp-db-config-mod \
