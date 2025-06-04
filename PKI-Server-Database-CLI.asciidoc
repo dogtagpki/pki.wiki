@@ -23,7 +23,7 @@ Upgrade complete
 
 The pki-server db-schema-upgrade is a tool to upgrade PKI server LDAP schema. Currently the upgrade includes:
 
-* re-applying link:https://github.com/dogtagpki/pki/blob/master/base/server/share/conf/schema.ldif[/usr/share/pki/server/conf/schema.ldif]
+* re-applying link:https://github.com/dogtagpki/pki/blob/master/base/server/database/ds/schema.ldif[/usr/share/pki/server/conf/schema.ldif]
 
 See link:https://github.com/dogtagpki/pki/blob/master/base/server/python/pki/server/cli/db.py[db.py] for details.
 
