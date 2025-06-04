@@ -76,7 +76,6 @@ $ podman logs -f tks
 
 * link:Deploying-DS-on-Podman[Deploying DS on Podman]
 * link:Setting-up-TKS-Database[Setting up TKS Database]
-* link:Setting-up-TKS-Database-User[Setting up TKS Database User] (optional)
 
 = Setting up TKS Admin User =
 
@@ -89,3 +88,7 @@ If the TKS container is no longer needed, it can be removed with the following c
 ----
 $ podman rm -f tks
 ----
+
+= See Also =
+
+* link:Setting-up-TKS-Database-User[Setting up TKS Database User]
