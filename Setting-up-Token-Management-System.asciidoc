@@ -41,19 +41,19 @@ $ pki-server tks-config-set \
 
 = Setting up CA connector in TPS =
 
-To add a TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in CA, execute the following commands:
+To add a TPS subsystem user (e.g. `TPS`) in CA, execute the following commands:
 
 ----
 $ pki-server ca-user-add \
-    --full-name "TPS-tps.example.com-8443" \
+    --full-name TPS \
     --type agentType \
     --cert tps_subsystem.crt \
-    TPS-tps.example.com-8443
+    TPS
 $ pki-server ca-user-role-add \
-    TPS-tps.example.com-8443 \
+    TPS \
     "Certificate Manager Agents"
 $ pki-server ca-user-role-add \
-    TPS-tps.example.com-8443 \
+    TPS \
     "Subsystem Group"
 ----
 
@@ -69,16 +69,16 @@ $ pki-server tps-connector-add \
 
 = Setting up KRA connector in TPS =
 
-To add a TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in KRA, execute the following commands:
+To add a TPS subsystem user (e.g. `TPS`) in KRA, execute the following commands:
 
 ----
 $ pki-server kra-user-add \
-    --full-name "TPS-tps.example.com-8443" \
+    --full-name TPS \
     --type agentType \
     --cert tps_subsystem.crt \
-    TPS-tps.example.com-8443
+    TPS
 $ pki-server kra-user-role-add \
-    TPS-tps.example.com-8443 \
+    TPS \
     "Data Recovery Manager Agents"
 ----
 
@@ -94,16 +94,16 @@ $ pki-server tps-connector-add \
 
 = Setting up TKS connector in TPS =
 
-To add a TPS subsystem user (e.g. `TPS-tps.example.com-8443`) in TKS, execute the following commands:
+To add a TPS subsystem user (e.g. `TPS`) in TKS, execute the following commands:
 
 ----
 $ pki-server tks-user-add \
-    --full-name "TPS-tps.example.com-8443" \
+    --full-name TPS \
     --type agentType \
     --cert tps_subsystem.crt \
-    TPS-tps.example.com-8443
+    TPS
 $ pki-server kra-user-role-add \
-    TPS-tps.example.com-8443 \
+    TPS \
     "Token Key Service Manager Agents"
 ----
 
@@ -122,7 +122,7 @@ $ pki-server tps-connector-add \
 
 == Setting up TPS connector locally ==
 
-To create a shared secret in TKS locally, execute the following command:
+To create a shared secret (e.g. `TPS sharedSecret`) in TKS locally, execute the following command:
 
 ----
 $ pki \
@@ -131,7 +131,7 @@ $ pki \
     nss-key-create \
     --key-type AES \
     --op-flags WRAP,UNWRAP,ENCRYPT,ENCRYPT \
-    "TPS-tps.example.com-8443 sharedSecret"
+    "TPS sharedSecret"
 ----
 
 To add the TPS connector, execute the following command:
@@ -139,8 +139,8 @@ To add the TPS connector, execute the following command:
 ----
 $ pki-server tks-connector-add \
     --url https://tps.example.com:8443 \
-    --nickname "TPS-tps.example.com-8443 sharedSecret" \
-    --uid TPS-tps.example.com-8443 \
+    --nickname "TPS sharedSecret" \
+    --uid TPS \
     0
 ----
 
@@ -153,7 +153,7 @@ $ pki \
     nss-key-export \
     --wrapper-cert tps_subsystem.crt \
     --output shared-secret.json \
-    "TPS-tps.example.com-8443 sharedSecret"
+    "TPS sharedSecret"
 ----
 
 == Setting up TPS connector remotely ==
@@ -192,10 +192,10 @@ $ pki \
     nss-key-import \
     --input shared-secret.json \
     --wrapper subsystem \
-    "TPS-tps.example.com-8443 sharedSecret"
+    "TPS sharedSecret"
 $ pki-server tps-config-set \
     conn.tks1.tksSharedSymKeyName \
-    "TPS-tps.example.com-8443 sharedSecret"
+    "TPS sharedSecret"
 ----
 
 = Setting up TPS Authentication =
