@@ -76,7 +76,6 @@ $ podman logs -f tps
 
 * link:Deploying-DS-on-Podman[Deploying DS on Podman]
 * link:Setting-up-TPS-Database[Setting up TPS Database]
-* link:Setting-up-TPS-Database-User[Setting up TPS Database User] (optional)
 
 = Setting up TPS Admin User =
 
@@ -93,3 +92,7 @@ If the TPS container is no longer needed, it can be removed with the following c
 ----
 $ podman rm -f tps
 ----
+
+= See Also =
+
+* link:Setting-up-TPS-Database-User[Setting up TPS Database User]
