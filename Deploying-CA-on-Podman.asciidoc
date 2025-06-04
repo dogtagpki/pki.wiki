@@ -81,7 +81,6 @@ $ podman logs -f ca
 
 * link:Deploying-DS-on-Podman[Deploying DS on Podman]
 * link:Setting-up-CA-Database[Setting up CA Database]
-* link:Setting-up-CA-Database-User[Setting up CA Database User] (optional)
 
 = Accessing CA Service =
 
@@ -140,4 +139,6 @@ $ podman rm -f ca
 
 = See Also =
 
+* link:Setting-up-CA-Database-User[Setting up CA Database User]
+* link:Setting-up-KRA-Connector[Setting up KRA Connector]
 * link:Deploying-CA-Container-as-Systemd-Service[Deploying CA Container as Systemd Service]
