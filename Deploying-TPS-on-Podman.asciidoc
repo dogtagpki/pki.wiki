@@ -94,3 +94,4 @@ $ podman rm -f tps
 = See Also =
 
 * link:Setting-up-TPS-Database-User[Setting up TPS Database User]
+* link:Setting-up-Token-Management-System[Setting up Token Management System]
