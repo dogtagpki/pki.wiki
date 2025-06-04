@@ -70,7 +70,6 @@ $ podman logs -f kra
 
 * link:Deploying-DS-on-Podman[Deploying DS on Podman]
 * link:Setting-up-KRA-Database[Setting up KRA Database]
-* link:Setting-up-KRA-Database-User[Setting up KRA Database User] (optional)
 
 = Setting up KRA Admin User =
 
@@ -83,3 +82,8 @@ If the KRA container is no longer needed, it can be removed with the following c
 ----
 $ podman rm -f kra
 ----
+
+= See Also =
+
+* link:Setting-up-KRA-Database-User[Setting up KRA Database User]
+* link:Setting-up-KRA-Connector[Setting up KRA Connector]
