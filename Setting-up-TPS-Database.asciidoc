@@ -5,6 +5,18 @@ It assumes that the DS database has been installed as described in link:DS-Insta
 
 *Availability:* Since PKI 11.5
 
+= Configuring TPS Database Connection =
+
+```
+$ pki-server tps-db-config-mod \
+    --secure false \
+    --hostname ds.example.com \
+    --port 389
+$ pki-server password-set \
+    --password Secret.123 \
+    internaldb
+```
+
 = Initializing TPS Database =
 
 ----
