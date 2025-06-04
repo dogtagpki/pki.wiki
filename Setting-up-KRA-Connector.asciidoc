@@ -36,7 +36,7 @@ To set up the CA subsystem user (e.g. `CA`) in KRA remotely, execute the followi
 ----
 $ pki \
     -U https://kra.example.com:8443 \
-    -n kraadmin \
+    -n admin \
     kra-user-add \
     --fullName "CA" \
     --type agentType \
@@ -44,7 +44,7 @@ $ pki \
     CA
 $ pki \
     -U https://kra.example.com:8443 \
-    -n kraadmin \
+    -n admin \
     kra-user-membership-add \
     CA \
     "Trusted Managers"
@@ -54,7 +54,17 @@ $ pki \
 
 == Configuring KRA Connector Locally ==
 
-To configure KRA connector in the CA locally, execute the following commands:
+To configure KRA connector in the CA locally, execute the following command:
+
+----
+$ pki-server ca-connector-add \
+    --url https://kra.example.com:8443 \
+    --nickname subsystem \
+    --transport-cert kra_transport.crt \
+    KRA
+----
+
+Alternative, execute the following commands:
 
 ----
 $ pki-server ca-config-set ca.connector.KRA.enable true
@@ -84,7 +94,7 @@ Then execute the following command:
 ----
 $ pki \
     -U https://ca.example.com:8443 \
-    -n caadmin \
+    -n admin \
     ca-kraconnector-add \
     --input-file kra-connector.json
 ----
