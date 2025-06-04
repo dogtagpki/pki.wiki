@@ -9,7 +9,7 @@ It assumes that the DS database has been installed as described in link:DS-Insta
 $ pki-server ca-db-config-mod \
     --secure false \
     --hostname ds.example.com \
-    --port 3389
+    --port 389
 $ pki-server password-set \
     --password Secret.123 \
     internaldb
