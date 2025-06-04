@@ -1,7 +1,8 @@
 = Overview =
 
 This page describes the process to set up a CA database using DS with PKI tools.
-It assumes that the DS database has been installed as described in link:DS-Installation[DS Installation].
+It assumes that the DS database has been installed as described in link:DS-Installation[DS Installation]
+and the database connection has been configured in the CA.
 
 *Availability:* Since PKI 11.5
 
