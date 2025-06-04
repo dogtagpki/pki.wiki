@@ -60,8 +60,6 @@ $ podman run \
     -v $PWD/certs:/certs \
     -v $PWD/conf:/conf \
     -v $PWD/logs:/logs \
-    -e PKI_DS_URL=ldap://ds.example.com:3389 \
-    -e PKI_DS_PASSWORD=Secret.123 \
     -d \
     quay.io/dogtagpki/pki-tps:latest
 ----
