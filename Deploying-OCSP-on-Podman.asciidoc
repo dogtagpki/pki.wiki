@@ -68,7 +68,6 @@ $ podman logs -f ocsp
 
 * link:Deploying-DS-on-Podman[Deploying DS on Podman]
 * link:Setting-up-OCSP-Database[Setting up OCSP Database]
-* link:Setting-up-OCSP-Database-User[Setting up OCSP Database User] (optional)
 
 = Setting up OCSP Admin User =
 
@@ -81,3 +80,7 @@ If the OCSP container is no longer needed, it can be removed with the following 
 ----
 $ podman rm -f ocsp
 ----
+
+= See Also =
+
+* link:Setting-up-OCSP-Database-User[Setting up OCSP Database User]
