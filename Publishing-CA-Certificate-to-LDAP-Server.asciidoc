@@ -6,20 +6,9 @@ To configure OCSP responder to get the CA certificate from an LDAP server, see:
 
 * link:Configuring-OCSP-Revocation-Info-Store[Configuring OCSP Revocation Info Store]
 
-= Preparing LDAP Server =
+= Setting up CRL Database =
 
-Prepare a CA certificate publishing subtree:
-
-----
-$ ldapadd \
-    -H ldap://$HOSTNAME:389 \
-    -x \
-    -D "cn=Directory Manager" \
-    -w Secret.123
-dn: dc=crl,dc=pki,dc=example,dc=com
-objectClass: domain
-dc: crl
-----
+See link:Setting-up-CRL-Database[Setting-up-CRL-Database].
 
 = Configuring CA Certificate Publishing =
 
