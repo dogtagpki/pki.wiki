@@ -1,14 +1,14 @@
 = Overview =
 
-This page describes the process to configure CA to publish the CA certificate to an LDAP server.
+This page describes the process to configure CA to publish the CA certificate into a CRL database in LDAP.
 
-To configure OCSP responder to get the CA certificate from an LDAP server, see:
+To configure OCSP responder to get the CA certificate from LDAP, see:
 
 * link:Configuring-OCSP-Revocation-Info-Store[Configuring OCSP Revocation Info Store]
 
-= Setting up CRL Database =
+= Setting up CRL Database in LDAP =
 
-See link:Setting-up-CRL-Database[Setting-up-CRL-Database].
+See link:Setting-up-CRL-Database[Setting up CRL Database].
 
 = Configuring CA Certificate Publishing =
 
