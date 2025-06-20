@@ -1,0 +1,44 @@
+= Overview =
+
+This page describes the process to set up a CRL database in LDAP
+which can be shared by CA and OCSP.
+
+= Creating DS Backend for CRL Database =
+
+To create the DS backend, execute the following command:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://ds.example.com:389 \
+    backend create \
+    --suffix=dc=crl,dc=pki,dc=example,dc=com \
+    --be-name=crl
+----
+
+= Adding Base Entry for CRL Database =
+
+To add the base entry, execute the following command:
+
+----
+$ ldapmodify
+    -H ldap://ds.example.com:389 \
+    -x \
+    -D "cn=Directory Manager" \
+    -w Secret.123
+dn: dc=crl,dc=pki,dc=example,dc=com
+changetype: modify
+add: aci
+aci: (targetattr!="userPassword || aci")
+ (version 3.0; acl "Enable anonymous access"; allow (read, search, compare) userdn="ldap:///anyone";)
+----
+
+Verify that the CRL database can be accessed anonymously:
+
+----
+$ ldapsearch \
+    -H ldap://$HOSTNAME:389 \
+    -x \
+    -b "dc=crl,dc=pki,dc=example,dc=com"
+----
