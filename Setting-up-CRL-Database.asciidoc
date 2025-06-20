@@ -5,7 +5,9 @@ which can be shared by CA and OCSP.
 
 = Creating DS Backend for CRL Database =
 
-To create the DS backend, execute the following command:
+If necessary, the CRL database can be stored in a separate DS backend.
+
+To create a new DS backend, execute the following command:
 
 ----
 $ dsconf \
@@ -41,4 +43,76 @@ $ ldapsearch \
     -H ldap://$HOSTNAME:389 \
     -x \
     -b "dc=crl,dc=pki,dc=example,dc=com"
+----
+
+= Enabling CRL Database Replication =
+
+If necessary, the CRL database can be replicated into multiple LDAP servers.
+
+To enable replication in the primary database:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://primaryds.example.com:389 \
+    replication enable \
+    --suffix=dc=crl,dc=pki,dc=example,dc=com \
+    --role=supplier \
+    --replica-id=1 \
+    --bind-dn="cn=Replication Manager,cn=config" \
+    --bind-passwd=Secret.123
+----
+
+To enable replication in the secondary database:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://secondaryds.example.com:389 \
+    replication enable \
+    --suffix=dc=crl,dc=pki,dc=example,dc=com \
+    --role=supplier \
+    --replica-id=2 \
+    --bind-dn="cn=Replication Manager,cn=config" \
+    --bind-passwd=Secret.123
+----
+
+= Creating CRL Database Replication Agreements =
+
+To create the replication agreement in the primary database:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://primaryds.example.com:389 \
+    repl-agmt create \
+    --suffix=dc=crl,dc=pki,dc=example,dc=com \
+    --host=secondaryds.example.com \
+    --port=389 \
+    --conn-protocol=LDAP \
+    --bind-dn="cn=Replication Manager,cn=config" \
+    --bind-passwd=Secret.123 \
+    --bind-method=SIMPLE \
+    primaryds-to-secondaryds
+----
+
+To create the replication agreement in the secondary database:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://secondaryds.example.com:389 \
+    repl-agmt create \
+    --suffix=dc=crl,dc=pki,dc=example,dc=com \
+    --host=primaryds.example.com \
+    --port=389 \
+    --conn-protocol=LDAP \
+    --bind-dn="cn=Replication Manager,cn=config" \
+    --bind-passwd=Secret.123 \
+    --bind-method=SIMPLE \
+    secondaryds-to-primaryds
 ----
