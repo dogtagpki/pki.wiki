@@ -116,3 +116,30 @@ $ dsconf \
     --bind-method=SIMPLE \
     secondaryds-to-primaryds
 ----
+
+= Initializing CRL Database Replication =
+
+To start the initialization:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://primaryds.example.com:389 \
+    repl-agmt init \
+    --suffix=dc=crl,dc=pki,dc=example,dc=com \
+    primaryds-to-secondaryds
+----
+
+Wait for the initialization to complete:
+
+----
+$ dsconf \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
+    ldap://primaryds.example.com:389 \
+    repl-agmt init-status \
+    --suffix=dc=crl,dc=pki,dc=example,dc=com \
+    primaryds-to-secondaryds
+Agreement successfully initialized.
+----
