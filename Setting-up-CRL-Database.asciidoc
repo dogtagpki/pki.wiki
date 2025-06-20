@@ -7,7 +7,7 @@ which can be shared by CA and OCSP.
 
 If necessary, the CRL database can be stored in a separate DS backend.
 
-To create a new DS backend, execute the following command:
+To create a new DS backend:
 
 ----
 $ dsconf \
@@ -21,7 +21,7 @@ $ dsconf \
 
 = Adding Base Entry for CRL Database =
 
-To add the base entry, execute the following command:
+To add the base entry:
 
 ----
 $ ldapadd
