@@ -7,31 +7,9 @@ To configure CA to publish the revocation information to an LDAP server, see:
 * link:Publishing-CA-Certificate-to-LDAP-Server[Publishing CA Certificate to LDAP Server]
 * link:Publishing-CRL-to-LDAP-Server[Publishing CRL to LDAP Server]
 
-= Preparing LDAP Server =
+= Setting up CRL Database =
 
-Ensure the CRL publishing subtree can be accessed anonymously:
-
-----
-$ ldapmodify
-    -H ldap://$HOSTNAME:389 \
-    -x \
-    -D "cn=Directory Manager" \
-    -w Secret.123
-dn: dc=crl,dc=pki,dc=example,dc=com
-changetype: modify
-add: aci
-aci: (targetattr!="userPassword || aci")
- (version 3.0; acl "Enable anonymous access"; allow (read, search, compare) userdn="ldap:///anyone";)
-----
-
-Verify with the following command:
-
-----
-$ ldapsearch \
-    -H ldap://$HOSTNAME:389 \
-    -x \
-    -b "dc=crl,dc=pki,dc=example,dc=com"
-----
+See link:Setting-up-CRL-Database[Setting up CRL Database].
 
 = Configuring Revocation Info Store =
 
