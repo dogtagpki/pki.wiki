@@ -1,13 +1,13 @@
 = Overview =
 
-This page describes the process to configure OCSP responder to get the revocation information from an LDAP server.
+This page describes the process to configure OCSP responder to get the revocation information from a CRL database in LDAP.
 
-To configure CA to publish the revocation information to an LDAP server, see:
+To configure CA to publish the revocation information to LDAP, see:
 
 * link:Publishing-CA-Certificate-to-LDAP-Server[Publishing CA Certificate to LDAP Server]
 * link:Publishing-CRL-to-LDAP-Server[Publishing CRL to LDAP Server]
 
-= Setting up CRL Database =
+= Setting up CRL Database in LDAP =
 
 See link:Setting-up-CRL-Database[Setting up CRL Database].
 
