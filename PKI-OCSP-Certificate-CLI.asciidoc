@@ -5,7 +5,7 @@ The command can be used against the OCSP responder in OCSP subsystem or the buil
 
 *Availability:* Since PKI 11.7
 
-To verify a certificate using the OCSP responder in OCSP subsystem:
+To verify a certificate against the OCSP responder in OCSP subsystem:
 
 ----
 $ pki ocsp-cert-verify \
@@ -13,11 +13,11 @@ $ pki ocsp-cert-verify \
     <serial number>
 ----
 
-To verify a certificate using the built-in OCSP responder in CA subsystem:
+To verify a certificate against the built-in OCSP responder in CA subsystem:
 
 ----
 $ pki ocsp-cert-verify \
-    --path http://$HOSTNAME:8080/ca/ocsp \
+    --path /ca/ocsp \
     --ca-cert ca_signing \
     <serial number>
 ----
