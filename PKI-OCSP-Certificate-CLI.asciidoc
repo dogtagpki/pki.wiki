@@ -1,9 +1,11 @@
-= Verifying Certificate =
+= Overview =
 
 The `pki ocsp-cert-verify` provides an interface to verify a certificate using OCSP protocol.
 The command can be used against the OCSP responder in OCSP subsystem or the built-in OCSP responder in CA subsystem.
 
 *Availability:* Since PKI 11.7
+
+= Verifying Certificate =
 
 To verify a certificate against the OCSP responder in OCSP subsystem:
 
@@ -22,4 +24,6 @@ $ pki ocsp-cert-verify \
     <serial number>
 ----
 
-See also link:Using-OCSPClient[OCSPClient].
+= See Also =
+
+* link:OCSPClient[OCSPClient].
