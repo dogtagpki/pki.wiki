@@ -1,0 +1,13 @@
+== Overview ==
+
+The `pki ca-crl` commands provide an interface to manage CRLs in CA.
+
+*Availability:* Since PKI 11.7
+
+== Updating CRL ==
+
+To update CRL:
+
+----
+$ pki <agent authentication> ca-crl-update
+----
