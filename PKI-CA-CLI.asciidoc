@@ -12,6 +12,7 @@ Commands:
  ca-group                Group management commands
  ca-kraconnector         KRA Connector management commands
  ca-profile              Profile management commands
+ ca-crl                  CRL management commands
  ca-selftest             Selftest management commands
  ca-user                 User management commands
 ----
@@ -22,6 +23,7 @@ Commands:
 * link:PKI-CA-Certificate-CLI[PKI CA Certificate CLI]
 * link:PKI-CA-KRA-Connector-CLI[PKI CA KRA Connector CLI]
 * link:PKI-CA-Profile-CLI[PKI CA Profile CLI]
+* link:PKI-CA-CRL-CLI[PKI CA CRL CLI]
 
 = Common Subsystem Commands =
 
