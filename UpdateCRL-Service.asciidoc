@@ -1,6 +1,6 @@
 = Overview =
 
-The UpdateCRL service can be used to force the update of the CRL.
+The UpdateCRL service can be used to force CA to update the CRL.
 
 = Request =
 
@@ -8,6 +8,37 @@ The UpdateCRL service can be used to force the update of the CRL.
 * *Authentication:* Client certificate
 
 = Response =
+
+== Success ==
+
+----
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xml>
+  <header>
+    <crlIssuingPoint>MasterCRL</crlIssuingPoint>
+    <crlUpdate>Scheduled</crlUpdate>
+  </header>
+  <fixed/>
+  <records/>
+</xml>
+----
+
+== Failure ==
+
+----
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xml>
+<header/>
+  <fixed>
+    <authorityName>Certificate Manager</authorityName>
+    <unexpectedError>You did not provide a valid certificate for this operation</unexpectedError>
+    <requestStatus>7</requestStatus>
+  </fixed>
+  <records/>
+</xml>
+----
+
+= Examples =
 
 == Forcing CRL Update ==
 
@@ -71,3 +102,7 @@ $ curl \
   <records/>
 </xml>
 ----
+
+= See Also =
+
+* link:PKI-CA-CRL-CLI[PKI CA CRL CLI]
