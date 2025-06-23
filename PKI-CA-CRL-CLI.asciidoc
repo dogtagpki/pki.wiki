@@ -12,4 +12,6 @@ To update CRL:
 $ pki <agent authentication> ca-crl-update
 ----
 
-See also link:UpdateCRL-Service[UpdateCRL Service].
+== See Also ==
+
+* link:UpdateCRL-Service[UpdateCRL Service]
