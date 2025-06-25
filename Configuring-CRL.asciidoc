@@ -104,26 +104,67 @@ Then restart the server.
 
 ----
 ca.crl.pageSize=100
-ca.crl.MasterCRL.allowExtensions=true
-ca.crl.MasterCRL.alwaysUpdate=false
-ca.crl.MasterCRL.caCertsOnly=false
-ca.crl.MasterCRL.cacheUpdateInterval=15
-ca.crl.MasterCRL.unexpectedExceptionWaitTime=30
-ca.crl.MasterCRL.unexpectedExceptionLoopMax=10
+
+ca.crl.MasterCRL.enable=true
 ca.crl.MasterCRL.class=com.netscape.ca.CRLIssuingPoint
 ca.crl.MasterCRL.description=CA's complete Certificate Revocation List
-ca.crl.MasterCRL.enableCRLCache=true
+
+# Enable CRL generation
 ca.crl.MasterCRL.enableCRLUpdates=true
-ca.crl.MasterCRL.enableCacheTesting=false
-ca.crl.MasterCRL.enableCacheRecovery=true
+
+# Generate full CRL every <value> delta(s).
+ca.crl.MasterCRL.updateSchema=1
+
+# Extend next update time in full CRLs
 ca.crl.MasterCRL.extendedNextUpdate=true
-ca.crl.MasterCRL.includeExpiredCerts=false
-ca.crl.MasterCRL.minUpdateInterval=0
+
+# Every time a certificate is revoked or released from hold
+ca.crl.MasterCRL.alwaysUpdate=false
+
+# Update CRL at
+ca.crl.MasterCRL.enableDailyUpdates=true
+ca.crl.MasterCRL.dailyUpdates=1:00
+
+# Update CRL every <value> minutes
+ca.crl.MasterCRL.enableUpdateInterval=true
+ca.crl.MasterCRL.autoUpdateInterval=240
+
+# Next update grace period <value> minutes
 ca.crl.MasterCRL.nextUpdateGracePeriod=0
+
+# Enable CRL cache:
+ca.crl.MasterCRL.enableCRLCache=true
+
+# Save cache every <value> minutes
+ca.crl.MasterCRL.cacheUpdateInterval=15
+
+# Enable cache recovery:
+ca.crl.MasterCRL.enableCacheRecovery=true
+
+# Enable CRL cache testing:
+ca.crl.MasterCRL.enableCacheTesting=false
+
+# Revocation list signing algorithm:
+ca.crl.MasterCRL.signingAlgorithm=SHA256withRSA
+
+# Allow extensions for CRLs v2:
+ca.crl.MasterCRL.allowExtensions=true
+
+# Include expired certificates
+ca.crl.MasterCRL.includeExpiredCerts=false
+
+# CA certificates only
+ca.crl.MasterCRL.caCertsOnly=false
+
+# Certificates issued according to profiles:
+ca.crl.MasterCRL.profileCertsOnly=false
+
+ca.crl.MasterCRL.unexpectedExceptionWaitTime=30
+ca.crl.MasterCRL.unexpectedExceptionLoopMax=10
+ca.crl.MasterCRL.minUpdateInterval=0
 ca.crl.MasterCRL.publishOnStart=false
 ca.crl.MasterCRL.saveMemory=false
-ca.crl.MasterCRL.signingAlgorithm=SHA256withRSA
-ca.crl.MasterCRL.updateSchema=1
+
 ----
 
 By default CRL will be generated even if there's no revoked certificate:
