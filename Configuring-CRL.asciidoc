@@ -1,45 +1,52 @@
 = Default CRL Configuration =
 
-Primary CA has CRL enabled by default. It has the following configuration parameters:
+CRL in primary CA is enabled by default with the following parameters:
 
 ----
-ca.crl.MasterCRL.allowExtensions=true
-ca.crl.MasterCRL.alwaysUpdate=false
-ca.crl.MasterCRL.autoUpdateInterval=240
-ca.crl.MasterCRL.caCertsOnly=false
-ca.crl.MasterCRL.cacheUpdateInterval=15
-ca.crl.MasterCRL.class=com.netscape.ca.CRLIssuingPoint
-ca.crl.MasterCRL.dailyUpdates=1:00
-ca.crl.MasterCRL.description=CA's complete Certificate Revocation List
 ca.crl.MasterCRL.enable=true
-ca.crl.MasterCRL.enableCRLCache=true
+ca.crl.MasterCRL.description=CA's complete Certificate Revocation List
+ca.crl.MasterCRL.class=com.netscape.ca.CRLIssuingPoint
+
+ca.crl.MasterCRL.allowExtensions=true
+ca.crl.MasterCRL.caCertsOnly=false
+
 ca.crl.MasterCRL.enableCRLUpdates=true
-ca.crl.MasterCRL.enableCacheRecovery=true
-ca.crl.MasterCRL.enableCacheTesting=false
-ca.crl.MasterCRL.enableDailyUpdates=true
-ca.crl.MasterCRL.enableUpdateInterval=true
-ca.crl.MasterCRL.extendedNextUpdate=true
-----
-
-Replica CA has CRL disabled by default. It has the following configuration parameters:
-
-----
-ca.crl.MasterCRL.allowExtensions=true
 ca.crl.MasterCRL.alwaysUpdate=false
+ca.crl.MasterCRL.enableUpdateInterval=true
 ca.crl.MasterCRL.autoUpdateInterval=240
-ca.crl.MasterCRL.caCertsOnly=false
-ca.crl.MasterCRL.cacheUpdateInterval=15
-ca.crl.MasterCRL.class=com.netscape.ca.CRLIssuingPoint
+ca.crl.MasterCRL.enableDailyUpdates=true
 ca.crl.MasterCRL.dailyUpdates=1:00
-ca.crl.MasterCRL.description=CA's complete Certificate Revocation List
-ca.crl.MasterCRL.enable=true
-ca.crl.MasterCRL.enableCRLCache=false
-ca.crl.MasterCRL.enableCRLUpdates=false
+ca.crl.MasterCRL.extendedNextUpdate=true
+
+ca.crl.MasterCRL.enableCRLCache=true
+ca.crl.MasterCRL.cacheUpdateInterval=15
 ca.crl.MasterCRL.enableCacheRecovery=true
 ca.crl.MasterCRL.enableCacheTesting=false
-ca.crl.MasterCRL.enableDailyUpdates=true
+----
+
+CRL in CA replica is disabled by default with the following parameters:
+
+----
+ca.crl.MasterCRL.enable=true
+ca.crl.MasterCRL.description=CA's complete Certificate Revocation List
+ca.crl.MasterCRL.class=com.netscape.ca.CRLIssuingPoint
+
+ca.crl.MasterCRL.allowExtensions=true
+ca.crl.MasterCRL.caCertsOnly=false
+
+ca.crl.MasterCRL.enableCRLUpdates=false
+ca.crl.MasterCRL.alwaysUpdate=false
 ca.crl.MasterCRL.enableUpdateInterval=true
+ca.crl.MasterCRL.autoUpdateInterval=240
+ca.crl.MasterCRL.enableDailyUpdates=true
+ca.crl.MasterCRL.dailyUpdates=1:00
 ca.crl.MasterCRL.extendedNextUpdate=true
+
+ca.crl.MasterCRL.enableCRLCache=false
+ca.crl.MasterCRL.cacheUpdateInterval=15
+ca.crl.MasterCRL.enableCacheRecovery=true
+ca.crl.MasterCRL.enableCacheTesting=false
+
 ca.certStatusUpdateInterval=0
 ca.listenToCloneModifications=false
 ----
