@@ -180,3 +180,7 @@ See link:Configuring-CRL-Update-Frequency[Configuring CRL Update Frequency].
 = Configuring CRL Extensions =
 
 See link:Configuring-CRL-Extensions[Configuring CRL Extensions].
+
+= See Also =
+
+* link:https://docs.redhat.com/en/documentation/red_hat_certificate_system/10/html/administration_guide/revocation_and_crls#configuring_crls_for_each_issuing_point[RHCS 10 Administration Guide: Configuring CRLs for each issuing point]
