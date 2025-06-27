@@ -1,6 +1,6 @@
 = Overview =
 
-The `pki-server ca-crl-*` commands provide an interface to manage the CRL configuration in CA.
+The `pki-server ca-crl-*` commands provide an interface to manage the CRL in CA.
 
 **Availability:** Since PKI 11.5.
 
@@ -14,3 +14,4 @@ $ pki-server ca-crl-show
 = See Also =
 
 * link:PKI-Server-CA-CRL-Issuing-Point-CLI[PKI Server CA CRL Issuing Point CLI]
+* link:PKI-Server-CA-CRL-Record-CLI[PKI Server CA CRL Record CLI]
