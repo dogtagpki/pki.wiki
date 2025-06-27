@@ -1,6 +1,6 @@
 == Overview ==
 
-The `pki-server ca-crl-record-*` commands provide an interface to manage CRL records in CA.
+The `pki-server ca-crl-record-*` commands provide an interface to manage CRL records in CA database.
 
 *Availability:* Since PKI 11.7.
 
@@ -22,3 +22,7 @@ $ pki-server ca-crl-record-cert-find MasterCRL
   Revoked On: Fri Jun 27 14:21:43 UTC 2025
   Reason: CERTIFICATE_HOLD
 ----
+
+== See Also ==
+
+* link:CA-CRL-Database[CA CRL Database]
