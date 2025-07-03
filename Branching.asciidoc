@@ -22,3 +22,5 @@ This page describes the process to create a new branch in PKI-related projects.
 * Change references to PKI `latest` image tag into PKI's `<major>.<minor>` tag.
 * Change references to JSS `latest` image tag into `<major>.<minor>` tag.
 * Push changes into JSS `v<major>.<minor>` branch.
+* Update JSS version numbers in PKI's RPM spec file, `pom.xml`, `Dockerfile`, and `.classpath`.
+* Push changes into PKI `v<major>.<minor>` branch.
