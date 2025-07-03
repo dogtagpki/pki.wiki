@@ -1,0 +1,15 @@
+== Overview ==
+
+This page describes the process to create a new branch in PKI-related projects.
+
+== Creating COPR Repository ==
+
+* Fork `@pki/master` into `@pki/<major>.<minor>`.
+
+== Creating PKI Branch ==
+
+* Create PKI `v<major>.<minor>` from the `master` branch.
+* Change references to PKI `master` branch into `v<major>.<minor>` branch.
+* Change references to `@pki/master` COPR repository into `@pki/<major>.<minor>` repository.
+* Change references to PKI `latest` image tag into `<major>.<minor>` tag.
+* Push changes into PKI `v<major>.<minor>` branch.
