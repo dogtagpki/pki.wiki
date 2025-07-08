@@ -2,6 +2,8 @@
 
 PKI provides REST interfaces to allow clients to access services on the server.
 
+NOTE: This page describes the initial design of the REST API. For the actual implementation see link:REST-API[REST API].
+
 = Design =
 
 The REST interface uses regular HTTP verbs:
