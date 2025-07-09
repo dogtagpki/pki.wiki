@@ -40,3 +40,4 @@ Java release version is hard-coded in link:https://github.com/dogtagpki/pki/blob
 * link:JAF-Dependency[JAF Dependency]
 * link:JAXB-Dependency[JAXB Dependency]
 * link:Jackson-Dependency[Jackson Dependency]
+* link:https://docs.sonarsource.com/sonarqube-cloud/advanced-setup/ci-based-analysis/sonarscanner-for-maven/[SonarScanner for Maven]
