@@ -30,7 +30,7 @@ Make sure the SSH key is set up properly in link:https://accounts.fedoraproject.
 $ ssh -v <username>@fedorapeople.org
 ----
 
-Log out from `fedorapeople.org` and continue on the local machine.
+Log out from `fedorapeople.org` and continue on the local machine. See also link:https://fedoraproject.org/wiki/Infrastructure/fedorapeople.org#Accessing_your_fedorapeople.org_space[Accessing your fedorapeople.org space].
 
 == Kerberos ==
 
