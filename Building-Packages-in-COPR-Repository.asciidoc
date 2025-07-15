@@ -24,6 +24,7 @@ copr_url = https://copr.fedorainfracloud.org
 = Building Dependencies =
 
 ----
+$ copr build-package --name apache-parent @pki/master
 $ copr build-package --name apache-logging-parent @pki/master
 $ copr build-package --name jdeparser @pki/master
 $ copr build-package --name replacer @pki/master
