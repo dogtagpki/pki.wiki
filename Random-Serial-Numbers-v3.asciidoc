@@ -2,17 +2,19 @@
 
 PKI 11.5 introduced a new mechanism to generate fully random serial numbers for certificates, keys, and requests in PKI without range management (i.e. RSNv3).
 
-Prior to version 11.5 PKI provided the following mechanisms which rely on distributing number ranges across the replicas to generate serial numbers without collisions. 
+Prior to version 11.5, PKI provided the following mechanisms which rely on distributing number ranges across the replicas to ensure each replica can generate serial numbers without collisions. 
 
 * link:Sequential-Serial-Numbers-v1[Range-based sequential serial numbers] (i.e. SSNv1): This was the default prior to PKI 11.5.
 * link:Sequential-Serial-Numbers-v2[Updated range-based sequential serial numbers] (i.e. SSNv2): This was provided to fix issues in SSNv1.
 * link:Random-Certificate-Serial-Numbers-v1[Range-based random serial numbers] (i.e. RSNv1): This can be enabled on top of SSNv1.
 
-As described in these documents, these mechanisms have a number of known issues which are difficult to fix. These mechanisms store the states of the number generators in memory, in config file, and in database, so the code is quite complex and if the server crashes there is a high risk that the state becomes corrupted and it could be difficult to recover from.
+As described in these documents, there is a number of design and implementation issues which are difficult to fix. By design these mechanisms store the state of the number generators in memory, in local configuration file, and in DS database, so the code is quite complex and if the server crashes there is a risk that the state may become corrupted and it could be difficult to recover from.
 
-These mechanisms also rely on VLV functionality which has been deprecated will have degraded performance in newer DS database.
+These mechanisms also rely on VLV functionality which has been deprecated and has degraded performance in newer DS versions.
 
-Also, these mechanisms may not work well in cloud environment since they assume at least there will be one server running so another replica can request a new range from it. In cloud environment the containers are generally short-lived and might be scaled down so nothing is running at all.
+Also, these mechanisms may not work well in cloud environment since the design assumes that at least there will be one server running so a new replica can request a new range from it. In cloud environment the containers are generally short-lived and might be scaled down so that nothing is running at all.
+
+= Alternatives =
 
 There were earlier proposals to generate serial numbers without range management but they were never implemented:
 
@@ -48,9 +50,9 @@ There are 2 types of collisions:
 * collision between a new serial number and another serial number already in the local database (either created locally or replicated from another server)
 * collision between a new serial number and another serial number created in another server that has not been replicated to the local database
 
-Most collisions will probably be type 1 since certificates are stored long term in the database. PKI should be able to handle collisions gracefully (e.g. certificate enrollment should either fail or automatically generate a new serial number).
+Most collisions will probably be of type 1 since certificates are stored long term in the database. PKI should be able to handle collisions gracefully (e.g. certificate enrollment should either fail or automatically generate a new serial number).
 
-The type 2 collisions are more complicated since PKI/DS will not see the collision until the data is replicated, and by that time the certificates are already issued. PKI will need to check the DS periodically to see if there are conflicts, then either automatically revoke the conflicting certificates, or alert the CA agent to manually resolve the conflicts. Fortunately, compared to the first type there's a much shorter time between creating a certificate and replicating it into all replicas, so the probability of generating 2 certificates with identical serial numbers within the small window will be even lower, unless there's an extended replication delay.
+The type 2 collisions are more complicated since PKI/DS will not see the collision until the data is replicated, and by that time the certificates are already issued. PKI will need to check the DS periodically to see if there are conflicts, then either automatically revoke the conflicting certificates, or alert the CA agent to manually resolve the conflicts. Fortunately, compared to the first type there's only a short time between creating a certificate and replicating it into all replicas, so the probability of generating 2 certificates with identical serial numbers within the small window will be even lower, unless there's an extended replication delay.
 
 For the mathematically inclined, the probability of type 1 collisions is roughly `$num_replicas / 2^128` and type 2 collisions is `$num_replicas * $avg_rate_of_issuance * $replication_delay`. IPA caps replications at 50, so this should always be sufficiently small with 128 bits of entropy: 10^-26 given 50 replicas, 1000 certs/sec, and a year of replication delay -- about 11PB of data assuming 8k/cert.
 
@@ -59,14 +61,14 @@ Also, not mentioned above, there's a risk of colliding with existing serial numb
 = Known Issues =
 
 * Some CLIs or Web UI tools in PKI may rely on sorting by serial numbers. This needs to be replaced with sorting by time.
-* link:https://pagure.io/freeipa/issue/8802[Ticket #8802]: IPA cannot handle long serial numbers.
+* link:https://pagure.io/freeipa/issue/8802[Ticket #8802]: IPA cannot handle long serial numbers (fixed).
 * NSS/JSS does not support 160-bit serial numbers possibly since its handling the serial numbers as signed numbers and does not allow negative values, so the maximum it can handle currently is 159 bits.
 
 = Migration =
 
 Assuming the known issues are addressed, it should be possible to simply switch to RSNv3 so new certificates will be issued with the new mechanism. However, it might not be safe to switch back to the old mechanisms so it will not be supported.
 
-Eventually the support for the range-based sequential/random serial numbers will be dropped from future PKI versions, so the RSNv3 mechanism will become the only option.
+At some point in the future the range-based sequential/random serial numbers will be deprecated and/or dropped, so the RSNv3 mechanism will become the only supported option.
 
 = See Also =
 
