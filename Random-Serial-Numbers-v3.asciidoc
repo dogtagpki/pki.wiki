@@ -6,16 +6,18 @@ PKI 11.5 introduced a new mechanism to generate fully random serial numbers for 
 * link:Sequential-Serial-Numbers-v2[Updated range-based sequential serial numbers] (a.k.a. SSNv2): This was provided to fix issues in SSNv1.
 * link:Random-Certificate-Serial-Numbers-v1[Range-based random serial numbers] (a.k.a. RSNv1): This can be enabled on top of SSNv1.
 
-These mechanisms rely on distributing number ranges across the replicas to avoid collisions. Based on experience these mechanisms have caused a number of issues. Also, these mechanisms may not work well in cloud environment since generally containers are short-lived compared to traditional deployments.
+These mechanisms rely on distributing number ranges across the replicas to avoid collisions. As described in the above documents, these mechanisms have a number of known issues which are difficult to fix. These mechanisms store the states of the number generators in memory, in config file, and in database, so if the server crashes there is a high risk that the state becomes corrupted and it could be difficult to recover from.
+
+These mechanisms also rely on VLV functionality which has been deprecated will have degraded performance in newer DS database.
+
+Also, these mechanisms may not work well in cloud environment since generally containers are short-lived compared to traditional deployments.
 
 There were earlier proposals to generate serial numbers without range management but they were never implemented:
 
 * link:Random-Certificate-Serial-Numbers-v2[Hybrid random serial numbers] (a.k.a. RSNv2)
 * link:UUID-based-Random-Certificate-Serial-Numbers[UUID-based random serial numbers] (a.k.a. old RSNv3)
 
-The current proposal (i.e. new RSNv3) is similar to the old RSNv3 proposal except that it will use a full 128-bit (16 bytes) random number from PKCS #11 PRNG instead of UUID.
-
-This proposal will be implemented as a new option, so the existing range-based sequential serial numbers and range-based random serial number should continue to work.
+The RSNv3 is similar to the UID-based proposal except that it will use a full 128-bit (16 bytes) random number from PKCS #11 PRNG instead of UUID.
 
 = Standard Compliance =
 
