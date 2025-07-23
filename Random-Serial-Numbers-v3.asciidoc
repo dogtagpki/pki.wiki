@@ -1,9 +1,9 @@
 = Overview =
 
-This proposal introduces a new mechanism to generate fully random serial numbers for certificates, keys, and requests in PKI without range management. Currently PKI supports the following mechanisms to generate serial numbers:
+PKI 11.5 introduced a new mechanism to generate fully random serial numbers for certificates, keys, and requests in PKI without range management. Currently PKI supports the following mechanisms to generate serial numbers:
 
-* link:Sequential-Serial-Numbers-v1[Range-based sequential serial numbers v1] (a.k.a. SSNv1): This was the default prior to PKI 11.5.
-* link:Sequential-Serial-Numbers-v2[Range-based sequential serial numbers v2] (a.k.a. SSNv2): This was provided to fix issues in SSNv1.
+* link:Sequential-Serial-Numbers-v1[Range-based sequential serial numbers] (a.k.a. SSNv1): This was the default prior to PKI 11.5.
+* link:Sequential-Serial-Numbers-v2[Updated range-based sequential serial numbers] (a.k.a. SSNv2): This was provided to fix issues in SSNv1.
 * link:Random-Certificate-Serial-Numbers-v1[Range-based random serial numbers] (a.k.a. RSNv1): This can be enabled on top of SSNv1.
 
 These mechanisms rely on distributing number ranges across the replicas to avoid collisions. Based on experience these mechanisms have caused a number of issues. Also, these mechanisms may not work well in cloud environment since generally containers are short-lived compared to traditional deployments.
