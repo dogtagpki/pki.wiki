@@ -6,6 +6,7 @@
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-ecc.adoc[Installing CA with ECC]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-hsm.adoc[Installing CA with HSM]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-ldaps-connection.adoc[Installing CA with Secure LDAPS Database Connection]
+* link:Installing-CA-with-Sequential-Serial-Numbers[Installing CA with Sequential Serial Numbers]
 * link:Installing-CA-with-Random-Serial-Numbers[Installing CA with Random Serial Numbers]
 * link:Installing-CA-with-OpenSSL-CA-Certificate[Installing CA with OpenSSL CA Certificate]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-existing-keys-in-internal-token.adoc[Installing CA with Existing Keys in Internal Token]
