@@ -420,11 +420,6 @@ See [Configuring CA with Sequential Serial Numbers](Configuring-CA-with-Sequenti
 
 ## Known Issues
 
-  - Assigned replica IDs are outside ranges.
-      - Original CA has replica ID 96 and it owns replica ID range 1 -
-        95.
-      - Clone of CA has replica ID 97 and it owns replica ID range 98 -
-        100.
   - Random serial numbers require a minimum range of eight serial
     numbers.
       - [Issue #2898 - Check for minimum serial number
