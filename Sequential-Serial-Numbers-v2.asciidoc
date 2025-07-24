@@ -1,7 +1,7 @@
 = Overview =
 
-The Sequential Serial Numbers v2 (SSNv2) is provided to fix the the Range Gap issue in link:Sequential-Serial-Numbers-v1[SSNv1].
-It works exactly like SSNv1 but the configuration parameters are slightly different.
+The Sequential Serial Numbers v2 (SSNv2) is provided to fix the Incorrect Parameter Parsing and Range Gap issues in link:Sequential-Serial-Numbers-v1[SSNv1].
+It works exactly like SSNv1 but some configuration parameters will be slightly different.
 
 The way SSNv2 works is mainly described in link:Random-Serial-Numbers-v1[Random Serial Numbers v1].
 
@@ -114,6 +114,11 @@ The range progression will look like the following:
 | 55 (0x37)
 
 |===
+
+= Issues =
+
+The SSNv2 only fixes the Incorrect Parameter Parsing and Range Gap issues in SSNv1.
+All other issues in SSNv1 still exist in SSNv2.
 
 = See Also =
 
