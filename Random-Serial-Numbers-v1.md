@@ -31,32 +31,9 @@ hash-based attacks](http://tools.ietf.org/html/rfc4270#section-5.1):
     numbers but range management and random certificate serial numbers
     are two separate features.
 
-# Current Serial Number Range Management
-
-For each subsystem:
-
-  - Current serial number management is based on assigning ranges of
-    sequential serial numbers.
-  - Subsystem is requesting new range when crossing below defined
-    thresholds.
-  - Subsystem stores information about newly acquired range once it is
-    assigned to the subsystem.
-  - Subsystem continues using old range till all numbers are exhausted
-    from it and then it moves to the new range.
-  - Cloned subsystems are synchronizing range assignment through
-    replication conflicts
-
-For new clones:
-
-  - Part of the current range of the subsystem is transfered to new
-    clone in the process of cloning.
-  - New clone may request new range if transfered range is below defined
-    threshold.
-
 # Requirements
 
-There is no reason to change existing management for request and replica
-IDs.
+There is no reason to change existing management for request and replica IDs.
 
 Adding support for random certificate serial numbers should:
 
@@ -100,10 +77,10 @@ applies to all other repositories.
     Each CA has range of certificate serial numbers reserved for their
     use
 
-> 
-> 
->     dbs.beginSerialNumber=N1
->     dbs.endSerialNumber=N2
+```
+dbs.beginSerialNumber=N1
+dbs.endSerialNumber=N2
+```
 
   - Serial number assigning method  
     CA can assigned serial numbers to certificates either sequentially
@@ -117,46 +94,45 @@ applies to all other repositories.
     CA is requesting new range when crossing a threshold called
     LowWaterMark
 
-> 
-> 
->     dbs.serialLowWaterMark=N5
+```
+dbs.serialLowWaterMark=N5
+```
 
   -   
     CA is requesting new range when based on value of certificate
     repository attribute **nextRange**
 
-> 
-> 
->     ldapsearch -H ldap://<hostname> -D 'cn=directory manager' -w ... -s base
->                -b 'ou=certificateRepository,ou=ca,dc=<hostname>-pki-ca' 'objectclass=*' nextRange
->     version: 1
->     dn: ou=certificateRepository,ou=ca,dc=<hostname>-pki-ca
->     nextRange: nnnnn
+```
+$ ldapsearch -H ldap://<hostname> -D 'cn=directory manager' -w ... -s base
+    -b 'ou=certificateRepository,ou=ca,dc=<hostname>-pki-ca' 'objectclass=*' nextRange
+version: 1
+dn: ou=certificateRepository,ou=ca,dc=<hostname>-pki-ca
+nextRange: nnnnn
+```
 
   - Serial number range assignment  
     New range is assigned to CA by setting
 
-> 
-> 
->     dbs.nextBeginSerialNumber=N3
->     dbs.nextEndSerialNumber=N4
+```
+dbs.nextBeginSerialNumber=N3
+dbs.nextEndSerialNumber=N4
+```
 
   - Serial number range replacement  
     CA will switch to new range by replacing new old range limits with
     the new limits
 
-> 
-> 
->     dbs.beginSerialNumber=N3
->     dbs.endSerialNumber=N4
-
+```
+dbs.beginSerialNumber=N3
+dbs.endSerialNumber=N4
+```
   -   
     and next range configuration is erased
 
-> 
-> 
->     dbs.nextBeginSerialNumber=N3
->     dbs.nextEndSerialNumber=N4
+```
+dbs.nextBeginSerialNumber=N3
+dbs.nextEndSerialNumber=N4
+```
 
   - CA will switch to new range after exhausting all numbers from
     its current range when serial numbers are assigned sequentially.
@@ -215,46 +191,48 @@ case of cloned CAs:
     Note: frequency of CA's repository maintenance thread is controlled
     by the following setting:
 
-> 
-> 
->     ca.certStatusUpdateInterval=<minutes>
+```
+ca.certStatusUpdateInterval=<minutes>
+```
 
 ### Random Serial Number Assignment Method
 
-  - For random serial number assignment method next range request will
+* For random serial number assignment method next range request will
     be based on [load
     factor](http://en.wikipedia.org/wiki/Hash_table#Load_factor). [Load
     factor](http://docs.oracle.com/javase/6/docs/api/java/util/Hashtable.html)
     method allows to avoid high costs of conflict resolution which is
     currently used by [hash
     tables](http://en.wikipedia.org/wiki/Hash_tabl).
-  - Store certificate in range counter allowing to calculate load
-    factor.
+
+* Store certificate in range counter allowing to calculate load factor.
 
 <!-- end list -->
 
-  -   
-    Sample configuration are representing counter value and the time at
+* Sample configuration are representing counter value and the time at
     which counter was saved:
 
-> 
-> 
->     dbs.randomSerialNumberCounter=254916538,1362519262090
+```
+dbs.randomSerialNumberCounter=254916538,1362519262090
+```
 
-  - Switching serial number assignment method to random will set random
+* Switching serial number assignment method to random will set random
     serial number counter value to the difference between the last
     assigned serial number in the range and the lower limit of the
     range. This simplification is assumed to avoid long certificate
     record queries.
-  - Switching serial number assignment method to sequential will set
+
+* Switching serial number assignment method to sequential will set
     random serial number counter value to -1.
-  - To recalculate random serial number counter value:
-      - stop CA
-      - set random serial number counter value to -2
 
-        >     dbs.randomSerialNumberCounter=-2
+* To recalculate random serial number counter value:
+  * stop CA
+  * set random serial number counter value to -2
 
-      - start CA
+```
+dbs.randomSerialNumberCounter=-2
+```
+* start CA
 
 ### CA's Configuration File
 
@@ -264,45 +242,45 @@ section of CA's configuration file .
 Here is a sample of existing configuration related to certificate serial
 numbers:
 
-> 
-> 
->     dbs.enableSerialManagement=true
->     
->     dbs.beginSerialNumber=10000001
->     dbs.endSerialNumber=20000000
->     
->     dbs.nextBeginSerialNumber=30000001
->     dbs.nextEndSerialNumber=40000000
->     
->     dbs.serialIncrement=10000000
->     dbs.serialLowWaterMark=2000000
->     
->     dbs.serialCloneTransferNumber=10000
->     
->     dbs.serialRangeDN=ou=certificateRepository, ou=ranges
->     
->     dbs.serialDN=ou=certificateRepository, ou=ca
+```
+dbs.enableSerialManagement=true
+
+dbs.beginSerialNumber=10000001
+dbs.endSerialNumber=20000000
+
+dbs.nextBeginSerialNumber=30000001
+dbs.nextEndSerialNumber=40000000
+
+dbs.serialIncrement=10000000
+dbs.serialLowWaterMark=2000000
+
+dbs.serialCloneTransferNumber=10000
+
+dbs.serialRangeDN=ou=certificateRepository, ou=ranges
+
+dbs.serialDN=ou=certificateRepository, ou=ca
+```
 
 Here is a sample of configuration extension related to random
 certificate serial numbers, which is exposed by console UI:
 
-> 
-> 
->     dbs.enableRandomSerialNumbers=true
+```
+dbs.enableRandomSerialNumbers=true
+```
 
 Here is a sample of less common configuration extension related to
 random certificate serial numbers:
 
-> 
-> 
->     dbs.randomSerialNumberCounter=5280,1362599921072
->     
->     dbs.collisionRecoveryRegenerations=3
->     dbs.collisionRecoverySteps=10
->     
->     dbs.forceModeChange=true
->     
->     dbs.minimumRandomBits=4
+```
+dbs.randomSerialNumberCounter=5280,1362599921072
+
+dbs.collisionRecoveryRegenerations=3
+dbs.collisionRecoverySteps=10
+
+dbs.forceModeChange=true
+
+dbs.minimumRandomBits=4
+```
 
 ### Console UI Change
 
@@ -317,76 +295,71 @@ New Certificate Serial Number Configuration:
 ![New Certificate Serial Number Configuration](enable-ranges.png
 "New Certificate Serial Number Configuration")
 
-## How to Use Random Certificate Serial Numbers
+# Issues
 
-### Agent and End Entity User Interface
+## Fixed Year Range
 
-Enabling random serial number assignment method breaks usability of
-certificate lists on agent and end entity interfaces.
+* Issue [854420](https://bugzilla.redhat.com/show_bug.cgi?id=854420) - Agent and EE certificate searches based on time have "fixed" year range ending in 2012.
 
-Agents and end entity may use certificate searches *showing certificates
-issued during specified period of time*.
+This issue has been addressed.
+
+## Broken Range Switching
+
+* [Issue #1066](https://github.com/dogtagpki/pki/issues/1066) - CA's automatic range management is broken when switching to new range in certificate repository.
+
+Here is a sample configuration explaining this issue
+
+```
+dbs.beginSerialNumber=1
+dbs.endSerialNumber=8000000
+dbs.nextBeginSerialNumber=20000001
+dbs.nextEndSerialNumber=30000001
+```
+
+incorrectly switched to
+
+```
+dbs.beginSerialNumber=536870913
+dbs.endSerialNumber=805306369
+```
+
+where it should be switched to
+
+```
+dbs.beginSerialNumber=20000001
+dbs.endSerialNumber=30000001
+```
+
+This issue has been addressed.
+
+## Overlapping Ranges
+
+* [Issue #1067](https://github.com/dogtagpki/pki/issues/1067) - CA's automatic range management is broken by creating overlapping ranges.
+
+This issue has been addressed.
+
+## Broken Agent and End Entity User Interface
+
+Enabling random serial number assignment method breaks usability of certificate lists on agent and end entity interfaces.
+
+Agents and end entity may use certificate searches *showing certificates issued during specified period of time*.
 
 ![Agent Certificate Search](AgentSearch.png "Agent Certificate Search")
 
 ![End Entity Certificate Search](EeSearch.png
 "End Entity Certificate Search")
 
-Issue [854420](https://bugzilla.redhat.com/show_bug.cgi?id=854420) -
-Agent and EE certificate searches based on time have "fixed" year range
-ending in 2012.
+This issue has not been addressed.
 
-# Issues
+## Minimum Range Requirement
 
-## Fixed Issues
+RSNv1 require a minimum range of eight serial numbers:
 
-  - Issue [854420](https://bugzilla.redhat.com/show_bug.cgi?id=854420) -
-    Agent and EE certificate searches based on time have "fixed" year
-    range ending in 2012.
-  - [Issue #1066](https://github.com/dogtagpki/pki/issues/1066) - CA's
-    automatic range management is broken when switching to new range in
-    certificate repository.
+* [Issue #2898 - Check for minimum serial number range when using random serial numbers](https://github.com/dogtagpki/pki/issues/2898)
 
-<!-- end list -->
+This issue has not been addressed.
 
-  -   
-    Here is a sample configuration explaining this issue
-
-> 
-> 
->     dbs.beginSerialNumber=1
->     dbs.endSerialNumber=8000000
->     dbs.nextBeginSerialNumber=20000001
->     dbs.nextEndSerialNumber=30000001
-
-  -   
-    incorrectly switched to
-
-> 
-> 
->     dbs.beginSerialNumber=536870913
->     dbs.endSerialNumber=805306369
-
-  -   
-    where it should be switched to
-
-> 
-> 
->     dbs.beginSerialNumber=20000001
->     dbs.endSerialNumber=30000001
-
-  - [Issue #1067](https://github.com/dogtagpki/pki/issues/1067) - CA's
-    automatic range management is broken by creating overlapping ranges.
-  - Reviewed CRL cache recovery
-
-## Known Issues
-
-### Minimum Range ###
-
-RSNv1 require a minimum range of eight serial numbers.
-- [Issue #2898 - Check for minimum serial number range when using random serial numbers](https://github.com/dogtagpki/pki/issues/2898)
-
-### Small Entropy ###
+## Small Entropy
 
 A range of 10000000 numbers only provides less than 14 bits of entropy. In contrast, RSNv3 supports the full 160 bits of entropy as described in [RFC 5280](https://tools.ietf.org/html/rfc5280).
 
