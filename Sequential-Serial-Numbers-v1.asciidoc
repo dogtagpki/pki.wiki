@@ -114,6 +114,12 @@ The range progression will look like the following:
 
 = Known Issues =
 
+== Incorrect Parameter Parsing ==
+
+Hexadecimal numbers in installation parameters (e.g. `pki_serial_number_range_start`) cannot contain `A` to `F`.
+
+This issue have been addressed in link:Sequential-Serial-Numbers-v2[Sequential Serial Numbers v2].
+
 == Range Gaps ==
 
 The serial numbers issued using SSNv1 are not contiguous. Sometimes there are gaps between the serial numbers.
@@ -127,8 +133,9 @@ This issue have been addressed in link:Sequential-Serial-Numbers-v2[Sequential S
 
 == Out-of-Range Replica IDs ==
 
-When a CA is cloned, the primary CA will have a replica ID of 96 with replica ID range 1 - 95 (range size: 95).
-The CA replica will have a replica ID of 97 with replica ID range 98 - 100 (range size: 3).
+When a CA is cloned, the primary CA will have a replica ID 96 with range 1 - 95 (size: 95).
+The CA replica will have a replica ID 97 with range 98 - 100 (size: 3).
+The tertiary CA will have a replica ID 1095 with range 1096 - 1099 (size: 4).
 
 This issue has not been addressed.
 
@@ -156,7 +163,7 @@ This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers
 
 When a CA replica is created, it needs to call an existing CA to obtain a subset of the range.
 This process is relatively slow and will not work if there are no other CA instance running
-(which might be a common scenario in cloud environment).
+(which might be common in cloud environment).
 Also, the existing CA will need to update its `CS.cfg` too which will worsen the reliability issue.
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
