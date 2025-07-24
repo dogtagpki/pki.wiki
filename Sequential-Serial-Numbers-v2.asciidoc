@@ -116,7 +116,8 @@ The range progression will look like the following:
 
 |===
 
-= Migration =
+= See Also =
 
-See link:Migrating-to-Sequential-Serial-Numbers-v2[Migrating to Sequential Serial Numbers v2].
+* link:Installing-CA-with-Sequential-Serial-Numbers-v2[Installing CA with Sequential Serial Numbers v2]
+* link:Migrating-to-Sequential-Serial-Numbers-v2[Migrating to Sequential Serial Numbers v2]
 
