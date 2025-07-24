@@ -114,7 +114,7 @@ The range progression will look like the following:
 
 = Known Issues =
 
-== Range Gap ==
+== Range Gaps ==
 
 The serial numbers issued using SSNv1 are not contiguous. Sometimes there are gaps between the serial numbers.
 
@@ -132,7 +132,7 @@ The CA replica will have a replica ID of 97 with replica ID range 98 - 100 (rang
 
 This issue has not been addressed.
 
-== Performance Issues ==
+== Performance ==
 
 In older PKI the `CertificateRepository.getLastSerialNumberInRange()` relies on VLV to find the last serial number in the range.
 In newer PKI the code has been replaced to use Simple Paged Results since VLV has been deprecated and has performance degradation.
@@ -140,9 +140,9 @@ However, with Simple Paged Results for some operations the code has to retrieve 
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
 
-== Security and Reliability Issues ==
+== Security and Reliability ==
 
-SSNv1 needs to store the range information in the `CS.cfg`. This means the server needs to have a write access to the configuration file which is can pose a security risk if the server is compromised. The write operation could corrupt the file if it conflicts with other operations. If the range information is lost or corrupted, it might be difficult to fix due to the Range Gap issue above.
+SSNv1 needs to store the range information in the `CS.cfg`. This means the server needs to have a write access to the configuration file which is can pose a security risk if the server is compromised. The write operation could corrupt the file if it conflicts with other operations. If the range information is lost or corrupted, it might be difficult to fix due to the Range Gaps issue above.
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
 
