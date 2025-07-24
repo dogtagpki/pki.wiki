@@ -140,17 +140,24 @@ However, with Simple Paged Results for some operations the code has to retrieve 
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
 
-== Security and Reliability ==
+== Security ==
 
-SSNv1 needs to store the range information in the `CS.cfg`. This means the server needs to have a write access to the configuration file which is can pose a security risk if the server is compromised. The write operation could corrupt the file if it conflicts with other operations. If the range information is lost or corrupted, it might be difficult to fix due to the Range Gaps issue above.
+SSNv1 needs to store the range information in the `CS.cfg`. This means the server needs to have a write access to the configuration file which can pose a security risk if the server is compromised.
+
+This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
+
+== Reliability ==
+
+Since SSNv1 could update the `CS.cfg` at anytime, there is a risk of race conditions which might result in data corruption. If the range information is lost or corrupted, it might be difficult to fix due to the Range Gaps issue above.
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
 
 == Scalability ==
 
 When a CA replica is created, it needs to call an existing CA to obtain a subset of the range.
-This process is relatively slow and will not work if no other CA instances are running.
-Also, the existing CA will need to update its `CS.cfg` which will also worsen the reliability issue.
+This process is relatively slow and will not work if there are no other CA instance running
+(which might be a common scenario in cloud environment).
+Also, the existing CA will need to update its `CS.cfg` too which will worsen the reliability issue.
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
 
