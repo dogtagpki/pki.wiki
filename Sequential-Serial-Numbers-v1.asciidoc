@@ -135,7 +135,7 @@ This issue has not been addressed.
 == Performance ==
 
 In older PKI the `CertificateRepository.getLastSerialNumberInRange()` relies on VLV to find the last serial number in the range.
-In newer PKI the code has been replaced to use Simple Paged Results since VLV has been deprecated and has performance degradation.
+Recently PKI the code has been replaced to use Simple Paged Results since VLV has been deprecated and has performance degradation in newer DS.
 However, with Simple Paged Results for some operations the code has to retrieve all records in the range which can be expensive if the range is large.
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
