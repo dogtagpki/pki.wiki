@@ -427,7 +427,7 @@ RSNv1 require a minimum range of eight serial numbers.
 
 ### Small Entropy ###
 
-A range of 10000000 numbers only provides less than 14 bits of entropy. In contrast, RSNv3 supports the full 160 bits of entropy as defined in [RFC 5280](https://tools.ietf.org/html/rfc5280).
+A range of 10000000 numbers only provides less than 14 bits of entropy. In contrast, RSNv3 supports the full 160 bits of entropy as described in [RFC 5280](https://tools.ietf.org/html/rfc5280).
 
 # See Also
 
