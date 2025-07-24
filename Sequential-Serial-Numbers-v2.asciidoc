@@ -12,26 +12,6 @@ The way SSNv2 works is mainly described in link:Random-Serial-Numbers-v1[Random 
 * SSNv2 is not supported for random serial numbers using `dbs.enableRandomSerialNumbers=true`. Use link:Random-Serial-Numbers-v3[Random Serial Numbers v3] instead.
 * SSNv2 is not supported for requests and keys in KRA. Use link:Random-Serial-Numbers-v3[Random Serial Numbers v3] instead.
 
-= Installation =
-
-To enable SSNv2 for request IDs, specify the following parameters:
-
-* `pki_request_id_generator=legacy2`
-* `pki_request_number_range_start=<decimal>`
-* `pki_request_number_range_end=<decimal>`
-* `pki_request_number_range_increment=<decimal>`
-* `pki_request_number_range_minimum=<decimal>`
-* `pki_request_number_range_transfer=<decimal>`
-
-To enable SSNv2 for certificate serial numbers, specify the following parameters:
-
-* `pki_cert_id_generator=legacy2`
-* `pki_serial_number_range_start=<hexadecimal>`
-* `pki_serial_number_range_end=<hexadecimal>`
-* `pki_serial_number_range_increment=<hexadecimal>`
-* `pki_serial_number_range_minimum=<hexadecimal>`
-* `pki_serial_number_range_transfer=<hexadecimal>`
-  
 = Current Range =
 
 For request IDs, the current range is stored in the following parameters in `CS.cfg`:
