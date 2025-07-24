@@ -336,14 +336,6 @@ Issue [854420](https://bugzilla.redhat.com/show_bug.cgi?id=854420) -
 Agent and EE certificate searches based on time have "fixed" year range
 ending in 2012.
 
-### How to Reset Random Serial Number Counter
-
-See [Resetting Random Serial Numbers v1 Counter](Resetting-Random-Serial-Numbers-v1-Counter).
-
-### Reverting to Normal Serial Number
-
-See [Configuring CA with Sequential Serial Numbers](Configuring-CA-with-Sequential-Serial-Numbers).
-
 # Issues
 
 ## Fixed Issues
@@ -404,3 +396,5 @@ A range of 10000000 numbers only provides less than 14 bits of entropy. In contr
 * [PKI 9 Installing CA with Random Serial Numbers v1](PKI-9-Installing-CA-with-Random-Serial-Numbers-v1)
 * [PKI 10 Installing CA with Random Serial Numbers v1](Installing-CA-with-Random-Serial-Numbers-v1)
 * [Configuring CA with Random Serial Numbers v1](Configuring-CA-with-Random-Serial-Numbers-v1)
+* [Resetting Random Serial Numbers v1 Counter](Resetting-Random-Serial-Numbers-v1-Counter)
+* [Configuring CA with Sequential Serial Numbers](Configuring-CA-with-Sequential-Serial-Numbers)
