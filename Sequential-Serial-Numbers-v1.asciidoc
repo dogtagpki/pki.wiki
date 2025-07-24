@@ -114,7 +114,7 @@ The range progression will look like the following:
 
 = Known Issues =
 
-== Range Gaps ==
+== Range Gap ==
 
 The serial numbers issued using SSNv1 are not contiguous. Sometimes there are gaps between the serial numbers.
 
@@ -123,12 +123,14 @@ This is caused by a bug in `pki-server ca-range-update` (`SubsystemRangeUpdateCL
 
 The second problem is, the serial number jumps from 36 (0x24) to 49 (0x31). This is caused by a bug in `Repository.checkRanges()` that parses the **Next Range** as hexadecimal instead of decimal.
 
-These issues have been addressed in link:Sequential-Serial-Numbers-v2[Sequential Serial Numbers v2].
+This issue have been addressed in link:Sequential-Serial-Numbers-v2[Sequential Serial Numbers v2].
 
 == Out-of-Range Replica IDs ==
 
 When a CA is cloned, the primary CA will have a replica ID of 96 with replica ID range 1 - 95 (range size: 95).
 The CA replica will have a replica ID of 97 with replica ID range 98 - 100 (range size: 3).
+
+This issue has not been addressed.
 
 == Performance Issues ==
 
@@ -136,9 +138,13 @@ In older PKI the `CertificateRepository.getLastSerialNumberInRange()` relies on 
 In newer PKI the code has been replaced to use Simple Paged Results since VLV has been deprecated and has performance degradation.
 However, with Simple Paged Results for some operations the code has to retrieve all records in the range which can be expensive if the range is large.
 
+This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
+
 == Security and Reliability Issues ==
 
-SSNv1 needs to store the range information in the `CS.cfg`. This means the server needs to have a write access to the configuration file which is can pose a security risk if the server is compromised. The write operation could corrupt the file if it conflicts with other operations. If the range information is lost or corrupted, it might be difficult to fix due to the Range Gaps issue above.
+SSNv1 needs to store the range information in the `CS.cfg`. This means the server needs to have a write access to the configuration file which is can pose a security risk if the server is compromised. The write operation could corrupt the file if it conflicts with other operations. If the range information is lost or corrupted, it might be difficult to fix due to the Range Gap issue above.
+
+This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
 
 = See Also =
 
