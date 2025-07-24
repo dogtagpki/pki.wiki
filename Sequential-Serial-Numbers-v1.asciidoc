@@ -146,6 +146,14 @@ SSNv1 needs to store the range information in the `CS.cfg`. This means the serve
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
 
+== Scalability ==
+
+When a CA replica is created, it needs to call an existing CA to obtain a subset of the range.
+This process is relatively slow and will not work if no other CA instances are running.
+Also, the existing CA will need to update its `CS.cfg` which will also worsen the reliability issue.
+
+This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
+
 = See Also =
 
 * link:Installing-CA-with-Sequential-Serial-Numbers-v1[Installing CA with Sequential Serial Numbers v1]
