@@ -113,12 +113,14 @@ The range progression will look like the following:
 
 = Known Issues =
 
+== Serial Number Gaps ==
+
 The serial numbers issued using SSNv1 are not contiguous. Sometimes there are gaps between the serial numbers.
 
-The first problem is, the initial **Next Range** is incorrectly set to 13 (0xd) whereas it should have been 19 (0x13).
+The first problem is, the initial **Next Range** is incorrectly set to 13 (0xd) instead of 19 (0x13) causing it to allocate an incorrect range.
 This is caused by a bug in `pki-server ca-range-update` (`SubsystemRangeUpdateCLI.java`) that parses the `dbs.endSerialNumber` as a decimal instead of hexadecimal.
 
-The second problem is, the serial numbers jumps from 36 (0x24) to 49 (0x31). This is caused by a bug in `Repository.checkRanges()` that parses the **Next Range** as hexadecimal instead of decimal.
+The second problem is, the serial number jumps from 36 (0x24) to 49 (0x31). This is caused by a bug in `Repository.checkRanges()` that parses the **Next Range** as hexadecimal instead of decimal.
 
-These issues are addressed in link:Sequential-Serial-Numbers-v2[Sequential Serial Numbers v2].
+These issues have been addressed in link:Sequential-Serial-Numbers-v2[Sequential Serial Numbers v2].
 
