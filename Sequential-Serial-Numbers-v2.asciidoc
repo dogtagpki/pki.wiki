@@ -119,5 +119,5 @@ The range progression will look like the following:
 = See Also =
 
 * link:Installing-CA-with-Sequential-Serial-Numbers-v2[Installing CA with Sequential Serial Numbers v2]
-* link:Migrating-to-Sequential-Serial-Numbers-v2[Migrating to Sequential Serial Numbers v2]
+* link:Migrating-CA-to-Sequential-Serial-Numbers-v2[Migrating CA to Sequential Serial Numbers v2]
 
