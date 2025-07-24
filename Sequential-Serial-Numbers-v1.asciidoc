@@ -114,7 +114,7 @@ The range progression will look like the following:
 
 = Known Issues =
 
-== Serial Number Gaps ==
+== Range Gaps ==
 
 The serial numbers issued using SSNv1 are not contiguous. Sometimes there are gaps between the serial numbers.
 
@@ -124,6 +124,11 @@ This is caused by a bug in `pki-server ca-range-update` (`SubsystemRangeUpdateCL
 The second problem is, the serial number jumps from 36 (0x24) to 49 (0x31). This is caused by a bug in `Repository.checkRanges()` that parses the **Next Range** as hexadecimal instead of decimal.
 
 These issues have been addressed in link:Sequential-Serial-Numbers-v2[Sequential Serial Numbers v2].
+
+== Out-of-Range Replica IDs ==
+
+When a CA is cloned, the primary CA will have a replica ID of 96 with replica ID range 1 - 95 (range size: 95).
+The CA replica will have a replica ID of 97 with replica ID range 98 - 100 (range size: 3).
 
 = See Also =
 
