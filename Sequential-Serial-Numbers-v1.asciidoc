@@ -3,7 +3,22 @@
 The Sequential Serial Numbers v1 (SSNv1) is a mechanism to generate unique IDs across the system using distributed ranges. This mechanism is used to generate certificate serial numbers, request IDs, and key IDs in older PKI versions.
 PKI 11.5 uses link:Random-Serial-Numbers-v3[Random Serial Numbers v3] by default, but the SSNv1 is still available as an option.
 
-The way SSNv1 works is mainly described in link:Random-Serial-Numbers-v1[Random Serial Numbers v1].
+= How It Works =
+
+For each subsystem:
+
+* Current serial number management is based on assigning ranges of sequential serial numbers.
+* Subsystem is requesting new range when crossing below defined thresholds.
+* Subsystem stores information about newly acquired range once it is assigned to the subsystem.
+* Subsystem continues using old range till all numbers are exhausted from it and then it moves to the new range.
+* Cloned subsystems are synchronizing range assignment through replication conflicts
+
+For new clones:
+
+* Part of the current range of the subsystem is transferred to new clone in the process of cloning.
+* New clone may request new range if transferred range is below defined threshold.
+
+See also link:Random-Serial-Numbers-v1[Random Serial Numbers v1].
 
 = Current Range =
 
