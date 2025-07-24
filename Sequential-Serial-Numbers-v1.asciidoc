@@ -120,7 +120,7 @@ Hexadecimal numbers in installation parameters (e.g. `pki_serial_number_range_st
 
 This issue have been addressed in link:Sequential-Serial-Numbers-v2[Sequential Serial Numbers v2].
 
-== Range Gaps ==
+== Range Gap ==
 
 The serial numbers issued using SSNv1 are not contiguous. Sometimes there are gaps between the serial numbers.
 
@@ -155,7 +155,7 @@ This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers
 
 == Reliability ==
 
-Since SSNv1 could update the `CS.cfg` at anytime, there is a risk of race conditions which might result in data corruption. If the range information is lost or corrupted, it might be difficult to fix due to the Range Gaps issue above.
+Since SSNv1 could update the `CS.cfg` at anytime, there is a risk of race conditions which might result in data corruption. If the range information is lost or corrupted, it might be difficult to fix due to the Range Gap issue above.
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
 
