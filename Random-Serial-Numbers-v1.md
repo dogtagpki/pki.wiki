@@ -420,11 +420,14 @@ See [Configuring CA with Sequential Serial Numbers](Configuring-CA-with-Sequenti
 
 ## Known Issues
 
-  - Random serial numbers require a minimum range of eight serial
-    numbers.
-      - [Issue #2898 - Check for minimum serial number
-        range when using random serial
-        numbers](https://github.com/dogtagpki/pki/issues/2898)
+### Minimum Range ###
+
+RSNv1 require a minimum range of eight serial numbers.
+- [Issue #2898 - Check for minimum serial number range when using random serial numbers](https://github.com/dogtagpki/pki/issues/2898)
+
+### Small Entropy ###
+
+A range of 10000000 numbers only provides less than 14 bits of entropy. In contrast, RSNv3 supports the full 160 bits of entropy as defined in [RFC 5280](https://tools.ietf.org/html/rfc5280).
 
 # See Also
 
