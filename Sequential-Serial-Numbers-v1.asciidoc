@@ -162,6 +162,12 @@ However, with Simple Paged Results for some operations the code has to retrieve 
 
 This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
 
+== Maintenance ==
+
+SSNv1 needs to check which serial numbers are already issued in the range before it can issue the next one, and the code is quite complicated, so pruning old certificates from the database is not supported because it's risky and difficult to test properly.
+
+This issue does not exist in link:Random-Serial-Numbers-v3[Random Serial Numbers v3].
+
 == Security ==
 
 SSNv1 needs to store the range information in the `CS.cfg`. This means the server needs to have a write access to the configuration file which can pose a security risk if the server is compromised.
