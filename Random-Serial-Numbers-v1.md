@@ -319,37 +319,6 @@ New Certificate Serial Number Configuration:
 
 ## How to Use Random Certificate Serial Numbers
 
-### How to Enable Random Certificate Serial Numbers
-
-See [Configuring CA with Random Serial Numbers v1](Configuring-CA-with-Random-Serial-Numbers-v1).
-
-### How to Enable Random Certificate Serial Numbers during CA Configuration
-
-Here are steps allowing to enable random certificate serial numbers
-during CA configuration for PKI 9:
-
-  - Run pkicreate
-  - Stop CA
-  - Update CA's CS.cfg file by setting:
-
-> 
-> 
->     dbs.enableSerialManagement=true
->     dbs.enableRandomSerialNumbers=true
->     dbs.randomSerialNumberCounter=0
-
-  - Start CA
-  - Run CA's configuration wizard
-
-  
-Random certificate serial numbers are inherited via CA cloning, so CA
-clones require no special configuration.  
-
-![CA with Random Serial Numbers](https://www.dogtagpki.org/images/8/8b/Random-syscerts.png
-"CA with Random Serial Numbers")
-
-For PKI 10 see [Installing CA with Random Serial Numbers v1](Installing-CA-with-Random-Serial-Numbers-v1).
-
 ### Agent and End Entity User Interface
 
 Enabling random serial number assignment method breaks usability of
@@ -431,4 +400,7 @@ A range of 10000000 numbers only provides less than 14 bits of entropy. In contr
 
 # See Also
 
-  - [Random Serial Numbers](Random-Serial-Numbers "wikilink")
+* [Random Serial Numbers](Random-Serial-Numbers "wikilink")
+* [PKI 9 Installing CA with Random Serial Numbers v1](PKI-9-Installing-CA-with-Random-Serial-Numbers-v1)
+* [PKI 10 Installing CA with Random Serial Numbers v1](Installing-CA-with-Random-Serial-Numbers-v1)
+* [Configuring CA with Random Serial Numbers v1](Configuring-CA-with-Random-Serial-Numbers-v1)
