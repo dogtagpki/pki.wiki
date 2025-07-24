@@ -124,3 +124,6 @@ The second problem is, the serial number jumps from 36 (0x24) to 49 (0x31). This
 
 These issues have been addressed in link:Sequential-Serial-Numbers-v2[Sequential Serial Numbers v2].
 
+= See Also =
+
+* link:Installing-CA-with-Sequential-Serial-Numbers-v1[Installing CA with Sequential Serial Numbers v1]
