@@ -127,7 +127,7 @@ The range progression will look like the following:
 
 |===
 
-= Known Issues =
+= Issues =
 
 == Incorrect Parameter Parsing ==
 
