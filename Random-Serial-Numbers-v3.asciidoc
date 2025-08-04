@@ -8,7 +8,7 @@ Prior to version 11.5, PKI provided the following mechanisms which rely on distr
 * link:Sequential-Serial-Numbers-v2[Updated range-based sequential serial numbers] (i.e. SSNv2): This was provided to fix issues in SSNv1.
 * link:Random-Certificate-Serial-Numbers-v1[Range-based random serial numbers] (i.e. RSNv1): This can be enabled on top of SSNv1.
 
-As described in the above documents, there is a number of design and implementation issues in the older serial number generators, some of which are difficult to fix:
+As described in the above documents, there is a number of design and implementation issues in the older serial number generators, some of which are difficult to fix, including:
 
 * link:Sequential-Serial-Numbers-v1#performance[Performance]
 * link:Sequential-Serial-Numbers-v1#maintenance[Maintenance]
