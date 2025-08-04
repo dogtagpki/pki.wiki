@@ -8,11 +8,18 @@ Prior to version 11.5, PKI provided the following mechanisms which rely on distr
 * link:Sequential-Serial-Numbers-v2[Updated range-based sequential serial numbers] (i.e. SSNv2): This was provided to fix issues in SSNv1.
 * link:Random-Certificate-Serial-Numbers-v1[Range-based random serial numbers] (i.e. RSNv1): This can be enabled on top of SSNv1.
 
-As described in these documents, there is a number of design and implementation issues which are difficult to fix. By design these mechanisms store the state of the number generators in memory, in local configuration file, and in DS database, so the code is quite complex and if the server crashes there is a risk that the state may become corrupted and it could be difficult to recover from.
+As described in the above documents, there is a number of design and implementation issues in the older serial number generators, some of which are difficult to fix:
 
-These mechanisms also rely on VLV functionality which has been deprecated and has degraded performance in newer DS versions.
+* link:Sequential-Serial-Numbers-v1#performance[Performance]
+* link:Sequential-Serial-Numbers-v1#maintenance[Maintenance]
+* link:Sequential-Serial-Numbers-v1#security[Security]
+* link:Sequential-Serial-Numbers-v1#reliability[Reliability]
+* link:Sequential-Serial-Numbers-v1#scalability[Scalability]
+* link:Sequential-Serial-Numbers-v1#cost[Cost]
+* link:Random-Serial-Numbers-v1#minimum-range-requirement[Minimum range requirement]
+* link:https://github.com/dogtagpki/pki/wiki/Random-Serial-Numbers-v1#small-entropy[Small entropy]
 
-Also, these mechanisms may not work well in cloud environment since the design assumes that at least there will be one server running so a new replica can request a new range from it. In cloud environment the containers are generally short-lived and might be scaled down so that nothing is running at all.
+RSNv3 addresses many of these issues.
 
 = Alternatives =
 
