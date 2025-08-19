@@ -1,6 +1,6 @@
 = Overview =
 
-PKI provides a set of CLIs to manage the lightweight CAs (LWCA).
+PKI provides a set of CLIs to manage the link:Lightweight-CA[lightweight CAs] (LWCA).
 
 *Note:* The current LWCA implementation has some limitations:
 
