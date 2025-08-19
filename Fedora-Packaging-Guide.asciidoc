@@ -116,19 +116,27 @@ $ git checkout <original branch>
 $ git pull
 ----
 
-= Creating a Scratch Build =
+= Building a Single Package =
 
-To create a scratch build:
+If this is the only package to be built, it can be built directly without a side tag.
+
+A scratch build can optionally be created before creating the official build. To create a scratch build:
 
 ----
 $ fedpkg scratch-build
 ----
 
-The scratch build be created in https://koji.fedoraproject.org.
+To create the official build:
 
-= Building with Side Tag =
+----
+$ fedpkg build --target <side tag>
+----
 
-A side tag can be used to update multiple packages at the same time (i.e. avoid partial update).
+The scratch/official build will be created in https://koji.fedoraproject.org.
+
+= Building Multiple Packages =
+
+If this package must be built together with some other packages (i.e. to avoid partial update), use a side tag to make sure the dependencies are available.
 
 To list existing side tags:
 
@@ -142,7 +150,13 @@ To request a new side tag:
 $ fedpkg request-side-tag
 ----
 
-To build a package with the side tag:
+To create a scratch build with the side tag:
+
+----
+$ fedpkg scratch-build --target <side tag>
+----
+
+To create the official build with the side tag:
 
 ----
 $ fedpkg build --target <side tag>
