@@ -84,3 +84,7 @@ Several web templates have been updated and these updates will need to be deploy
 = History =
 
 See link:Lightweight-CA-History[Lightweight CA History].
+
+= See Also =
+
+* link:PKI-CA-Authority-CLI[PKI CA Authority CLI]
