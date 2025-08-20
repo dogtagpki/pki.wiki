@@ -170,6 +170,13 @@ $ koji wait-repo --build <package NVR> <side tag>
 
 Once all packages are built, create an update in link:https://bodhi.fedoraproject.org[Bodhi] using the side tag.
 
+If necessary, the tags can be updated with the following commands:
+
+----
+$ koji tag <side tag> <package NVR>
+$ koji untag <side tag> <package NVR>
+----
+
 See also link:https://fedoraproject.org/wiki/User:Nphilipp/Package_update_HOWTO#Multiple_Packages[Package update HOWTO - Multiple Packages].
 
 = Mailing List =
