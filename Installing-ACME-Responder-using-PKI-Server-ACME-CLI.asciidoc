@@ -88,7 +88,7 @@ Enter the base DN for the ACME subtree.
 Once the ACME database is configured, it can be initialized with the following command:
 
 ----
-$ pki-server acme-database-create
+$ pki-server acme-database-init
 ----
 
 Alternatively, the ACME database can be initialized manually with LDAP tools.
