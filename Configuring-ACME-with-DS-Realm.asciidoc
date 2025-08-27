@@ -49,7 +49,7 @@ $ pki-server acme-realm-init
 
 Alternatively, the ACME realm can be initialized manually with LDAP tools.
 
-Create the ACME realm subtree by importing link:https://github.com/dogtagpki/pki/blob/master/base/acme/realm/ds/create.ldif[/usr/share/pki/acme/realm/ds/create.ldif] with the following command:
+Create the DS subtrees for ACME realm by importing link:https://github.com/dogtagpki/pki/blob/master/base/acme/realm/ds/create.ldif[/usr/share/pki/acme/realm/ds/create.ldif] with the following command:
 
 ----
 $ ldapadd \
