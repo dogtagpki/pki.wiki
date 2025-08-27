@@ -22,7 +22,7 @@ To change the current value, enter the new value.
 To remove the current value, enter a blank space.
 
 Enter the type of the realm. Available types: ds, in-memory, postgresql.
-  Database Type: ds
+  Realm Type: ds
 
 Enter the location of the LDAP server (e.g. ldap://localhost.localdomain:389).
   Server URL [ldap://localhost.localdomain:389]: ldap://ds.example.com:3389
