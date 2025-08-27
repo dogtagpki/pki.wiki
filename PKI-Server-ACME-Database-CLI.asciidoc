@@ -47,3 +47,5 @@ Enter the password for basic authentication.
 ----
 $ pki-server acme-database-init
 ----
+
+*Availability:* Since PKI 11.9.
