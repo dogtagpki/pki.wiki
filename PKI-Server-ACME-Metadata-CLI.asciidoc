@@ -1,0 +1,31 @@
+= Displaying ACME Metadata Configuration =
+
+----
+$ pki-server acme-metadata-show
+  Terms of Service: https://www.dogtagpki.org/wiki/PKI_ACME_Responder
+  Website: https://www.dogtagpki.org/wiki/PKI_ACME_Responder
+  CAA Identities: dogtagpki.org
+  External Account Required: false
+----
+
+= Modifying ACME Metadata Configuration =
+
+----
+$ pki-server acme-metadata-mod
+The current value is displayed in the square brackets.
+To keep the current value, simply press Enter.
+To change the current value, enter the new value.
+To remove the current value, enter a blank space.
+
+Enter the location of the terms of service.
+  Terms of Service [https://www.dogtagpki.org/wiki/PKI_ACME_Responder]: 
+
+Enter the location of the website.
+  Website [https://www.dogtagpki.org/wiki/PKI_ACME_Responder]: 
+
+Enter the CAA identities.
+  CAA Identities [dogtagpki.org]: 
+
+Enter true/false whether an external account is required.
+  External Account Required [false]: 
+----
