@@ -29,7 +29,7 @@ To keep the current value, simply press Enter.
 To change the current value, enter the new value.
 To remove the current value, enter a blank space.
 
-Enter the type of the database. Available types: in-memory, postgresql.
+Enter the type of the database. Available types: ds, in-memory, ldap, openldap, postgresql.
   Database Type [postgresql]: 
 
 Enter the location of the PostgreSQL server.
