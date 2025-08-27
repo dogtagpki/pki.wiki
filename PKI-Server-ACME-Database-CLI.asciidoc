@@ -1,0 +1,31 @@
+= Displaying ACME Database Configuration =
+
+----
+$ pki-server acme-database-show
+  Database Type: postgresql
+  Server URL: jdbc:postgresql://localhost:5432/acme
+  Username: acme
+  Password: ********
+----
+
+= Modifying ACME Database Configuration =
+
+----
+$ pki-server acme-database-mod
+The current value is displayed in the square brackets.
+To keep the current value, simply press Enter.
+To change the current value, enter the new value.
+To remove the current value, enter a blank space.
+
+Enter the type of the database. Available types: in-memory, postgresql.
+  Database Type [postgresql]: 
+
+Enter the location of the PostgreSQL server.
+  Server URL [jdbc:postgresql://localhost:5432/acme]: 
+
+Enter the username for basic authentication.
+  Username [acme]: 
+
+Enter the password for basic authentication.
+  Password [********]: 
+----
