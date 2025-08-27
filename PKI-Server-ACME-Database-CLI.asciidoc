@@ -41,3 +41,9 @@ Enter the username for basic authentication.
 Enter the password for basic authentication.
   Password [********]: 
 ----
+
+= Initializing ACME Database =
+
+----
+$ pki-server acme-database-init
+----
