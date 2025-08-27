@@ -43,7 +43,7 @@ It can be enabled with the following parameter:
 monitor.enabled=true
 ----
 
-= Initializing ACME database =
+= Initializing ACME Database =
 
 Once the ACME database is configured, it can be initialized with the following command:
 
