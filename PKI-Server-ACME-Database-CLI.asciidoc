@@ -1,5 +1,17 @@
 = Displaying ACME Database Configuration =
 
+Database configuration for DS:
+----
+$ pki-server acme-database-show
+  Database Type: ds
+  Server URL: ldap://ds.example.com:3389
+  Authentication Type: BasicAuth
+  Bind DN: cn=Directory Manager
+  Bind Password: ********
+  Base DN: dc=acme,dc=pki,dc=example,dc=com
+----
+
+Database configuration for PostgreSQL:
 ----
 $ pki-server acme-database-show
   Database Type: postgresql
