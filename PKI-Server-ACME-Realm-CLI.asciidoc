@@ -1,3 +1,17 @@
+= Displaying ACME Realm Configuration =
+
+Realm configuration for DS:
+----
+$ pki-server acme-realm-show
+  Realm Type: ds
+  Server URL: ldap://ds.example.com:3389
+  Authentication Type: BasicAuth
+  Bind DN: cn=Directory Manager
+  Bind Password: ********
+  Users DN: ou=people,dc=acme,dc=pki,dc=example,dc=com
+  Groups DN: ou=groups,dc=acme,dc=pki,dc=example,dc=com
+----
+
 = Modifying ACME Realm Configuration =
 
 ----
