@@ -42,3 +42,11 @@ Enter the base DN for the ACME users subtree.
 Enter the base DN for the ACME groups subtree.
   Groups DN [ou=groups,dc=acme,dc=pki,dc=example,dc=com]:
 ----
+
+= Initializing ACME Realm =
+
+----
+$ pki-server acme-realm-init
+----
+
+*Availability:* Since PKI 11.9.
