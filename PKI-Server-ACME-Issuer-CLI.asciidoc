@@ -18,7 +18,7 @@ To keep the current value, simply press Enter.
 To change the current value, enter the new value.
 To remove the current value, enter a blank space.
 
-Enter the type of the certificate issuer. Available types: pki.
+Enter the type of the certificate issuer. Available types: nss, pki.
   Issuer Type [pki]: 
 
 Enter the location of the PKI server.
