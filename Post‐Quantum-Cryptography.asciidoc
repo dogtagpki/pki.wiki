@@ -7,3 +7,4 @@
 * link:https://packages.fedoraproject.org/pkgs/liboqs/liboqs-devel/[Fedora: liboqs-devel]
 * link:https://github.com/open-quantum-safe/oqs-provider/[GitHub: open-quantum-safe/oqs-provider]
 * link:https://qubip.eu/transition-of-nss-and-firefox-to-support-the-quantum-secure-internet-browsing/[NSS and Firefox Transition to PQC]
+* link:https://openssl-library.org/post/2025-02-12-openssl-3.5-go-nogo/[OpenSSL 3.5 Feature Branch Merge – Go/No-Go Decisions]
