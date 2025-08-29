@@ -11,6 +11,14 @@ To create an empty security domain database:
 $ pki-server sd-create
 ----
 
+= Add new subsystem type in the Security Domain Database =
+
+The security domain database is created with an entry for each subsystem supported. To add a new subsystem type:
+
+----
+$ pki-server sd-type-add EST
+----
+
 = Listing Subsystems in Security Domain =
 
 To list the subsystems in the security domain:
