@@ -1,13 +1,15 @@
 = Overview =
 
 This document describes the process to install a clone of an existing ACME responder.
-It assumes that the existing ACME responder is using a DS database and realm and connected to an external CA issuer.
+It assumes that the existing ACME responder is using a DS server to store the ACME database and realm and connected to an external CA issuer.
 
 = Installation Procedure =
 
-First, link:https://github.com/dogtagpki/pki/wiki/Installing-DS-Server[create] a new DS server for the new ACME responder.
+First, link:https://github.com/dogtagpki/pki/wiki/Installing-DS-Server[install] a new DS server for the new ACME responder.
 
-Then link:https://github.com/dogtagpki/389-ds-base/wiki/Configuring-DS-Replication[configure] the replication between the new DS server and the existing DS server used by the existing ACME responder.
+Then, link:https://github.com/dogtagpki/389-ds-base/wiki/Configuring-DS-Replication[configure] the replication between the new DS server and the existing DS server used by the existing ACME responder.
+
+Finally, link:Installing-ACME-Responder[install] a new ACME responder using the new DS server to store the ACME database and realm and connect it to the same external CA issuer.
 
 = See Also =
 
