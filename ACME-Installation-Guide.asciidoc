@@ -2,6 +2,7 @@
 
 * link:Installing-ACME-Responder[Installing ACME Responder]
 * link:Installing-Standalone-ACME-Responder[Installing Standalone ACME Responder] (experimental)
+* link:Installing-ACME-Responder-Clone[Installing ACME Responder Clone]
 
 = Deploying ACME Container =
 
