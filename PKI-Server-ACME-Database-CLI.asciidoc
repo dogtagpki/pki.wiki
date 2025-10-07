@@ -52,7 +52,7 @@ $ pki-server acme-database-init
 
 By default this command will create DS indexes in `userroot` backend. It can be changed using the `--ds-backend` parameter.
 
-For each additional ACME replica, link:https://github.com/dogtagpki/389-ds-base/wiki/Configuring-DS-Replication[configure] the replication between the ACME databases.
+For each additional ACME replica, link:https://github.com/dogtagpki/389-ds-base/wiki/Configuring-DS-Replication[configure] the ACME database replication.
 
 *Availability:* Since PKI 11.9.
 
