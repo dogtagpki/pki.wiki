@@ -48,6 +48,8 @@ Enter the password for basic authentication.
 $ pki-server acme-database-init
 ----
 
+By default this command will create DS indexes in `userroot` backend. It can be changed using the `--ds-backend` parameter.
+
 *Availability:* Since PKI 11.9.
 
 = Rebuilding ACME Database Indexes =
