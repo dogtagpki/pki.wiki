@@ -58,4 +58,6 @@ By default this command will create DS indexes in `userroot` backend. It can be 
 $ pki-server acme-database-index-rebuild
 ----
 
+By default this command will rebuild DS indexes in `userroot` backend. It can be changed using the `--ds-backend` parameter.
+
 *Availability:* Since PKI 11.9.
