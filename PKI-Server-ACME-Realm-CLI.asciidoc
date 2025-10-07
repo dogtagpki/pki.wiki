@@ -45,8 +45,12 @@ Enter the base DN for the ACME groups subtree.
 
 = Initializing ACME Realm =
 
+If this is the first ACME instance, initialize the ACME realm with the following command:
+
 ----
 $ pki-server acme-realm-init
 ----
+
+For each additional ACME replica, link:https://github.com/dogtagpki/389-ds-base/wiki/Configuring-DS-Replication[configure] the ACME realm replication.
 
 *Availability:* Since PKI 11.9.
