@@ -8,7 +8,7 @@ These commands can only be executed by the system administrator.
 To list the users in the subsystem:
 
 ----
-$ pki-server <subsystem>-user-find
+$ pki-server ca-user-find
   User ID: CA-localhost.localdomain-8443
   Full Name: CA-localhost.localdomain-8443
   Type: agentType 
@@ -31,11 +31,24 @@ $ pki-server <subsystem>-user-find
 To display the subsystem user info:
 
 ----
-$ pki-server <subsystem>-user-show pkidbuser
+$ pki-server ca-user-show pkidbuser
   User ID: pkidbuser
   Full Name: pkidbuser
-  Type: agentType 
-  State: 1 
+  Type: agentType
+  State: 1
+----
+
+In PKI 11.9 the command provides an option to display system attributes (e.g. `nsPagedSizeLimit`) in the subsystem user:
+
+----
+$ pki-server ca-user-show \
+    --attr nsPagedSizeLimit \
+    pkidbuser
+  User ID: pkidbuser
+  Full Name: pkidbuser
+  Type: agentType
+  State: 1
+  nsPagedSizeLimit: -1
 ----
 
 = Adding Subsystem User =
@@ -43,7 +56,7 @@ $ pki-server <subsystem>-user-show pkidbuser
 To add a subsystem user, specify the user ID, the full name, and the type:
 
 ----
-$ pki-server <subsystem>-user-add \
+$ pki-server ca-user-add \
     --full-name "Test User" \
     --type adminType \
     testuser 
@@ -56,7 +69,17 @@ In PKI 11.6 or later the user certificate can be specified with the `--cert <pat
 To modify a subsystem user, specify the user ID and the attributes to change:
 
 ----
-$ pki-server <subsystem>-user-mod testuser --add-see-also uid=testuser
+$ pki-server ca-user-mod \
+    --add-see-also uid=testuser \
+    testuser
+----
+
+In PKI 11.9 the command provides an option to modify system attributes (e.g. `nsPagedSizeLimit`) in the subsystem user:
+
+----
+$ pki-server ca-user-mod \
+    --attr nsPagedSizeLimit=-1 \
+    pkidbuser
 ----
 
 = Resetting Subsystem User Password =
@@ -64,13 +87,17 @@ $ pki-server <subsystem>-user-mod testuser --add-see-also uid=testuser
 To reset user password, specify the new password as follows:
 
 ----
-$ pki-server <subsystem>-user-mod testuser --password Secret.123
+$ pki-server ca-user-mod \
+    --password Secret.123 \
+   testuser
 ----
 
 Alternatively, the new password can be specified in a file:
 
 ----
-$ pki-server <subsystem>-user-mod testuser --password-file password.txt
+$ pki-server ca-user-mod \
+    --password-file password.txt \
+    testuser
 ----
 
 **Availability:** Since PKI 11.5
@@ -80,7 +107,7 @@ $ pki-server <subsystem>-user-mod testuser --password-file password.txt
 To remove a subsystem user, specify the user ID:
 
 ----
-$ pki-server <subsystem>-user-del testuser
+$ pki-server ca-user-del testuser
 ----
 
 **Availability:** Since PKI 11.1
