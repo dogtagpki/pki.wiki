@@ -8,7 +8,7 @@ Currently the upgrade process has to be done manually:
 
 * link:Upgrading-PKI-11-Database[Upgrading PKI 11 Database]
 * link:Upgrading-PKI-10-Database[Upgrading PKI 10 Database]
-* link:https://github.com/dogtagpki/pki/blob/master/docs/upgrade/v9/Upgrading_PKI_Database.adoc[Upgrading PKI 9 Database]
+* link:Upgrading-PKI-9-Database[Upgrading PKI 9 Database]
 
 = See Also =
 
