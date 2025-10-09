@@ -6,7 +6,7 @@ This page describes the process to upgrade a PKI 11.8 database into a PKI 11.9 d
 
 == Updating nsPagedSizeLimit ==
 
-To avoid problems when cloning a CA that uses SSNv1 or SSNv2 (see link:https://github.com/dogtagpki/pki/issues/5133[PKI Issue #5133]) the `nsPagedSizeLimit` in `pkidbuser` (if exists) needs to be changed to `-1` with the following command:
+To avoid problems when cloning a CA that uses SSNv1 or SSNv2 (see link:https://github.com/dogtagpki/pki/issues/5133[PKI Issue #5133]) the `nsPagedSizeLimit` in the LDAP user that is used by the CA to access the database (e.g. `pkidbuser`) needs to be changed to `-1` with the following command:
 
 ----
 $ pki-server ca-user-mod \
