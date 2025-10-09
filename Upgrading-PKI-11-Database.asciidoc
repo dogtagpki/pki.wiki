@@ -1,0 +1,26 @@
+= Overview =
+
+This page describes the process to upgrade a PKI 11.8 database into a PKI 11.9 database.
+
+= Upgrading from PKI 11.8 to PKI 11.9 =
+
+== Updating nsPagedSizeLimit ==
+
+To address link:https://github.com/dogtagpki/pki/issues/5133[PKI Issue #5133] the `nsPagedSizeLimit` in `pkidbuser` (if exists) needs to be changed to `-1` with the following command:
+
+----
+$ pki-server ca-user-mod \
+    --attr nsPagedSizeLimit=-1 \
+    pkidbuser
+----
+
+Alternatively, it can be changed with the following command:
+ 
+----
+$ ldapmodify -x -D "cn=Directory Manager" -w Secret.123 << EOF
+dn: uid=pkidbuser,ou=people,dc=ca,dc=example,dc=com
+changetype: modify
+replace: nsPagedSizeLimit
+nsPagedSizeLimit: -1
+EOF
+----
