@@ -1,0 +1,7 @@
+= Overview =
+
+This page describes the process to upgrade PKI 9 database.
+
+= See Also =
+
+* link:https://github.com/dogtagpki/pki/blob/master/docs/upgrade/v9/Upgrading_PKI_Database.adoc[Upgrading PKI 9 Database]
