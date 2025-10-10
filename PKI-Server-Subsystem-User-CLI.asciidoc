@@ -38,7 +38,7 @@ $ pki-server ca-user-show pkidbuser
   State: 1
 ----
 
-In PKI 11.9 the command provides an option to display internal attributes (e.g. `nsPagedSizeLimit`) in the subsystem user:
+In PKI 11.9 the command provides a `--attr` option to display an operational attribute (e.g. `nsPagedSizeLimit`) in the subsystem user:
 
 ----
 $ pki-server ca-user-show \
@@ -50,6 +50,9 @@ $ pki-server ca-user-show \
   State: 1
   nsPagedSizeLimit: -1
 ----
+
+Note that the option can be specified multiple times to display multiple operational attributes.
+To display all operational attributes, specify `--attr +`.
 
 = Adding Subsystem User =
 
