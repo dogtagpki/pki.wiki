@@ -1,0 +1,54 @@
+= Specification =
+
+----
+CertificationRequest ::= SEQUENCE {
+    certificationRequestInfo CertificationRequestInfo,
+    signatureAlgorithm AlgorithmIdentifier{{ SignatureAlgorithms }},
+    signature          BIT STRING
+}
+----
+----
+AlgorithmIdentifier {ALGORITHM:IOSet } ::= SEQUENCE {
+    algorithm          ALGORITHM.&id({IOSet}),
+    parameters         ALGORITHM.&Type({IOSet}{@algorithm}) OPTIONAL
+}
+----
+----
+SignatureAlgorithms ALGORITHM ::= {
+    ... -- add any locally defined algorithms here -- }
+----
+----
+CertificationRequestInfo ::= SEQUENCE {
+    version       INTEGER { v1(0) } (v1,...),
+    subject       Name,
+    subjectPKInfo SubjectPublicKeyInfo{{ PKInfoAlgorithms }},
+    attributes    [0] Attributes{{ CRIAttributes }}
+}
+----
+----
+SubjectPublicKeyInfo { ALGORITHM : IOSet} ::= SEQUENCE {
+    algorithm        AlgorithmIdentifier {{IOSet}},
+    subjectPublicKey BIT STRING
+}
+----
+----
+PKInfoAlgorithms ALGORITHM ::= {
+    ...  -- add any locally defined algorithms here -- }
+----
+----
+Attributes { ATTRIBUTE:IOSet } ::= SET OF Attribute{{ IOSet }}
+----
+----
+CRIAttributes  ATTRIBUTE  ::= {
+    ... -- add any locally defined attributes here -- }
+----
+----
+Attribute { ATTRIBUTE:IOSet } ::= SEQUENCE {
+    type   ATTRIBUTE.&id({IOSet}),
+    values SET SIZE(1..MAX) OF ATTRIBUTE.&Type({IOSet}{@type})
+}
+----
+
+= See Also =
+
+* link:https://datatracker.ietf.org/doc/html/rfc2986[RFC 2986 - PKCS #10: Certification Request Syntax Specification Version 1.7]
