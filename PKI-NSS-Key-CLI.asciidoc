@@ -49,9 +49,9 @@ $ pki nss-key-find --nickname ca_signing
 
 **Availability:** Since PKI 11.2
 
-= Displaying Key Details =
+= Displaying Key Info =
 
-To display key details:
+To display the info of a key with the specified ID:
 
 ----
 $ pki nss-key-show --key-id 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a591
@@ -77,12 +77,23 @@ $ pki --token HSM nss-key-show --key-id 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a5
 
 **Availability:** Since PKI 11.6
 
+To display the info of a key with the ID specified in a file:
+
+----
+$ pki --token HSM nss-key-show --key-id-file key-id.txt
+  Key ID: 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a591
+  Type: RSA
+  Algorithm: RSA
+----
+
+**Availability:** Since PKI 11.9
+
 = Creating Key in NSS Database =
 
 To create an RSA key:
 
 ----
-$ pki nss-key-create --key-type=RSA
+$ pki nss-key-create --key-type RSA
   Key ID: 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a591
   Type: RSA
   Algorithm: RSA
@@ -91,7 +102,7 @@ $ pki nss-key-create --key-type=RSA
 To create an EC key:
 
 ----
-$ pki nss-key-create --key-type=EC
+$ pki nss-key-create --key-type EC
   Key ID: 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a591
   Type: EC
   Algorithm: EC
@@ -100,13 +111,21 @@ $ pki nss-key-create --key-type=EC
 To create an AES key:
 
 ----
-$ pki nss-key-create --key-type=AES shared-secret
+$ pki nss-key-create --key-type AES shared-secret
   Nickname: shared-secret
   Type: AES
   Algorithm: AES
 ----
 
 **Availability:** Since PKI 11.3.
+
+To store the ID of the new key into a file:
+
+----
+$ pki nss-key-create --key-type ... --key-id-file key-id.txt
+----
+
+**Availability:** Since PKI 11.9.
 
 = Deleting Key from NSS Database (Not Implemented) =
 
