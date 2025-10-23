@@ -121,8 +121,7 @@ To store the ID of the new key into a file:
 ----
 $ pki nss-key-create \
     ...
-    --output-file key-id.txt \
-    --output-format key-id
+    --key-id-file key-id.txt
 ----
 
 **Availability:** Since PKI 11.9.
