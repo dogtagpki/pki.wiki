@@ -51,7 +51,7 @@ $ pki nss-key-find --nickname ca_signing
 
 = Displaying Key Info =
 
-To display the info of a key with the specified ID:
+To display the info of the specified key:
 
 ----
 $ pki nss-key-show --key-id 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a591
@@ -77,13 +77,10 @@ $ pki --token HSM nss-key-show --key-id 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a5
 
 **Availability:** Since PKI 11.6
 
-To display the info of a key with the ID specified in a file:
+To display the info of a key which the ID is specified in a file:
 
 ----
-$ pki --token HSM nss-key-show --key-id-file key-id.txt
-  Key ID: 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a591
-  Type: RSA
-  Algorithm: RSA
+$ pki nss-key-show --key-id-file key-id.txt
 ----
 
 **Availability:** Since PKI 11.9
@@ -122,7 +119,9 @@ $ pki nss-key-create --key-type AES shared-secret
 To store the ID of the new key into a file:
 
 ----
-$ pki nss-key-create --key-type ... --key-id-file key-id.txt
+$ pki nss-key-create \
+    --key-id-file key-id.txt \
+    ...
 ----
 
 **Availability:** Since PKI 11.9.
