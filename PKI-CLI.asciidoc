@@ -72,7 +72,7 @@ pki> exit
 
 PKI CLI provides a batch mode to run multiple commands at once.
 
-To run PKI CLI in batch mode, prepare the commands in a file (e.g. `pki.txt`):
+To run PKI CLI in batch mode, prepare the commands in a file (e.g. `input.txt`):
 
 ----
 # create cert request
@@ -91,7 +91,7 @@ ca-cert-issue \
 Then execute the following command:
 
 ----
-$ pki -U https://pki.example.com:8443 -n caadmin - < pki.txt
+$ pki -U https://pki.example.com:8443 -n caadmin - < input.txt
 ----
 
 **Availability:** Since PKI 11.9.
