@@ -46,6 +46,28 @@ To run the command in verbose mode:
 $ pki -v <command>
 ----
 
+= Shell Mode =
+
+PKI CLI provides a shell mode to run multiple commands interactively.
+
+To run PKI CLI in shell mode:
+
+----
+$ pki -U https://pki.example.com:8443 -n caadmin
+PKI Command-Line Interface 11.9.0
+pki> nss-cert-request \
+    --subject CN=server.example.com \
+    --ext /usr/share/pki/server/certs/sslserver.conf \
+    --csr sslserver.csr
+pki> ca-cert-issue \
+    --profile caServerCert \
+    --csr-file sslserver.csr \
+    --output-file sslserver.crt
+pki> exit
+----
+
+**Availability:** Since PKI 11.9.
+
 = Options =
 
 * link:PKI-CLI-Options[PKI CLI Options]
