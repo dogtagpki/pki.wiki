@@ -68,6 +68,34 @@ pki> exit
 
 **Availability:** Since PKI 11.9.
 
+= Batch Mode =
+
+PKI CLI provides a batch mode to run multiple commands at once.
+
+To run PKI CLI in batch mode, prepare the commands in a file (e.g. `pki.txt`):
+
+----
+# create cert request
+nss-cert-request \
+    --subject CN=server.example.com \
+    --ext /usr/share/pki/server/certs/sslserver.conf \
+    --csr sslserver.csr
+
+# issue cert
+ca-cert-issue \
+    --profile caServerCert \
+    --csr-file sslserver.csr \
+    --output-file sslserver.crt
+----
+
+Then execute the following command:
+
+----
+$ pki -U https://pki.example.com:8443 -n caadmin - < pki.txt
+----
+
+**Availability:** Since PKI 11.9.
+
 = Options =
 
 * link:PKI-CLI-Options[PKI CLI Options]
