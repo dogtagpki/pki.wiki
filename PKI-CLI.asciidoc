@@ -1,6 +1,6 @@
 = Overview =
 
-PKI CLI is a client tool that can be used to access various services on PKI server.
+PKI CLI (i.e. `pki`) is a client tool that can be used to access various services on PKI server.
 
 = Installation =
 
