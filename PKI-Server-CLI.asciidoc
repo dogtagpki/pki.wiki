@@ -1,6 +1,6 @@
 = Overview =
 
-The `pki-server` command is a tool for managing PKI servers on the local machine. The command does not require an authentication, but it can only be run by the system administrator.
+PKI Server CLI (i.e. `pki-server`) is a server tool for managing PKI servers on the local machine. The command does not require an authentication, but it can only be run by the system administrator.
 
 = Usage =
 
@@ -35,6 +35,60 @@ To run the command in verbose mode:
 ----
 $ pki-server -v <command>
 ----
+
+= Shell Mode =
+
+PKI Server CLI provides a shell mode to run multiple commands interactively.
+
+To run PKI Server CLI in shell mode:
+
+----
+$ pki-server
+PKI Server Command-Line Interface 11.9.0
+pki-server> ca-user-add \
+    --full-name Administrator \
+    --type adminType \
+    admin
+pki-server> ca-user-cert-add \
+    --cert admin.crt \
+    admin
+pki-server> ca-user-role-add admin "Administrators"
+pki-server> ca-user-role-add admin "Certificate Manager Agents"
+pki-server> exit
+----
+
+**Availability:** Since PKI 11.9.
+
+= Batch Mode =
+
+PKI Server CLI provides a batch mode to run multiple commands at once.
+
+To run PKI Server CLI in batch mode, prepare the commands in a file (e.g. `input.txt`):
+
+----
+# create admin user
+ca-user-add \
+    --full-name Administrator \
+    --type adminType \
+    admin
+
+# import admin cert
+ca-user-cert-add \
+    --cert admin.crt \
+    admin
+
+# assign admin roles
+ca-user-role-add admin "Administrators"
+ca-user-role-add admin "Certificate Manager Agents"
+----
+
+Then execute the following command:
+
+----
+$ pki-server - < input.txt
+----
+
+**Availability:** Since PKI 11.9.
 
 = Server Management Commands =
 
