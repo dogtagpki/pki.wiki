@@ -63,7 +63,7 @@ pki-server> exit
 
 PKI Server CLI provides a batch mode to run multiple commands at once.
 
-To run PKI Server CLI in batch mode, prepare the commands in a file (e.g. `input.txt`):
+To run PKI Server CLI in batch mode, prepare the commands in a file (e.g. `script.txt`):
 
 ----
 # create admin user
@@ -85,7 +85,7 @@ ca-user-role-add admin "Certificate Manager Agents"
 Then execute the following command:
 
 ----
-$ pki-server - < input.txt
+$ pki-server - < script.txt
 ----
 
 **Availability:** Since PKI 11.9.
