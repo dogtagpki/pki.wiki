@@ -1,0 +1,7 @@
+= Building Packages in COPR =
+
+----
+$ copr build-package <repo> -r centos-stream-10-x86_64 --name apache-parent
+$ copr build-package <repo> -r centos-stream-10-x86_64 --name jboss-parent
+$ copr build-package <repo> -r centos-stream-10-x86_64 --name jdeparser
+----
