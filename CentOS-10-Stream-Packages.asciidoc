@@ -1,8 +1,13 @@
-= Forking Fedora dist-git Repository =
+= Cloning Fedora dist-git Repository =
 
 ----
 $ fedpkg clone apache-parent
 $ cd apache-parent
+----
+
+= Forking Fedora dist-git Repository =
+
+----
 $ fedpkg fork
 $ git remote add <username> ssh://<username>@pkgs.fedoraproject.org/forks/<username>/rpms/apache-parent.git
 $ git fetch <username>
