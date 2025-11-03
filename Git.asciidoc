@@ -2,6 +2,13 @@
 
 This page describes commonly used `git` commands.
 
+= Configuration =
+
+----
+$ git config --global user.name "FirstName LastName"
+$ git config --global user.email "username@example.com"
+----
+
 = Pulling Changes =
 
 To pull the latest changes:
