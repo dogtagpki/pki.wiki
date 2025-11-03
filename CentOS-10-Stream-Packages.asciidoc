@@ -7,6 +7,12 @@ $ fedpkg fork
 $ git remote add <username> ssh://<username>@pkgs.fedoraproject.org/forks/<username>/rpms/apache-parent.git
 ----
 
+= Creating COPR Packages =
+
+----
+$ copr add-package-distgit <repo> --name apache-parent --distgit fedora --namespace forks/<username>
+----
+
 = Building Packages in COPR =
 
 ----
