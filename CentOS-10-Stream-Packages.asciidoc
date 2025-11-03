@@ -1,4 +1,4 @@
-= Forking Fedora dist-git Repositories =
+= Forking Fedora dist-git Repository =
 
 ----
 $ fedpkg clone apache-parent
@@ -8,20 +8,28 @@ $ git remote add <username> ssh://<username>@pkgs.fedoraproject.org/forks/<usern
 $ git fetch <username>
 ----
 
-= Adding CentOS dist-git Repositories =
+= Adding CentOS dist-git Repository =
 
 ----
 $ git remote add centos git@gitlab.com:redhat/centos-stream/rpms/apache-parent.git
 $ git fetch centos
 ----
 
-= Creating COPR Packages =
+= Creating COPR Package =
+
+To add a new COPR package:
 
 ----
 $ copr add-package-distgit <repo> --name apache-parent --distgit fedora --namespace forks/<username>
 ----
 
-= Building Packages in COPR =
+To update an existing COPR package:
+
+----
+$ copr edit-package-distgit <repo> --name apache-parent --distgit fedora --namespace forks/<username>
+----
+
+= Building COPR Package =
 
 To build for CentOS 10 specifically:
 
