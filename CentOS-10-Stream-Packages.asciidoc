@@ -5,6 +5,14 @@ $ fedpkg clone apache-parent
 $ cd apache-parent
 $ fedpkg fork
 $ git remote add <username> ssh://<username>@pkgs.fedoraproject.org/forks/<username>/rpms/apache-parent.git
+$ git fetch <username>
+----
+
+= Adding CentOS dist-git Repositories =
+
+----
+$ git remote add centos git@gitlab.com:redhat/centos-stream/rpms/apache-parent.git
+$ git fetch centos
 ----
 
 = Creating COPR Packages =
@@ -17,6 +25,4 @@ $ copr add-package-distgit <repo> --name apache-parent --distgit fedora --namesp
 
 ----
 $ copr build-package <repo> -r centos-stream-10-x86_64 --name apache-parent
-$ copr build-package <repo> -r centos-stream-10-x86_64 --name jboss-parent
-$ copr build-package <repo> -r centos-stream-10-x86_64 --name jdeparser
 ----
