@@ -1,23 +1,29 @@
 = Cloning Fedora dist-git Repository =
 
 ----
-$ fedpkg clone apache-parent
-$ cd apache-parent
+$ fedpkg clone <package>
+$ cd <package>
+----
+
+= Adding CentOS dist-git Repository =
+
+----
+$ git remote add centos git@gitlab.com:redhat/centos-stream/rpms/<package>.git
+$ git fetch centos
 ----
 
 = Forking Fedora dist-git Repository =
 
 ----
 $ fedpkg fork
-$ git remote add <username> ssh://<username>@pkgs.fedoraproject.org/forks/<username>/rpms/apache-parent.git
+$ git remote add <username> ssh://<username>@pkgs.fedoraproject.org/forks/<username>/rpms/<package>.git
 $ git fetch <username>
 ----
 
-= Adding CentOS dist-git Repository =
+= Pushing Changes to Forked Fedora dist-git Repository =
 
 ----
-$ git remote add centos git@gitlab.com:redhat/centos-stream/rpms/apache-parent.git
-$ git fetch centos
+$ git push <username> <branch>
 ----
 
 = Creating COPR Package =
@@ -25,13 +31,13 @@ $ git fetch centos
 To add a new COPR package:
 
 ----
-$ copr add-package-distgit <repo> --name apache-parent --distgit fedora --namespace forks/<username>
+$ copr add-package-distgit <repo> --name <package> --distgit fedora --namespace forks/<username>
 ----
 
 To update an existing COPR package:
 
 ----
-$ copr edit-package-distgit <repo> --name apache-parent --distgit fedora --namespace forks/<username>
+$ copr edit-package-distgit <repo> --name <package> --distgit fedora --namespace forks/<username>
 ----
 
 = Building COPR Package =
@@ -39,11 +45,11 @@ $ copr edit-package-distgit <repo> --name apache-parent --distgit fedora --names
 To build for CentOS 10 specifically:
 
 ----
-$ copr build-package <repo> -r centos-stream-10-x86_64 --name apache-parent
+$ copr build-package <repo> --name <package> -r centos-stream-10-x86_64
 ----
 
 To build for for all platforms except CentOS 9:
 
 ----
-$ copr build-package <repo> --exclude-chroot centos-stream-9-x86_64 --name apache-parent
+$ copr build-package <repo> --name <package> --exclude-chroot centos-stream-9-x86_64
 ----
