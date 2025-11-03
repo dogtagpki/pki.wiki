@@ -53,3 +53,7 @@ To build for for all platforms except CentOS 9:
 ----
 $ copr build-package <repo> --name <package> --exclude-chroot centos-stream-9-x86_64
 ----
+
+= See Also =
+
+* link:CentOS-Packaging-Guide[CentOS Packaging Guide]
