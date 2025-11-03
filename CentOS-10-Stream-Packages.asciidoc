@@ -23,6 +23,14 @@ $ copr add-package-distgit <repo> --name apache-parent --distgit fedora --namesp
 
 = Building Packages in COPR =
 
+To build for CentOS 10 specifically:
+
 ----
 $ copr build-package <repo> -r centos-stream-10-x86_64 --name apache-parent
+----
+
+To build for for all platforms except CentOS 9:
+
+----
+$ copr build-package <repo> --exclude-chroot centos-stream-9-x86_64 --name apache-parent
 ----
