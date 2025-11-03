@@ -28,3 +28,7 @@
 | link:https://github.com/jdeparser/jdeparser2/tree/2.0.3.Final[2.0.3.Final]
 | link:https://gitlab.com/redhat/centos-stream/rpms/jdeparser/-/tree/c9s[c9s]
 |===
+
+= See Also =
+
+* link:CentOS-Packaging-Guide[CentOS Packaging Guide]
