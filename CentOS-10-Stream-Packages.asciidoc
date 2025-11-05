@@ -57,3 +57,4 @@ $ copr build-package <repo> --name <package> --exclude-chroot centos-stream-9-x8
 = See Also =
 
 * link:CentOS-Packaging-Guide[CentOS Packaging Guide]
+* link:Building-Packages-in-COPR-Repository[Building Packages in COPR Repository]
