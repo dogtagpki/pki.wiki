@@ -27,7 +27,6 @@ copr_url = https://copr.fedorainfracloud.org
 $ copr build-package <repo> --name apache-parent
 $ copr build-package <repo> --name apache-logging-parent
 $ copr build-package <repo> --name jdeparser
-$ copr build-package <repo> --name replacer
 $ copr build-package <repo> --name jboss-parent
 $ copr build-package <repo> --name jboss-logging
 $ copr build-package <repo> --name jboss-logging-tools
@@ -37,6 +36,7 @@ $ copr build-package <repo> --name jboss-jaxrs-2.0-api
 = Building Jackson Packages =
 
 ----
+$ copr build-package <repo> --name replacer
 $ copr build-package <repo> --name fasterxml-oss-parent
 $ copr build-package <repo> --name jackson-parent
 $ copr build-package <repo> --name jackson-bom
