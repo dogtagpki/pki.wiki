@@ -24,42 +24,41 @@ copr_url = https://copr.fedorainfracloud.org
 = Building Dependencies =
 
 ----
-$ copr build-package --name apache-parent @pki/master
-$ copr build-package --name apache-logging-parent @pki/master
-$ copr build-package --name jdeparser @pki/master
-$ copr build-package --name replacer @pki/master
-$ copr build-package --name jaxb-api @pki/master
-$ copr build-package --name jboss-parent @pki/master
-$ copr build-package --name jboss-logging @pki/master
-$ copr build-package --name jboss-logging-tools @pki/master
-$ copr build-package --name jboss-jaxrs-2.0-api @pki/master
+$ copr build-package <repo> --name apache-parent
+$ copr build-package <repo> --name apache-logging-parent
+$ copr build-package <repo> --name jdeparser
+$ copr build-package <repo> --name replacer
+$ copr build-package <repo> --name jboss-parent
+$ copr build-package <repo> --name jboss-logging
+$ copr build-package <repo> --name jboss-logging-tools
+$ copr build-package <repo> --name jboss-jaxrs-2.0-api
 ----
 
 = Building Jackson Packages =
 
 ----
-$ copr build-package --name fasterxml-oss-parent @pki/master
-$ copr build-package --name jackson-parent @pki/master
-$ copr build-package --name jackson-bom @pki/master
-$ copr build-package --name jackson-annotations @pki/master
-$ copr build-package --name jackson-core @pki/master
-$ copr build-package --name jackson-databind @pki/master
-$ copr build-package --name jackson-modules-base @pki/master
-$ copr build-package --name jackson-jaxrs-providers @pki/master
+$ copr build-package <repo> --name fasterxml-oss-parent
+$ copr build-package <repo> --name jackson-parent
+$ copr build-package <repo> --name jackson-bom
+$ copr build-package <repo> --name jackson-annotations
+$ copr build-package <repo> --name jackson-core
+$ copr build-package <repo> --name jackson-databind
+$ copr build-package <repo> --name jackson-modules-base
+$ copr build-package <repo> --name jackson-jaxrs-providers
 ----
 
 = Building RESTEasy Packages =
 
 ----
-$ copr build-package --name resteasy @pki/master
+$ copr build-package <repo> --name resteasy
 ----
 
 = Building PKI Packages =
 
 ----
-$ copr build-package --name jss @pki/master
-$ copr build-package --name ldapjdk @pki/master
-$ copr build-package --name pki @pki/master
+$ copr build-package <repo> --name jss
+$ copr build-package <repo> --name ldapjdk
+$ copr build-package <repo> --name pki
 ----
 
 = See Also =
