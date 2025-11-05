@@ -47,6 +47,7 @@ a| image::https://github.com/dogtagpki/pki/workflows/IPA%20Tests/badge.svg[IPA T
 * link:Configuring-Test-Repository[Configuring Test Repository]
 * link:Configuring-Test-Database[Configuring Test Database]
 * link:Configuring-Test-Matrix[Configuring Test Matrix]
+* link:https://github.com/dogtagpki/pki/wiki/Configuring-Sonar-Token[Configuring Sonar Token]
 
 = See Also =
 
