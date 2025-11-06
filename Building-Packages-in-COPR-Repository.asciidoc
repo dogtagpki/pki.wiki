@@ -87,19 +87,19 @@ copr_url = https://copr.fedorainfracloud.org
 
 = Creating Packages in COPR =
 
-To add a new COPR package from Fedora dist-git:
+To create a new COPR package using Fedora dist-git:
 
 ----
 $ copr add-package-distgit <repo> --name <package> --distgit fedora
 ----
 
-To update an existing COPR package:
+To update an existing COPR package to use Fedora dist-git:
 
 ----
 $ copr edit-package-distgit <repo> --name <package> --distgit fedora
 ----
 
-By default it will use Fedora `rawhide` dist-git branch.
+By default it will use Fedora's `rawhide` dist-git branch.
 To use someone's dist-git branch, specify `--namespace forks/<username>`.
 
 = Building Dependencies =
