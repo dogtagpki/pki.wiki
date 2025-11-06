@@ -102,7 +102,11 @@ $ copr edit-package-distgit <repo> --name <package> --distgit fedora
 By default it will use Fedora's `rawhide` dist-git branch.
 To use someone's dist-git branch, specify `--namespace forks/<username>`.
 
-= Building Dependencies =
+= Building Packages in COPR =
+
+**Note:** Currently it's not possible to build for CentOS 9 in COPR, so execute the `copr build-package` commands with `--exclude-chroot centos-stream-9-*` option.
+
+== Building Dependencies ==
 
 ----
 $ copr build-package <repo> --name apache-parent
@@ -115,7 +119,7 @@ $ copr build-package <repo> --name jboss-logging-tools
 $ copr build-package <repo> --name jboss-jaxrs-2.0-api
 ----
 
-= Building Jackson Packages =
+== Building Jackson Packages ==
 
 ----
 $ copr build-package <repo> --name fasterxml-oss-parent
@@ -128,13 +132,13 @@ $ copr build-package <repo> --name jackson-modules-base
 $ copr build-package <repo> --name jackson-jaxrs-providers
 ----
 
-= Building RESTEasy Packages =
+== Building RESTEasy Packages ==
 
 ----
 $ copr build-package <repo> --name resteasy
 ----
 
-= Building PKI Packages =
+== Building PKI Packages ==
 
 ----
 $ copr build-package <repo> --name jss
