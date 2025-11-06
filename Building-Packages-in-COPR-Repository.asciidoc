@@ -55,6 +55,15 @@ This page describes the process to rebuild packages in a COPR repository (e.g. l
 
 | resteasy
 | link:https://src.fedoraproject.org/rpms/resteasy/tree/rawhide[fedora/rawhide]
+
+| jss
+| link:https://github.com/dogtagpki/jss[upstream/master]
+
+| ldapjdk
+| link:https://github.com/dogtagpki/ldap-sdk[upstream/master]
+
+| pki
+| link:https://github.com/dogtagpki/pki[upstream/master]
 |===
 
 = Installing COPR CLI =
@@ -99,6 +108,7 @@ To use someone's dist-git branch, specify `--namespace forks/<username>`.
 $ copr build-package <repo> --name apache-parent
 $ copr build-package <repo> --name apache-logging-parent
 $ copr build-package <repo> --name jdeparser
+$ copr build-package <repo> --name replacer
 $ copr build-package <repo> --name jboss-parent
 $ copr build-package <repo> --name jboss-logging
 $ copr build-package <repo> --name jboss-logging-tools
@@ -108,7 +118,6 @@ $ copr build-package <repo> --name jboss-jaxrs-2.0-api
 = Building Jackson Packages =
 
 ----
-$ copr build-package <repo> --name replacer
 $ copr build-package <repo> --name fasterxml-oss-parent
 $ copr build-package <repo> --name jackson-parent
 $ copr build-package <repo> --name jackson-bom
