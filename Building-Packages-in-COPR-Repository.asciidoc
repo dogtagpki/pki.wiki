@@ -3,67 +3,87 @@
 This page describes the process to rebuild packages in a COPR repository (e.g. link:https://copr.fedorainfracloud.org/coprs/g/pki/master[@pki/master]).
 
 |===
-| Package | Source
+| Package | Source | Notes
 
 | apache-parent
 | link:https://src.fedoraproject.org/fork/edewata/rpms/apache-parent/tree/rawhide[edewata/rawhide]
+| The maintainer is unwilling to merge link:https://src.fedoraproject.org/rpms/apache-parent/pull-request/12[PR #12]. The package also cannot be built on CentOS 9.
 
 | apache-logging-parent
 | link:https://src.fedoraproject.org/rpms/apache-logging-parent/tree/rawhide[fedora/rawhide]
+|
 
 | jdeparser
 | link:https://src.fedoraproject.org/rpms/jdeparser/tree/rawhide[fedora/rawhide]
+|
 
 | jboss-parent
 | link:https://src.fedoraproject.org/rpms/jboss-parent/tree/rawhide[fedora/rawhide]
+|
 
 | jboss-logging
 | link:https://src.fedoraproject.org/rpms/jboss-logging/tree/rawhide[fedora/rawhide]
+|
 
 | jboss-logging-tools
 | link:https://src.fedoraproject.org/rpms/jboss-logging-tools/tree/rawhide[fedora/rawhide]
+|
 
 | jboss-jaxrs-2.0-api
 | link:https://src.fedoraproject.org/rpms/jboss-jaxrs-2.0-api/tree/rawhide[fedora/rawhide]
+|
 
 | replacer
 | link:https://src.fedoraproject.org/fork/edewata/rpms/replacer/tree/rawhide[edewata/rawhide]
+| link:https://src.fedoraproject.org/rpms/replacer/pull-request/8[PR #8] is still pending.
 
 | fasterxml-oss-parent
 | link:https://src.fedoraproject.org/rpms/fasterxml-oss-parent/tree/rawhide[fedora/rawhide]
+|
 
 | jackson-parent
 | link:https://src.fedoraproject.org/rpms/jackson-parent/tree/rawhide[fedora/rawhide]
+|
 
 | jackson-bom
 | link:https://src.fedoraproject.org/rpms/jackson-bom/tree/rawhide[fedora/rawhide]
+|
 
 | jackson-annotations
 | link:https://src.fedoraproject.org/rpms/jackson-annotations/tree/rawhide[fedora/rawhide]
+|
 
 | jackson-core
 | link:https://src.fedoraproject.org/rpms/jackson-core/tree/rawhide[fedora/rawhide]
+|
 
 | jackson-databind
 | link:https://src.fedoraproject.org/rpms/jackson-databind/tree/rawhide[fedora/rawhide]
+|
 
 | jackson-modules-base
 | link:https://src.fedoraproject.org/rpms/jackson-modules-base/tree/rawhide[fedora/rawhide]
+|
 
 | jackson-jaxrs-providers
 | link:https://src.fedoraproject.org/rpms/jackson-jaxrs-providers/tree/rawhide[fedora/rawhide]
+|
 
 | resteasy
 | link:https://src.fedoraproject.org/rpms/resteasy/tree/rawhide[fedora/rawhide]
+|
 
 | jss
 | link:https://github.com/dogtagpki/jss[upstream/master]
+|
 
 | ldapjdk
 | link:https://github.com/dogtagpki/ldap-sdk[upstream/master]
+|
 
 | pki
 | link:https://github.com/dogtagpki/pki[upstream/master]
+|
 |===
 
 = Installing COPR CLI =
