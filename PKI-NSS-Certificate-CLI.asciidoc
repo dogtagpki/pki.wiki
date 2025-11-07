@@ -91,6 +91,18 @@ To export a certificate from NSS database:
 $ pki nss-cert-export <nickname>
 ----
 
+= Modifying Certificate in NSS Database =
+
+To change the trust flags of a certificate:
+
+----
+$ pki nss-cert-mod \
+    --trust-flags <flags>
+    <nickname>
+----
+
+**Availability:** Since PKI 11.9.
+
 = Removing Certificate from NSS Database =
 
 To remove a certificate from the internal token in NSS database:
