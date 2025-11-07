@@ -1,6 +1,6 @@
 = Overview =
 
-This page describes the process to rebuild packages in a COPR repository (e.g. link:https://copr.fedorainfracloud.org/coprs/g/pki/master[@pki/master]).
+This page describes the process to build packages in a COPR repository (e.g. link:https://copr.fedorainfracloud.org/coprs/g/pki/master[@pki/master]).
 
 |===
 | Package | Source | Notes
