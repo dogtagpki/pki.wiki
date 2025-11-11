@@ -1,6 +1,6 @@
 = Overview =
 
-PKI provides CLI to manage client environment.
+The `pki client-*` commands provide a way to manage client environment.
 
 = Initializing Client Database =
 
@@ -50,6 +50,8 @@ Number of entries returned 2
 
 The `pki client-cert-request` can be used to request a client certificate from the CA.
 
+**Note:** This command has been deprecated since PKI 11.9. Use `pki nss-cert-request` instead.
+
 If key archival is not needed, use a PKCS #10 request. If key archival is needed, use a CRMF request.
 
 == PKCS #10 Request ==
@@ -88,7 +90,9 @@ By default it will download the transport certificate from the CA. To use a tran
 
 See also link:Submitting-Certificate-Request-with-Key-Archival[Submitting Certificate Request with Key Archival].
 
-= Importing CA Certificate =
+= Importing Certificates =
+
+== Importing CA Certificate ==
 
 This operation is optional. When the CLI connects to the server via SSL it will check if the CA certificate already exists in the client security database. If it does not exist, the CLI will ask the user whether to download and import the CA certificate from the CA server.
 
@@ -117,7 +121,7 @@ Imported certificate "CA Certificate"
 -------------------------------------
 ----
 
-= Importing Client Certificate =
+== Importing Client Certificate ==
 
 To import client certificate directly from CA:
 
@@ -131,7 +135,7 @@ To import client certificate from file:
 $ pki client-cert-import testuser --cert testuser.crt
 ----
 
-= Importing Client Certificate and Private key =
+== Importing Client Certificate and Private key ==
 
 This operation is also optional for the admin. When the admin creates a new subsystem the admin certificate (e.g. caadmin) and the private key will automatically be stored in the client security database. The admin certificate can be used directly as follows:
 
