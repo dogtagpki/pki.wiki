@@ -184,7 +184,7 @@ Removed certificate "testuser"
 ------------------------------
 ----
 
-**Note:** This command has been deprecated in PKI 11.5. Use `pki nss-cert-del` instead.
+**Note:** This command has been deprecated since PKI 11.5. Use `pki nss-cert-del` instead.
 
 = See Also =
 
