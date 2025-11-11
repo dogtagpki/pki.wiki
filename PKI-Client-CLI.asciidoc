@@ -171,6 +171,8 @@ $ pki client-cert-validate testuser --certusage SSLClient
 Valid certificate: testuser
 ----
 
+**Note:** The `--certusage` option has been deprecated since PKI 11.9. Use link:PKI-NSS-Certificate-CLI[pki nss-cert-verify] instead.
+
 = Removing Client Certificate =
 
 Client certificates can be removed with the following command:
