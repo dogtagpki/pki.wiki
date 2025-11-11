@@ -4,7 +4,7 @@ The `pki client-*` commands provide a way to manage client environment.
 
 = Initializing NSS Database =
 
-An NSS database is needed for client certificate authentication and various other operations.
+A client NSS database is needed for client certificate authentication and various other operations.
 
 A new NSS database can be initialized with the following command:
 
@@ -17,7 +17,7 @@ Client initialized
 
 By default it will create a database in `~/.dogtag/nssdb` with the specified password.
 
-This operation is optional for the admin. When the admin creates a new subsystem, a client security database will automatically be created (e.g. `~/.dogtag/pki-tomcat/ca/alias`). The database can be used directly as follows:
+This operation is optional for the admin. When the admin creates a new subsystem, an NSS database will automatically be created (e.g. `~/.dogtag/pki-tomcat/ca/alias`). The database can be used directly as follows:
 
 ----
 $ pki -d ~/.dogtag/pki-tomcat/ca/alias -c Secret.123 -n caadmin ca-user-find
