@@ -83,6 +83,18 @@ $ pki nss-cert-import [nickname] \
 
 **Availability:** Since PKI 10.9.
 
+= Verifying Certificate in NSS Database =
+
+To verify a certificate in NSS database:
+
+----
+$ pki nss-cert-verify <nickname>
+----
+
+By default it will only verify whether the certificate is within the validity period.
+
+To verify the certificate usage, specify `--cert-usage <usage>` option.
+
 = Exporting Certificate from NSS Database =
 
 To export a certificate from NSS database:
