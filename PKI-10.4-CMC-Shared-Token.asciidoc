@@ -1,3 +1,7 @@
+////
+Original Author: Christina Fu <cfu@redhat.com>
+////
+
 = Overview =
 
 Update: this feature has been implemented and documented in link:PKI-10.5-CMC-Shared-Token[PKI 10.5 CMC Shared Token].
