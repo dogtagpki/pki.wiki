@@ -3,7 +3,7 @@
 original author: Christina Fu <cfu@redhat.com>
 ////
 
-In link:PKI-10.4-CMC-Update[PKI 10.4 CMC Update] we touched upon the possible design for link:CMC-Shared-Token[CMC Shared Token].
+In link:PKI-10.4-CMC-Update[PKI 10.4 CMC Update] we touched upon the possible design for link:PKI-10.4-CMC-Shared-Token[CMC Shared Token].
 In PKI 10.5 we are taking a closer look at the design and provide a minimum implementation to support:
 
 * IdentifyProofV2
