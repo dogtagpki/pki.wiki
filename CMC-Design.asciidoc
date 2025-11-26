@@ -204,7 +204,7 @@ In this release, we will add revocation handling to the new `/ca/ee/ca/profileSu
 
 == Shared Secret ==
 
-See link:CMC-Shared-Token[CMC Shared Token].
+See link:PKI-10.4-CMC-Shared-Token[CMC Shared Token].
 
 == Notes ==
 
