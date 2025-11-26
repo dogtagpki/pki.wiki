@@ -1,3 +1,7 @@
+////
+Original Author: Christina Fu <cfu@redhat.com>
+////
+
 As mentioned above, prior to PKI 10.4 `CMCAuth` was the only method of CMC authentication.  It requires a CA agent to sign the requests.  In PKI 10.4 `CMCUserSignedAuth` has been introduced to handle:
 
 * Requests that are self-signed (signed with private key of the request itself) -- via `SignerIdentifier.SUBJECT_KEY_IDENTIFIER`
