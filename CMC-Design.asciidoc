@@ -43,31 +43,7 @@ It does so by adding the following CMC features.
 
 == New (CMC UserSigned / SelfSigned) Authentication Plugin ==
 
-As mentioned above, prior to this release, `CMCAuth` was the only method of CMC authentication.  It requires a CA agent to sign the requests.  In 10.4, `CMCUserSignedAuth` has been introduced to handle:
-
-* Requests that are self-signed (signed with private key of the request itself) -- via `SignerIdentifier.SUBJECT_KEY_IDENTIFIER`
-** This is normally used to obtain user's first certificate (a signing cert), which would later be used to obtain other type of certificates.
-** Again, this has to be combined with the Identity Proof (v2) control for proof of origin.
-** Both `CRMFPopClient` and `PKCS10Client` have been updated to handle the `-y` option for self-signed requests.
-* Requests signed by non-privileged users -- via `SignerIdentifier.ISSUER_AND_SERIALNUMBER`
-** This can only be used when the user already obtained a signing certificate so that it can be used to prove its identity for other certificates.
-
-Here is an example that shows a profile that requires authentication through `CMCUserSignedAuth` (user-signed)
-
-----
-auth.instance_id=CMCUserSignedAuth
-----
-
-The new profiles that has this authentication by default are :
-
-* `caFullCMCUserSignedCert`
-* `caFullCMCSelfSignedCert`
-
-Here is an example that shows a profile that requires authentication through `CMCAuth` (agent-signed)
-
-----
-auth.instance_id=CMCAuth
-----
+See link:PKI-10.4-CMC-Authentication-Plugin[PKI 10.4 CMC Authentication Plugin].
 
 == New Enrollment/Renewal Profiles and corresponding URIs ==
 
