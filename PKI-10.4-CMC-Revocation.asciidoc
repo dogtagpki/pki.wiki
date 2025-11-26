@@ -1,3 +1,7 @@
+////
+Original Author: Christina Fu <cfu@redhat.com>
+////
+
 = Overview =
 
 In RFC5272, CMC revocation requests are done with the `id-cmc-revokeRequest` control. In releases prior to PKI 10.4, there appear to be two ways intended for submitting a CMC revocation request.
