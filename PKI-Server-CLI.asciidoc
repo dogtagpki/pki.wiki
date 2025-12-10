@@ -36,6 +36,12 @@ To run the command in verbose mode:
 $ pki-server -v <command>
 ----
 
+To specify the PKI server instance to manage (**availability:** since PKI 11.9):
+
+----
+$ pki-server -i <instance>
+----
+
 = Shell Mode =
 
 PKI Server CLI provides a shell mode to run multiple commands interactively.
