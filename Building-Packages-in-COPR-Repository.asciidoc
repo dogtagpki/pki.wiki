@@ -35,7 +35,7 @@ This page describes the process to build packages in a COPR repository (e.g. lin
 
 | replacer
 | link:https://src.fedoraproject.org/fork/edewata/rpms/replacer/tree/rawhide[edewata/rawhide]
-| link:https://src.fedoraproject.org/rpms/replacer/pull-request/8[PR #8] is still pending.
+| The maintainer is unwilling to merge link:https://src.fedoraproject.org/rpms/replacer/pull-request/8[PR #8].
 
 | fasterxml-oss-parent
 | link:https://src.fedoraproject.org/rpms/fasterxml-oss-parent/tree/rawhide[fedora/rawhide]
