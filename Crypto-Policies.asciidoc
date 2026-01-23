@@ -1,5 +1,7 @@
 = Updating Crypto Policies =
 
+To change a specific policy:
+
 ----
 $ sed -i \
     's/smime-key-exchange:ECDSA/smime-key-exchange:ML-DSA-44:ECDSA/' \
