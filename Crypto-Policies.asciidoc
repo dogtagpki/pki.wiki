@@ -8,7 +8,16 @@ $ sed -i \
     /etc/crypto-policies/back-ends/nss.config
 ----
 
+= Disabling Crypto Policies =
+
+To disable crypto policies for a Java application running with OpenJDK 25, specify the following Java property:
+
+----
+$ java ... ‑Dredhat.crypto-policies=false ... <class>
+----
+
 = See Also =
 
 * link:https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/security_hardening/using-the-system-wide-cryptographic-policies_security-hardening[Using system-wide cryptographic policies]
 * link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/ca-mldsa-test.yml#L51C15-L55[Enable ML-DSA-44 in default crypto-policies]
+* link:https://docs.redhat.com/en/documentation/red_hat_build_of_openjdk/25/html/release_notes_for_red_hat_build_of_openjdk_25.0.1/crypto_fips[System-wide cryptographic policies and FIPS setup in Red Hat build of OpenJDK 25]
