@@ -8,9 +8,11 @@ $ sed -i \
     /etc/crypto-policies/back-ends/nss.config
 ----
 
-= Disabling Crypto Policies =
+= OpenJDK Crypto Policies =
 
-To disable FIPS automation in OpenJDK 17, specify the following Java property:
+_OpenJDK_ has its own crypto policy and FIPS configuration but they are always disabled in PKI server and tools. _OpenJDK_ crypto-policy configuration interferes with the _JSS_ security provider loading mechanism so these cannot be used. _JSS_ works with global crypto-policies applied to _NSS_ like above.
+
+To disable FIPS in OpenJDK 17, specify the following Java property:
 
 ----
 $ java ... ‑Dcom.redhat.fips=false ... <class>
@@ -22,7 +24,7 @@ To disable crypto policies in OpenJDK 25, specify the following Java property:
 $ java ... ‑Dredhat.crypto-policies=false ... <class>
 ----
 
-**Note:** In PKI server and tools the FIPS automation and crypto policies in OpenJDK are disabled such that it will use the system FIPS and crypto policies.
+**Note:** PKI server and tools commands always apply these configuration as default.
 
 = See Also =
 
