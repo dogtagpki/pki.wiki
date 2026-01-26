@@ -1,6 +1,6 @@
 = Updating Crypto Policies =
 
-To change a specific policy:
+Some encipher or signer algorithms could be disabled by the system crypto policy. To change a specific policy, e.g. adding _ML-DSA-44_ in Fedora 43, it is possible to modify the *NSS* configuration in the policies like:
 
 ----
 $ sed -i \
