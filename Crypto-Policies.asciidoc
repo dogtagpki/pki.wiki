@@ -10,17 +10,19 @@ $ sed -i \
 
 = Disabling Crypto Policies =
 
-To disable FIPS automation on OpenJDK 17, specify the following Java property:
+To disable FIPS automation in OpenJDK 17, specify the following Java property:
 
 ----
 $ java ... ‑Dcom.redhat.fips=false ... <class>
 ----
 
-To disable crypto policies on OpenJDK 25, specify the following Java property:
+To disable crypto policies in OpenJDK 25, specify the following Java property:
 
 ----
 $ java ... ‑Dredhat.crypto-policies=false ... <class>
 ----
+
+**Note:** In PKI server and tools the FIPS automation and crypto policies in OpenJDK are disabled such that it will use the system FIPS and crypto policies.
 
 = See Also =
 
