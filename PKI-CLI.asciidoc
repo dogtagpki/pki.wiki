@@ -66,7 +66,7 @@ pki> ca-cert-issue \
 pki> exit
 ----
 
-**Availability:** Since PKI 11.9.
+**Availability:** Still under development in PKI 11.9. Do not use yet.
 
 = Batch Mode =
 
@@ -94,7 +94,7 @@ Then execute the following command:
 $ pki -U https://pki.example.com:8443 -n caadmin - < script.txt
 ----
 
-**Availability:** Since PKI 11.9.
+**Availability:** Still under development in PKI 11.9. Do not use yet.
 
 = Options =
 
