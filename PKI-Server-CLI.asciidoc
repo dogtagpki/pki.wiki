@@ -63,7 +63,7 @@ pki-server> ca-user-role-add admin "Certificate Manager Agents"
 pki-server> exit
 ----
 
-**Availability:** Since PKI 11.9.
+**Availability:** Still under development in PKI 11.9. Do not use yet.
 
 = Batch Mode =
 
@@ -94,7 +94,7 @@ Then execute the following command:
 $ pki-server - < script.txt
 ----
 
-**Availability:** Since PKI 11.9.
+**Availability:** Still under development in PKI 11.9. Do not use yet.
 
 = Server Management Commands =
 
