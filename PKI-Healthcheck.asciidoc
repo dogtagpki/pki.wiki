@@ -1,0 +1,28 @@
+= Overview =
+
+`pki-healthcheck` is a tool to find and report error conditions that may impact the PKI environment.
+
+= Limitation =
+
+* `pki-healthcheck` can only be executed on a single machine with single PKI instance.
+
+= Configuration =
+
+* `/etc/pki/healthcheck.conf`
+
+```
+[global]
+plugin_timeout=300
+cert_expiration_days=30
+
+[dogtag]
+instance_name=pki-tomcat
+```
+
+= See Also =
+
+* link:https://www.freeipa.org/page/V4/Healthcheck[FreeIPA Healthcheck]
+* link:https://github.com/freeipa/freeipa-healthcheck[freeipa-healthcheck]
+* link:PKI-10.8-Healthcheck-Tool[PKI 10.8 Healthcheck Tool]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/admin/PKI_Health_Check_Tool.md[PKI Health Check Tool]
+* https://github.com/dogtagpki/pki/blob/master/docs/manuals/man8/pki-healthcheck.8.md[pki-healthcheck.8]
