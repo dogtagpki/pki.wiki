@@ -1,14 +1,14 @@
 = Overview =
 
-`pki-healthcheck` is a tool to find and report error conditions that may impact the PKI environment.
+`pki-healthcheck` is a tool to check the status of a PKI server.
 
 = Limitation =
 
-* `pki-healthcheck` can only be executed on a single machine with single PKI instance.
+* `pki-healthcheck` only supports a single PKI server on the same machine.
 
 = Configuration =
 
-* `/etc/pki/healthcheck.conf`
+The default configuration is stored at `/etc/pki/healthcheck.conf`, for example:
 
 ```
 [global]
