@@ -4,15 +4,15 @@
 
 = Limitation =
 
-* `pki-healthcheck` only supports a single PKI server on the same machine.
+* `pki-healthcheck` only supports a single PKI server.
 
 = Configuration =
 
-The default configuration is stored at `/etc/pki/healthcheck.conf`, for example:
+The default configuration is located at `/etc/pki/healthcheck.conf`, for example:
 
 ```
 [global]
-plugin_timeout=300
+timeout=300
 cert_expiration_days=30
 
 [dogtag]
@@ -22,7 +22,7 @@ instance_name=pki-tomcat
 = See Also =
 
 * link:https://www.freeipa.org/page/V4/Healthcheck[FreeIPA Healthcheck]
-* link:https://github.com/freeipa/freeipa-healthcheck[freeipa-healthcheck]
+* link:https://github.com/dogtagpki/freeipa-healthcheck[freeipa-healthcheck]
 * link:PKI-10.8-Healthcheck-Tool[PKI 10.8 Healthcheck Tool]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/admin/PKI_Health_Check_Tool.md[PKI Health Check Tool]
 * https://github.com/dogtagpki/pki/blob/master/docs/manuals/man8/pki-healthcheck.8.md[pki-healthcheck.8]
