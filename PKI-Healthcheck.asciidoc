@@ -1,6 +1,6 @@
 = Overview =
 
-`pki-healthcheck` is a tool to check the status of a PKI server.
+`pki-healthcheck` is a server-side tool to check the status of a PKI server.
 
 = Limitation =
 
@@ -24,5 +24,7 @@ instance_name=pki-tomcat
 * link:https://www.freeipa.org/page/V4/Healthcheck[FreeIPA Healthcheck]
 * link:https://github.com/dogtagpki/freeipa-healthcheck[freeipa-healthcheck]
 * link:PKI-10.8-Healthcheck-Tool[PKI 10.8 Healthcheck Tool]
+* link:https://github.com/dogtagpki/freeipa-healthcheck/blob/master/man/man5/ipahealthcheck.conf.5[ipahealthcheck.conf.5]
+* link:https://github.com/dogtagpki/freeipa-healthcheck/blob/master/man/man8/ipa-healthcheck.8[ipa-healthcheck.8]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/admin/PKI_Health_Check_Tool.md[PKI Health Check Tool]
-* https://github.com/dogtagpki/pki/blob/master/docs/manuals/man8/pki-healthcheck.8.md[pki-healthcheck.8]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/manuals/man8/pki-healthcheck.8.md[pki-healthcheck.8]
