@@ -20,6 +20,7 @@ For older versions, see:
 = Server Tools =
 
 * link:PKI-Server-CLI[PKI Server CLI]
+* link:PKI-Healthcheck[PKI Healthcheck]
 
 = See Also =
 
