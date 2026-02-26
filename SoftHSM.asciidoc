@@ -229,6 +229,10 @@ $ pki --token HSM -c Secret.HSM pkcs11-key-find
 
 * link:HSM-Support[HSM Support]
 * link:https://www.opendnssec.org/softhsm[SoftHSM]
+* link:https://github.com/antoinelochet/SoftHSMv2[antoinelochet/SoftHSMv2]
+* link:https://github.com/hbjcr/softhsm2-pqc[hbjcr/softhsm2-pqc]
+* link:https://github.com/vegardit/docker-softhsm2-pkcs11-proxy[vegardit/docker-softhsm2-pkcs11-proxy]
+* link:https://github.com/kingcdavid/pkcs11-mldsa[kingcdavid/pkcs11-mldsa]
 * link:https://www.dogtagpki.org/wiki/PKCS11[PKCS11]
 * link:https://github.com/dogtagpki/pki/wiki/NSS-Database[NSS Database]
 * link:https://pagure.io/dogtagpki/issue/3087[Ticket #3087: SoftHSM support]
