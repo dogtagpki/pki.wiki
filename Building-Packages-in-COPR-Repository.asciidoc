@@ -13,12 +13,12 @@ This page describes the process to build packages in a COPR repository (e.g. lin
 | link:https://src.fedoraproject.org/rpms/apache-logging-parent/tree/rawhide[fedora/rawhide]
 |
 
-| jdeparser
-| link:https://src.fedoraproject.org/rpms/jdeparser/tree/rawhide[fedora/rawhide]
-|
-
 | jboss-parent
 | link:https://src.fedoraproject.org/rpms/jboss-parent/tree/rawhide[fedora/rawhide]
+|
+
+| jdeparser
+| link:https://src.fedoraproject.org/rpms/jdeparser/tree/rawhide[fedora/rawhide]
 |
 
 | jboss-logging
