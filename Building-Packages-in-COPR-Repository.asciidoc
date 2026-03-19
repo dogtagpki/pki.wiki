@@ -71,7 +71,7 @@ This page describes the process to build packages in a COPR repository (e.g. lin
 
 | resteasy
 | link:https://src.fedoraproject.org/rpms/resteasy/tree/rawhide[fedora/rawhide]
-| The package cannot be built on Fedora 42 or older.
+| The package cannot be built on Fedora 44 or later due to unavailability of Java 21 and incompatibility with Java 25.
 
 | jss
 | link:https://github.com/dogtagpki/jss[upstream/master]
