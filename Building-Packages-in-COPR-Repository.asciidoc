@@ -7,71 +7,71 @@ This page describes the process to build packages in a COPR repository (e.g. lin
 
 | apache-parent
 | link:https://src.fedoraproject.org/fork/edewata/rpms/apache-parent/tree/rawhide[edewata/rawhide]
-| The maintainer is unwilling to merge link:https://src.fedoraproject.org/rpms/apache-parent/pull-request/12[PR #12]. The package also cannot be built on CentOS 9.
+| The maintainer is unwilling to merge link:https://src.fedoraproject.org/rpms/apache-parent/pull-request/12[PR #12]. The package cannot be built on CentOS 9.
 
 | apache-logging-parent
 | link:https://src.fedoraproject.org/rpms/apache-logging-parent/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jboss-parent
 | link:https://src.fedoraproject.org/rpms/jboss-parent/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jdeparser
 | link:https://src.fedoraproject.org/rpms/jdeparser/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jboss-logging
 | link:https://src.fedoraproject.org/rpms/jboss-logging/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jboss-logging-tools
 | link:https://src.fedoraproject.org/rpms/jboss-logging-tools/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jboss-jaxrs-2.0-api
 | link:https://src.fedoraproject.org/rpms/jboss-jaxrs-2.0-api/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | replacer
 | link:https://src.fedoraproject.org/fork/edewata/rpms/replacer/tree/rawhide[edewata/rawhide]
-| The maintainer is unwilling to merge link:https://src.fedoraproject.org/rpms/replacer/pull-request/8[PR #8].
+| The maintainer is unwilling to merge link:https://src.fedoraproject.org/rpms/replacer/pull-request/8[PR #8]. The package cannot be built on CentOS 9.
 
 | fasterxml-oss-parent
 | link:https://src.fedoraproject.org/rpms/fasterxml-oss-parent/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jackson-parent
 | link:https://src.fedoraproject.org/rpms/jackson-parent/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jackson-bom
 | link:https://src.fedoraproject.org/rpms/jackson-bom/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jackson-annotations
 | link:https://src.fedoraproject.org/rpms/jackson-annotations/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jackson-core
 | link:https://src.fedoraproject.org/rpms/jackson-core/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jackson-databind
 | link:https://src.fedoraproject.org/rpms/jackson-databind/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jackson-modules-base
 | link:https://src.fedoraproject.org/rpms/jackson-modules-base/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | jackson-jaxrs-providers
 | link:https://src.fedoraproject.org/rpms/jackson-jaxrs-providers/tree/rawhide[fedora/rawhide]
-|
+| The package cannot be built on CentOS 9.
 
 | resteasy
 | link:https://src.fedoraproject.org/rpms/resteasy/tree/rawhide[fedora/rawhide]
-| The package cannot be built on Fedora 44 or later due to unavailability of Java 21 and incompatibility with Java 25.
+| The package cannot be built on CentOS 9. The package also cannot be built on Fedora 44 or later due to unavailability of Java 21 and incompatibility with Java 25.
 
 | jss
 | link:https://github.com/dogtagpki/jss[upstream/master]
