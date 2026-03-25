@@ -24,7 +24,7 @@ The server can be configured to use different PKCS #11 modules to generate and s
 
 * link:https://www.dogtagpki.org/wiki/HSM[HSM]
 * link:SoftHSM[SoftHSM]
-* link:https://github.com/latchset/kryoptic[latchset/kryoptic]
+* link:Kryoptic[Kryoptic]
 * link:https://nshielddocs.entrust.com/[Entrust nShield Docs]
 * link:https://thalesdocs.com/gphsm/luna/7/docs/network/Content/install/client_install/linux_install.htm[Linux Luna HSM Client Installation]
 * link:https://thalesdocs.com/gphsm/luna/7/docs/network/Content/sdk/java/jsp_overview_install.htm[Luna JSP Overview and Installation]
