@@ -30,7 +30,7 @@ Available slots:
 No slots.
 ----
 
-= Configuration =
+= Configuring Token =
 
 ----
 $ mkdir -p ~/.config/kryoptic
