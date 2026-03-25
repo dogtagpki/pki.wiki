@@ -1,0 +1,90 @@
+= Installation =
+
+To install Kryoptic:
+
+----
+$ dnf install kryoptic opensc
+----
+
+It will install the following library:
+
+* `/usr/lib64/pkcs11/libkryoptic_pkcs11.so`
+
+= Connecting with OpenSC =
+
+----
+$ pkcs11-tool \
+    --module /usr/lib64/pkcs11/libkryoptic_pkcs11.so \
+    --show-info
+Cryptoki version 3.2
+Manufacturer     Kryoptic
+Library          Kryoptic PKCS11 Module (ver 0.0)
+No slots.
+----
+
+----
+$ pkcs11-tool \
+    --module /usr/lib64/pkcs11/libkryoptic_pkcs11.so \
+    --list-slots
+Available slots:
+No slots.
+----
+
+= Configuration =
+
+----
+$ mkdir -p ~/.config/kryoptic
+$ cat > ~/.config/kryoptic/token.conf << EOF
+[[slots]]
+slot = 1
+dbtype = "sqlite"
+dbargs = "$HOME/.config/kryoptic/token.sql"
+EOF
+----
+
+= Initializing Token =
+
+----
+$ pkcs11-tool \
+    --module /usr/lib64/pkcs11/libkryoptic_pkcs11.so \
+    --label Kryoptic \
+    --so-pin Secret.HSM \
+    --init-token
+Using slot 0 with a present token (0x1)
+Token successfully initialized
+----
+
+----
+$ pkcs11-tool \
+              --module /usr/lib64/pkcs11/libkryoptic_pkcs11.so \
+              --login \
+              --login-type so \
+              --so-pin Secret.HSM \
+              --pin Secret.HSM \
+              --init-pin
+Using slot 0 with a present token (0x1)
+User PIN successfully initialized
+----
+
+----
+$ pkcs11-tool \
+    --module /usr/lib64/pkcs11/libkryoptic_pkcs11.so \
+    --list-slots
+Available slots:
+Slot 0 (0x1): Kryoptic Slot
+  token label        : Kryoptic
+  token manufacturer : Kryoptic Project
+  token model        : v1
+  token flags        : login required, rng, token initialized, PIN initialized
+  hardware version   : 0.0
+  firmware version   : 0.0
+  serial num         : 
+  pin min/max        : 8/0
+  uri                : pkcs11:model=v1;manufacturer=Kryoptic%20Project;serial=;token=Kryoptic
+----
+
+= See Also =
+
+* link:https://github.com/latchset/kryoptic[latchset/kryoptic]
+* link:https://rcritten.wordpress.com/2024/10/04/introduction-to-hsm-tokens/[Introduction to HSM tokens]
+* link:https://rcritten.wordpress.com/2024/10/01/trying-a-new-pkcs11-driver-kryoptic/[Trying a new PKCS#11 driver: kryoptic]
