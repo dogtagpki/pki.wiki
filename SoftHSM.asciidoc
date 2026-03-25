@@ -14,7 +14,28 @@ It will install the following library:
 
 * `/usr/lib64/pkcs11/libsofthsm2.so`
 
-Verify that NSS recognizes the library:
+= Connecting using OpenSC =
+
+----
+$ pkcs11-tool \
+      --module /usr/lib64/pkcs11/libsofthsm2.so \
+      --show-info
+Using slot 0 with a present token (0x0)
+Cryptoki version 2.40
+Manufacturer     SoftHSM
+Library          Implementation of PKCS11 (ver 2.6)
+----
+
+----
+$ pkcs11-tool \
+      --module /usr/lib64/pkcs11/libsofthsm2.so \
+      --list-slots
+Available slots:
+Slot 0 (0x0): SoftHSM slot ID 0x0
+  token state:   uninitialized
+----
+
+= Connecting using NSS =
 
 ----
 $ modutil -nocertdb -list
