@@ -3,7 +3,7 @@
 To install Kryoptic:
 
 ----
-$ dnf install kryoptic opensc
+$ dnf install kryoptic
 ----
 
 It will install the following library:
