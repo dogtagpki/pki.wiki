@@ -56,12 +56,12 @@ Token successfully initialized
 
 ----
 $ pkcs11-tool \
-              --module /usr/lib64/pkcs11/libkryoptic_pkcs11.so \
-              --login \
-              --login-type so \
-              --so-pin Secret.HSM \
-              --pin Secret.HSM \
-              --init-pin
+    --module /usr/lib64/pkcs11/libkryoptic_pkcs11.so \
+    --login \
+    --login-type so \
+    --so-pin Secret.HSM \
+    --pin Secret.HSM \
+    --init-pin
 Using slot 0 with a present token (0x1)
 User PIN successfully initialized
 ----
