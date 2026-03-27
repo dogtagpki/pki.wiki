@@ -27,3 +27,7 @@
 = Deploying KRA Container =
 
 * link:Deploying-KRA-Container[Deploying KRA Container]
+
+= KRA Migration =
+
+* link:KRATool-Examples[KRATool Cross-Scheme Migration Guide]
