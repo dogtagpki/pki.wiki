@@ -179,6 +179,12 @@ $ pki \
     HSM:ca_signing
 ----
 
+= Removing Token =
+
+----
+$ rm -rf /home/pkiuser/.config/kryoptic
+----
+
 = See Also =
 
 * link:https://github.com/latchset/kryoptic[latchset/kryoptic]
