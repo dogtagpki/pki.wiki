@@ -114,6 +114,24 @@ $ modutil -nocertdb -list
 	  uri: pkcs11:token=HSM;manufacturer=Kryoptic%20Project;serial=3427b15afe21cc57;model=v1
 ----
 
+= Listing Certificates =
+
+----
+$ pki \
+    -f password.conf \
+    --token HSM \
+    nss-cert-find
+----
+
+= Listing Keys =
+
+----
+$ pki \
+    -f password.conf \
+    --token HSM \
+    nss-key-find
+----
+
 = Generating Certificate Request =
 
 ----
@@ -147,24 +165,6 @@ $ pki \
     --cert ca_signing.crt \
     --trust CT,C,C \
     HSM:ca_signing
-----
-
-= Displaying Certificate Info =
-
-----
-$ pki \
-    -f password.conf \
-    nss-cert-show \
-    HSM:rsa_ca_signing
-----
-
-= Displaying Certificate Key =
-
-----
-$ pki \
-    -f password.conf \
-    nss-key-find \
-    --nickname HSM:ca_signing
 ----
 
 = Removing Certificate =
