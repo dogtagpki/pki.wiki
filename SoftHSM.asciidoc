@@ -71,7 +71,7 @@ PKCS%2311%20Kit%20Proxy%20Module;library-version=1.1
 -----------------------------------------------------------
 ----
 
-= Configuration =
+= Configuring Token =
 
 The configuration file is located at:
 
@@ -80,7 +80,7 @@ The configuration file is located at:
 
 See also link:https://www.systutorials.com/docs/linux/man/5-softhsm2.conf[softhsm2.conf (5)].
 
-= Configuring Permissions for PKI Tokens =
+= Configuring Token Permissions =
 
 By default SoftHSM tokens are stored in a folder owned by `ods` user and group:
 
@@ -97,7 +97,7 @@ To let PKI server (which runs as `pkiuser`) access SoftHSM tokens, add `pkiuser`
 $ usermod pkiuser -a -G ods
 ----
 
-= Creating Storage for PKI Tokens =
+= Creating Token Storage =
 
 As `pkiuser`, prepare a folder for PKI tokens:
 
@@ -111,7 +111,7 @@ Specify PKI token folder in `/home/pkiuser/.config/softhsm2/softhsm2.conf`:
 directories.tokendir = /home/pkiuser/.config/softhsm2/tokens
 ----
 
-= Listing PKI Tokens =
+= Listing Tokens =
 
 To list SoftHSM tokens for `pkiuser`:
 
@@ -136,9 +136,9 @@ Slot 0
         Label:                                        
 ----
 
-= Creating PKI Token =
+= Initializing Token =
 
-To create a SoftHSM token for `pkiuser`:
+To initialize a SoftHSM token for `pkiuser`:
 
 ----
 $ runuser -u pkiuser -- \
@@ -147,32 +147,7 @@ $ runuser -u pkiuser -- \
 
 The token will be created in `/var/lib/softhsm/tokens` folder.
 
-= Deleting PKI Token =
-
-To remove a token:
-
-----
-$ runuser -u pkiuser -- \
-    softhsm2-util --delete-token --token HSM
-----
-
-Alternatively:
-
-----
-$ rm -rf /var/lib/softhsm/tokens/<token ID>
-----
-
-= Remote Access =
-
-----
-$ dnf install -y p11-kit-server
-$ cat /usr/share/p11-kit/modules/p11-kit-client.module << EOF
-module: /usr/lib64/pkcs11/p11-kit-client.so
-remote: |ssh root@hsm.example.com p11-kit remote /usr/lib64/pkcs11/libsofthsm2.so
-EOF
-----
-
-= NSS Interoperability =
+= Accessing Token using NSS Tools =
 
 To create NSS database:
 
@@ -207,7 +182,7 @@ $ certutil -K -d nssdb -h HSM
 < 2> rsa      e53bdd18f57201bade4625e037d29703c4e0eb7e   HSM:sslserver
 ----
 
-= OpenSSL Interoperability =
+= Accessing Token using OpenSSL Tools =
 
 ----
 $ openssl engine pkcs11 -pre MODULE_PATH:/usr/lib/libsofthsm.so -c -t
@@ -215,7 +190,7 @@ $ openssl engine pkcs11 -pre MODULE_PATH:/usr/lib/libsofthsm.so -c -t
 
 See also https://developers.yubico.com/YubiHSM2/Usage_Guides/OpenSSL_with_pkcs11_engine.html (replace yubikey with softhsm).
 
-= PKI Interoperability =
+= Accessing Token using PKI CLI =
 
 To list certificates:
 
@@ -244,6 +219,31 @@ $ pki --token HSM -c Secret.HSM pkcs11-key-find
   Key ID: HSM:e53bdd18f57201bade4625e037d29703c4e0eb7e
   Type: RSA
   Algorithm: RSA
+----
+
+= Enabling Remote Access =
+
+----
+$ dnf install -y p11-kit-server
+$ cat /usr/share/p11-kit/modules/p11-kit-client.module << EOF
+module: /usr/lib64/pkcs11/p11-kit-client.so
+remote: |ssh root@hsm.example.com p11-kit remote /usr/lib64/pkcs11/libsofthsm2.so
+EOF
+----
+
+= Removing Token =
+
+To remove a token:
+
+----
+$ runuser -u pkiuser -- \
+    softhsm2-util --delete-token --token HSM
+----
+
+Alternatively:
+
+----
+$ rm -rf /var/lib/softhsm/tokens/<token ID>
 ----
 
 = See Also =
