@@ -83,7 +83,7 @@ Slot 0 (0x1): Kryoptic Slot
   uri                : pkcs11:model=v1;manufacturer=Kryoptic%20Project;serial=3427b15afe21cc57;token=HSM
 ----
 
-= Connecting using NSS =
+= Accessing Token using NSS Tools =
 
 ----
 $ modutil -nocertdb -list
@@ -114,7 +114,9 @@ $ modutil -nocertdb -list
 	  uri: pkcs11:token=HSM;manufacturer=Kryoptic%20Project;serial=3427b15afe21cc57;model=v1
 ----
 
-= Listing Certificates =
+= Accessing Token using PKI CLI =
+
+== Listing certificates ==
 
 ----
 $ pki \
@@ -123,7 +125,7 @@ $ pki \
     nss-cert-find
 ----
 
-= Listing Keys =
+== Listing keys ==
 
 ----
 $ pki \
@@ -132,7 +134,7 @@ $ pki \
     nss-key-find
 ----
 
-= Generating Certificate Request =
+== Generating certificate request ==
 
 ----
 $ pki \
@@ -144,7 +146,7 @@ $ pki \
     --csr ca_signing.csr
 ----
 
-= Issuing Certificate =
+== Issuing certificate ==
 
 ----
 $ pki \
@@ -156,7 +158,7 @@ $ pki \
     --cert ca_signing.crt
 ----
 
-= Importing Certificate =
+== Importing certificate ==
 
 ----
 $ pki \
@@ -167,7 +169,7 @@ $ pki \
     HSM:ca_signing
 ----
 
-= Removing Certificate =
+== Removing certificate ==
 
 ----
 $ pki \
