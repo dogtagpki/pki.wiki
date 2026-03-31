@@ -74,20 +74,36 @@ First, stop the source KRA instance to ensure data consistency:
 sudo systemctl stop pki-tomcatd@pki-tomcat.service
 ----
 
-Export the KRA data from the LDAP database:
+Export the KRA key repository from the LDAP database:
 
 [source,bash]
 ----
 # Create output directory
 mkdir -p ~/migration/source
 
-# Export KRA data using ldapsearch
-ldapsearch -x -D "cn=Directory Manager" -W \
-    -b "ou=kra,ou=requests,dc=example,dc=com" \
-    -s sub "(objectClass=*)" > ~/migration/source/kra-archived-keys.ldif
+# Export only the key repository (recommended for key migration)
+ldapsearch -LLL -x -H ldap://localhost:3389 \
+    -D "cn=Directory Manager" -w "password" \
+    -b "ou=keyRepository,ou=kra,o=<source-kra-naming-context>" \
+    > ~/migration/source/kra-keys-export.ldif
 ----
 
-TIP: For production systems, use `db2ldif.pl` or `dsconf` to export the entire KRA backend:
+IMPORTANT: Replace `<source-kra-naming-context>` with your actual KRA naming context (e.g., `pki-tomcat-KRA` or `topology-02-KRA-KRA`).
+
+The exported LDIF will contain:
+
+* The repository organizational entry (first 7 lines) - must be removed before KRATool processing
+* All archived key records
+
+Remove the repository organizational entry:
+
+[source,bash]
+----
+# Remove first 7 lines (repository organizational entry)
+tail -n +8 ~/migration/source/kra-keys-export.ldif > ~/migration/source/kra-archived-keys.ldif
+----
+
+TIP: For production systems exporting the entire KRA backend, use `db2ldif.pl` or `dsconf`:
 
 [source,bash]
 ----
@@ -160,18 +176,24 @@ KRATool \
     -source_storage_certificate_nickname "test KRA Storage Certificate" \
     -target_storage_certificate_file ~/migration/target/kra_storage.pem \
     -source_pki_security_database_pwdfile ~/migration/source/passwd \
+    -source_kra_naming_context "pki-tomcat-KRA" \
+    -target_kra_naming_context "pki-tomcat-target-KRA" \
     -verbose
 ----
+
+IMPORTANT: *Naming Context Parameters:*
+
+The `-source_kra_naming_context` and `-target_kra_naming_context` parameters specify the LDAP organizational context for the source and target KRA instances.
+
+* Find your KRA naming context with: `ldapsearch -LLL -x -H ldap://localhost:3389 -D "cn=Directory Manager" -w "password" -b "" -s base namingContexts`
+* Common format: `o=<instance-name>-<subsystem>` (e.g., `o=pki-tomcat-KRA`, `o=topology-02-KRA-KRA`)
+* **Optional but strongly recommended**: If not specified, KRATool copies the source naming context to the target LDIF, which will cause DN mismatches if the source and target KRAs have different naming contexts
+* **Required when**: Migrating between KRA instances with different naming contexts in the same or different LDAP directories
 
 Expected output:
 
 [source,text]
 ----
-Source RSA wrap algorithm: RSA (default)
-Target RSA wrap algorithm: RSA-OAEP (default)
-Source payload wrap algorithm: Auto-detected from source LDIF
-Target payload wrap algorithm: Auto-detected from source LDIF
-
 BEGIN "KRATool -use_cross_scheme ..."
 
 PROCESSING KRATOOL CONFIG FILE: ................................... FINISHED.
@@ -179,14 +201,30 @@ PROCESSING KRATOOL CONFIG FILE: ................................... FINISHED.
 SUCCESSFULLY processed kratool config file!
 
 Initializing source PKI security databases in '~/migration/source'.
-...
-PROCESSING: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+Retrieving source storage token called 'Internal Key Storage Token'.
+
+Retrieving source storage cert with nickname of 'Internal Key Storage Token:test KRA Storage Certificate'.
+
+BEGIN: Obtaining the private key from the source storage token . . .
+
+FINISHED: Obtaining the private key from the source storage token.
+
+BEGIN: Obtaining the public key from the target storage certificate . . .
+
+FINISHED: Obtaining the public key from the target storage certificate.
+
+PROCESSING: ........................... FINISHED.
+
+SUCCESSFULLY converted source LDIF file --> target LDIF file!
 
 Summary: 60 key record(s) processed successfully, 0 failed.
 
 Target LDIF file: ~/migration/target/kra-archived-keys-target.ldif
 Debug log file:   ~/migration/KRATool.log
 ----
+
+NOTE: If RSA or payload wrap algorithms are not explicitly specified via command-line parameters, KRATool will use default values. Consult the KRATool documentation or run with `-verbose` to see which algorithms are being used.
 
 === Step 5: Run KRATool - Algorithm Migration with Session Key Regeneration
 
@@ -212,6 +250,8 @@ KRATool \
     -source_payload_wrap_keysize 128 \
     -target_payload_wrap_keysize 256 \
     -regenerate_session_key \
+    -source_kra_naming_context "pki-tomcat-KRA" \
+    -target_kra_naming_context "pki-tomcat-target-KRA" \
     -verbose
 ----
 
@@ -249,17 +289,44 @@ Expected log entries:
 
 === Step 7: Import Target LDIF to Target KRA
 
-Stop the target KRA:
+Prepare the LDIF for import by removing the repository organizational entry:
 
 [source,bash]
 ----
+# Remove organizational entry (first 7 lines) from KRATool output
+tail -n +8 ~/migration/target/kra-keys-upgraded.ldif > ~/migration/target/kra-keys-only.ldif
+----
+
+Import the migrated keys into the target KRA using ldapmodify:
+
+[source,bash]
+----
+# Import keys to target KRA (KRA must be running)
+ldapmodify -x -H ldap://localhost:3389 \
+    -D "cn=Directory Manager" -w "password" \
+    -a -f ~/migration/target/kra-keys-only.ldif
+----
+
+Verify the import:
+
+[source,bash]
+----
+# Check that all keys imported successfully
+ldapsearch -LLL -x -H ldap://localhost:3389 \
+    -D "cn=Directory Manager" -w "password" \
+    -b "ou=keyRepository,ou=kra,o=<target-kra-naming-context>" \
+    "(cn=*)" dn | grep "^dn:" | wc -l
+----
+
+TIP: For complete backend replacement (not recommended for key migration), use `ldif2db.pl` or `dsconf backend import` instead. The `ldapmodify` approach shown above adds keys to an existing KRA instance without disrupting other data.
+
+Alternative: Full backend import (use with caution):
+
+[source,bash]
+----
+# Stop target KRA
 sudo systemctl stop pki-tomcatd@pki-tomcat.service
-----
 
-Import the migrated keys:
-
-[source,bash]
-----
 # RHEL 8 (389 DS 1.4)
 sudo ldif2db.pl -Z instance_name -n kra-db \
     -i ~/migration/target/kra-keys-upgraded.ldif
@@ -267,12 +334,8 @@ sudo ldif2db.pl -Z instance_name -n kra-db \
 # RHEL 9+ (389 DS 2.x)
 sudo dsconf localhost backend import kra-db \
     ~/migration/target/kra-keys-upgraded.ldif
-----
 
-Start the target KRA:
-
-[source,bash]
-----
+# Start target KRA
 sudo systemctl start pki-tomcatd@pki-tomcat.service
 ----
 
@@ -290,6 +353,84 @@ pki -n kra-agent kra-key-retrieve --keyID 0x1
 ----
 
 TIP: For automated testing, use the KRA REST API to recover multiple keys and verify the decrypted data matches the original.
+
+=== Step 9: Test with TPS External Registration Recovery
+
+For TPS-generated keys (smart card enrollments), test recovery via TPS external registration:
+
+==== Configure TPS for External Registration
+
+Add to TPS CS.cfg:
+
+[source,properties]
+----
+# Enable external registration profile
+op.enroll.externalRegAddToToken.enable=true
+
+# Configure applet version for SCP03 protocol
+op.format.externalRegAddToToken.applet.requiredVersion=1.5.65cbf5a6
+op.enroll.externalRegAddToToken.applet.requiredVersion=1.5.65cbf5a6
+
+# Configure AES KWP for key unwrapping on token
+op.enroll.externalRegAddToToken.keyGen.aesKeyWrapAlg=KWP
+op.enroll.externalRegAddToToken.tks.keySet=defKeySet
+
+# Enable RSA-OAEP wrapping (if target KRA uses OAEP)
+keyWrap.useOAEP=1
+
+# External registration LDAP auth
+auths.instance.ldap1.externalReg.enable=true
+auths.instance.ldap1.externalReg.certs.recoverAttributeName=certsToAdd
+----
+
+Restart TPS:
+
+[source,bash]
+----
+sudo systemctl restart pki-tomcatd@pki-tomcat.service
+----
+
+==== Configure User LDAP Entry
+
+Add the `certsToAdd` attribute to specify which certificate and key to recover:
+
+[source,bash]
+----
+# Format: cert_serial_decimal,ca_connector,key_serial_decimal,kra_connector
+# IMPORTANT: Use DECIMAL format for both cert and key serials, not hex!
+
+ldapmodify -x -H ldap://localhost:3389 -D "cn=Directory Manager" -w "password" << EOF
+dn: uid=testuser,ou=people,dc=example,dc=org
+changetype: modify
+add: certsToAdd
+certsToAdd: 53,ca1,531,kra1
+EOF
+----
+
+Example: If certificate serial is 0x35 (hex) = 53 (decimal), and key serial is 0x213 (hex) = 531 (decimal), use `53,ca1,531,kra1`.
+
+==== Perform External Registration Enrollment
+
+Use ESC (Enterprise Security Client) or compatible smart card tool to:
+
+1. Format the token
+2. Enroll using the externalRegAddToToken profile
+3. Verify the recovered certificate and key are loaded onto the token
+
+==== Verify Success
+
+Check TPS debug log for successful key recovery:
+
+[source,text]
+----
+TPSEnrollProcessor.importPrivateKeyPKCS8: unwrap the priv key with AES KWP
+TPSEnrollProcessor.importPrivateKeyPKCS8: kek wrapped key outgoing: size:  16
+...
+APDUResponse.checkResult: sw1: 0x90 sw2: 0x0
+TPSEnrollProcessor.importPrivateKeyPKCS8 successful, leaving...
+----
+
+The response `sw1: 0x90 sw2: 0x0` indicates successful key import to the token.
 
 == Scenario 2: HSM-to-HSM Migration
 
@@ -352,7 +493,11 @@ On the target system:
 # Create tmp directory
 mkdir -p ~/tmp
 
-# Export target KRA storage certificate
+# Export target KRA storage certificate using pki-server
+pki-server cert-export -i <target-kra-instance-name> kra_storage \
+    --cert-file ~/tmp/target-storage.pem
+
+# Alternative: Export using certutil
 certutil -L -d /var/lib/pki/pki-tomcat/alias \
     -n "storageCert cert-rhcs11-kra-target KRA" -a \
     > ~/tmp/target-storage.pem
@@ -360,6 +505,12 @@ certutil -L -d /var/lib/pki/pki-tomcat/alias \
 # Copy to source system for migration
 scp ~/tmp/target-storage.pem root@source-system:~/migration/
 ----
+
+WARNING: *Critical - Use TARGET KRA's Storage Certificate*
+
+Ensure you export the storage certificate from the TARGET KRA, not the source KRA. Using the wrong storage certificate will cause the target KRA to fail unwrapping session keys, even though KRATool appears to complete successfully.
+
+Symptom of wrong certificate: "Failed to unwrap session key" errors in target KRA when attempting key recovery.
 
 === Step 4: Run KRATool on Source System
 
@@ -381,6 +532,8 @@ KRATool \
     -target_rsa_wrap_algorithm RSA-OAEP \
     -source_payload_wrap_algorithm "AES KeyWrap/Wrapped" \
     -target_payload_wrap_algorithm "AES KeyWrap/Wrapped" \
+    -source_kra_naming_context "rhcs10-kra-source-KRA" \
+    -target_kra_naming_context "rhcs11-kra-target-KRA" \
     -split_target_ldif_per_records 1000 \
     -verbose
 ----
@@ -447,6 +600,8 @@ KRATool \
     -source_payload_wrap_keysize 128 \
     -target_payload_wrap_keysize 256 \
     -use_nss_for_payload_processing \
+    -source_kra_naming_context "source-kra-KRA" \
+    -target_kra_naming_context "target-kra-KRA" \
     -verbose
 ----
 
@@ -495,6 +650,22 @@ Path to target KRA storage certificate in PEM format.
 `-source_pki_security_database_pwdfile <file>`::
 Password file for source NSS database.
 
+`-source_kra_naming_context <context>`::
+LDAP organizational context for the source KRA instance. Optional, but strongly recommended when source and target KRAs have different naming contexts.
++
+Format: `"<instance-name>-<subsystem>"` (e.g., `"pki-tomcat-KRA"`, `"topology-02-KRA-KRA"`)
++
+Find with: `ldapsearch -LLL -x -H ldap://localhost:3389 -D "cn=Directory Manager" -w "password" -b "" -s base namingContexts`
++
+If not specified, KRATool will copy the source naming context from the LDIF, which may not match the target KRA's organizational structure.
+
+`-target_kra_naming_context <context>`::
+LDAP organizational context for the target KRA instance. Optional, but strongly recommended when source and target KRAs have different naming contexts.
++
+Format: Same as source (e.g., `"pki-tomcat-target-KRA"`, `"topology-02-KRA-1-KRA"`)
++
+If not specified, target LDIF entries will retain the source naming context in their DNs.
+
 === Cross-Scheme Options
 
 `-source_rsa_wrap_algorithm <algorithm>`::
@@ -509,8 +680,9 @@ Payload wrapping algorithm used by source KRA.
 Supported values:
 +
 * `"AES/CBC/PKCS5Padding"`
-* `"AES KeyWrap/Wrapped"` (recommended)
+* `"AES KeyWrap/Wrapped"` (KWP - recommended)
 * `"AES/KWP/NoPadding"` (AES-KWP)
+* `"AES KeyWrap/Padding"`
 
 `-target_payload_wrap_algorithm <algorithm>`::
 Payload wrapping algorithm for target KRA. Same values as source.
@@ -567,6 +739,58 @@ Enable detailed per-record logging. Recommended for troubleshooting.
 *Cause:* Previous run left output file.
 
 *Solution:* Remove the file: `rm ~/migration/target.ldif` or use a different filename.
+
+==== Missing Naming Context Parameters
+
+*Cause:* `-source_kra_naming_context` or `-target_kra_naming_context` parameters not specified.
+
+*Symptom:* KRATool may complete but target KRA cannot identify which keys belong to it in a multi-KRA environment.
+
+*Solution:* Always include naming context parameters in cross-scheme migration:
+
+[source,bash]
+----
+-source_kra_naming_context "pki-tomcat-KRA" \
+-target_kra_naming_context "pki-tomcat-target-KRA"
+----
+
+==== Wrong Target Storage Certificate
+
+*Cause:* Used source KRA's storage certificate instead of target KRA's certificate.
+
+*Symptom:* KRATool completes successfully, but target KRA fails with "Failed to unwrap session key" during recovery.
+
+*Solution:* Export storage certificate from the TARGET KRA:
+
+[source,bash]
+----
+pki-server cert-export -i <target-kra-instance> kra_storage --cert-file ~/migration/target_storage.pem
+----
+
+==== LDAP Organizational Entry Not Removed
+
+*Cause:* Repository organizational entry (first 7 lines) not removed before import.
+
+*Symptom:* ldapmodify fails or creates duplicate organizational entries.
+
+*Solution:* Remove organizational entry before import:
+
+[source,bash]
+----
+tail -n +8 kra-import.ldif > kra-keys-only.ldif
+----
+
+==== External Registration Serial Number Format Error
+
+*Cause:* Using hexadecimal format for certificate or key serials in `certsToAdd` attribute.
+
+*Symptom:* CA or KRA cannot find certificate or key during external registration.
+
+*Solution:* TPS uses DECIMAL format for serial numbers:
+
+* Certificate serial 0x35 (hex) = 53 (decimal)
+* Key serial 0x213 (hex) = 531 (decimal)
+* Correct format: `certsToAdd: 53,ca1,531,kra1`
 
 === Debugging Tips
 
@@ -671,6 +895,10 @@ ownerName: uid=testuser
 privateKeyFormat: PKCS8
 publicKeyFormat: X.509
 ----
+
+NOTE: *Repository Serial Number*
+
+The repository organizational entry in LDIF exports contains a `serialno` field. This field is NOT used by the KRA to determine the last serial number. Instead, the KRA queries actual key records to find the highest serial number in use. The repository organizational entry can be safely removed before importing keys, which is why we use `tail -n +8` to strip it from LDIF files.
 
 === Algorithm Compatibility Matrix
 
