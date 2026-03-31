@@ -1,8 +1,8 @@
-= PKI CLI Authentication =
+= Overview =
 
-Certain PKI CLI commands can be executed anonymously, while some others may require authentication, either with username/password or client certificate. See link:https://www.dogtagpki.org/wiki/PKI_Server_Authentication[PKI Server Authentication].
+Some PKI CLI commands can be executed anonymously, while some others may require authentication, either basic authentication using username/password or client certificate authentication. See link:https://www.dogtagpki.org/wiki/PKI_Server_Authentication[PKI Server Authentication].
 
-== Anonymous ==
+= Anonymous =
 
 To execute a command without authentication:
 
@@ -16,9 +16,9 @@ For example:
 $ pki ca-cert-find
 ----
 
-== Username and Password ==
+= Basic Authentication =
 
-=== PKI 10.0 or later ===
+== PKI 10.0 or Later ==
 
 To authenticate with username and password:
 
@@ -26,7 +26,7 @@ To authenticate with username and password:
 $ pki -u <username> -w <password> <command>
 ----
 
-=== PKI 10.2 or later ===
+== PKI 10.2 or Later ==
 
 The following additional new options are available in PKI 10.2.x:
 
@@ -42,7 +42,7 @@ $ pki -u <username> -y <command>
 
 Prompt for password which is preferred for individual command-line invocations as it masks the actual password from being displayed, but is generally not suitable for batch-oriented deployments.
 
-== Client certificate ==
+= Client Certificate Authentication =
 
 To authenticate using client certificate, the certificate and the private key must be stored in the client NSS database.
 
@@ -58,7 +58,7 @@ To import the default CA admin certificate, see link:Default_CA_Admin[Default CA
 
 Once the certificate and the private key is created/imported, the client certificate authentication can be done by specifying the NSS database password and the certificate nickname: 
 
-=== PKI 10.0 or later ===
+== PKI 10.0 or Later ==
 
 In PKI 10.0 or later the authentication can be done as follows:
 
@@ -68,7 +68,7 @@ $ pki -n <certificate nickname> -w <password> <command>
 
 The default certificate database directory is $HOME/.pki/nssdb.
 
-=== PKI 10.1 or later ===
+== PKI 10.1 or Later ==
 
 In PKI 10.1 or later the authentication can be done as follows:
 
@@ -78,7 +78,7 @@ $ pki -n <certificate nickname> -c <assword> <command>
 
 The NSS database password now should be specified with a `-c` parameter. This option should only be used in a test environment where plain-text password visible in shell history or in shell scripts would not cause a security problem.
 
-=== PKI 10.2 or later ===
+== PKI 10.2 or Later ==
 
 In PKI 10.2 or later the authentication can be done as follows:
 
@@ -91,7 +91,7 @@ The first option is identical to the option available in the previous version.
 
 The second option using `-C` parameter can be used to provide the NSS database password via a file. This option might be preferrable for batch execution as greater safeguards may be placed upon a file (e.g. system permissions, system ACLs, SELinux).
 
-=== PKI 10.4.1 or later ===
+== PKI 10.4.1 or Later ==
 
 In PKI 10.4.1 or later the authentication can be done as follows:
 
@@ -105,7 +105,7 @@ The first and second options are identical to the options available in the previ
 
 The third option without any password parameter can be used if there is no NSS database, or if the NSS database is not protected with a password. If the NSS database has a password the CLI will prompt for the password on the console. This option might be preferred for manual execution.
 
-=== PKI 10.6.0 or later ===
+== PKI 10.6.0 or Later ==
 
 In PKI 10.6.0 or later the authentication can be done as follows:
 
@@ -141,6 +141,19 @@ $ pki \
     -d /var/lib/pki/pki-tomcat/conf/alias \
     -f /var/lib/pki/pki-tomcat/conf/password.conf \
     client-cert-find
+----
+
+== PKI 11.9.1 or Later ==
+
+In PKI 11.9.1 or later the password can be entered interactively by specifying `-C -` option:
+
+----
+$ pki -C - nss-key-create
+Enter password for Internal Key Storage Token
+<password>
+  Key ID: 0x4e5350bf661996ec02b0117747a1a1066ba58d45
+  Type: RSA
+  Algorithm: RSA
 ----
 
 = See Also =
