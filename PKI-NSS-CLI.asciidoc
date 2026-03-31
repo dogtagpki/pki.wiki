@@ -21,10 +21,10 @@ To specify a password for the internal token, specify a `-c <password>` or a `-C
 $ pki -c Secret.123 nss-create
 ----
 
-To enter the password interactively, specify a `-C -` option:
+Since PKI 11.9.2 the password can be entered interactively by specifying a `-C -` option:
 
 ----
-$ pki -c - nss-create
+$ pki -C - nss-create
 Enter password for Internal Key Storage Token
 Secret.123
 ----
