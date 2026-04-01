@@ -74,33 +74,37 @@ First, stop the source KRA instance to ensure data consistency:
 sudo systemctl stop pki-tomcatd@pki-tomcat.service
 ----
 
-Export the KRA key repository from the LDAP database:
+Export the KRA data from the Directory Server:
 
 [source,bash]
 ----
 # Create output directory
 mkdir -p ~/migration/source
 
-# Export only the key repository (recommended for key migration)
-ldapsearch -LLL -x -H ldap://localhost:3389 \
-    -D "cn=Directory Manager" -w "password" \
-    -b "ou=keyRepository,ou=kra,o=<source-kra-naming-context>" \
-    > ~/migration/source/kra-keys-export.ldif
+# Export using Directory Server native tools (recommended for production)
+
+# RHEL 9+ (389 DS 2.x):
+sudo dsconf localhost backend export kra \
+    /var/lib/dirsrv/slapd-localhost/ldif/kra-keys-export.ldif
+
+# RHEL 8 (389 DS 1.4):
+sudo db2ldif.pl -Z localhost -n kra \
+    -a /var/lib/dirsrv/slapd-localhost/ldif/kra-keys-export.ldif
+
+# Copy to working directory
+sudo cp /var/lib/dirsrv/slapd-localhost/ldif/kra-keys-export.ldif ~/migration/source/
+sudo chown $(whoami):$(whoami) ~/migration/source/kra-keys-export.ldif
 ----
 
-IMPORTANT: Replace `<source-kra-naming-context>` with your actual KRA naming context (e.g., `pki-tomcat-KRA` or `topology-02-KRA-KRA`).
-
-The exported LDIF will contain:
-
-* The repository organizational entry (first 7 lines) - must be removed before KRATool processing
-* All archived key records
-
-Remove the repository organizational entry:
+TIP: For testing or exporting specific keys only, you can use `ldapsearch`:
 
 [source,bash]
 ----
-# Remove first 7 lines (repository organizational entry)
-tail -n +8 ~/migration/source/kra-keys-export.ldif > ~/migration/source/kra-archived-keys.ldif
+ldapsearch -LLL -x -H ldap://localhost:3389 \
+    -D "cn=Directory Manager" -w "password" \
+    -b "ou=keyRepository,ou=kra,dc=kra,dc=pki-tomcat,dc=example,dc=com" \
+    -o ldif_wrap=no \
+    > ~/migration/source/kra-keys-export.ldif
 ----
 
 TIP: For production systems exporting the entire KRA backend, use `db2ldif.pl` or `dsconf`:
@@ -224,7 +228,7 @@ Target LDIF file: ~/migration/target/kra-archived-keys-target.ldif
 Debug log file:   ~/migration/KRATool.log
 ----
 
-NOTE: If RSA or payload wrap algorithms are not explicitly specified via command-line parameters, KRATool will use default values. Consult the KRATool documentation or run with `-verbose` to see which algorithms are being used.
+NOTE: If RSA or payload wrap algorithms are not explicitly specified via command-line parameters, KRATool will use default values. Run `KRATool --help` to find defaults or run with `-verbose` to see which algorithms are being used.
 
 === Step 5: Run KRATool - Algorithm Migration with Session Key Regeneration
 
@@ -441,13 +445,13 @@ This scenario demonstrates migrating keys between hardware security modules.
 Source System:
 
 * KRA: rhcs10-kra-source
-* HSM: Luna SA (token name: `SourceHSM`)
+* HSM: `SourceHSM`
 * Storage cert: `storageCert cert-rhcs10-kra-source KRA`
 
 Target System:
 
 * KRA: rhcs11-kra-target
-* HSM: nCipher nShield (token name: `TargetHSM`)
+* HSM: `TargetHSM`
 * Storage cert: Exported to `~/tmp/target-storage.pem`
 
 === Step 1: Prepare HSM Credentials
