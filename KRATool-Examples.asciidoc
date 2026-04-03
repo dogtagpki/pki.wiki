@@ -358,84 +358,6 @@ pki -n kra-agent kra-key-retrieve --keyID 0x1
 
 TIP: For automated testing, use the KRA REST API to recover multiple keys and verify the decrypted data matches the original.
 
-=== Step 9: Test with TPS External Registration Recovery
-
-For TPS-generated keys (smart card enrollments), test recovery via TPS external registration:
-
-==== Configure TPS for External Registration
-
-Add to TPS CS.cfg:
-
-[source,properties]
-----
-# Enable external registration profile
-op.enroll.externalRegAddToToken.enable=true
-
-# Configure applet version for SCP03 protocol
-op.format.externalRegAddToToken.applet.requiredVersion=1.5.65cbf5a6
-op.enroll.externalRegAddToToken.applet.requiredVersion=1.5.65cbf5a6
-
-# Configure AES KWP for key unwrapping on token
-op.enroll.externalRegAddToToken.keyGen.aesKeyWrapAlg=KWP
-op.enroll.externalRegAddToToken.tks.keySet=defKeySet
-
-# Enable RSA-OAEP wrapping (if target KRA uses OAEP)
-keyWrap.useOAEP=1
-
-# External registration LDAP auth
-auths.instance.ldap1.externalReg.enable=true
-auths.instance.ldap1.externalReg.certs.recoverAttributeName=certsToAdd
-----
-
-Restart TPS:
-
-[source,bash]
-----
-sudo systemctl restart pki-tomcatd@pki-tomcat.service
-----
-
-==== Configure User LDAP Entry
-
-Add the `certsToAdd` attribute to specify which certificate and key to recover:
-
-[source,bash]
-----
-# Format: cert_serial_decimal,ca_connector,key_serial_decimal,kra_connector
-# IMPORTANT: Use DECIMAL format for both cert and key serials, not hex!
-
-ldapmodify -x -H ldap://localhost:3389 -D "cn=Directory Manager" -w "password" << EOF
-dn: uid=testuser,ou=people,dc=example,dc=org
-changetype: modify
-add: certsToAdd
-certsToAdd: 53,ca1,531,kra1
-EOF
-----
-
-Example: If certificate serial is 0x35 (hex) = 53 (decimal), and key serial is 0x213 (hex) = 531 (decimal), use `53,ca1,531,kra1`.
-
-==== Perform External Registration Enrollment
-
-Use ESC (Enterprise Security Client) or compatible smart card tool to:
-
-1. Format the token
-2. Enroll using the externalRegAddToToken profile
-3. Verify the recovered certificate and key are loaded onto the token
-
-==== Verify Success
-
-Check TPS debug log for successful key recovery:
-
-[source,text]
-----
-TPSEnrollProcessor.importPrivateKeyPKCS8: unwrap the priv key with AES KWP
-TPSEnrollProcessor.importPrivateKeyPKCS8: kek wrapped key outgoing: size:  16
-...
-APDUResponse.checkResult: sw1: 0x90 sw2: 0x0
-TPSEnrollProcessor.importPrivateKeyPKCS8 successful, leaving...
-----
-
-The response `sw1: 0x90 sw2: 0x0` indicates successful key import to the token.
-
 == Scenario 2: HSM-to-HSM Migration
 
 This scenario demonstrates migrating keys between hardware security modules.
@@ -619,6 +541,473 @@ IMPORTANT: *How Software Token Fallback Works:*
 6. Session key wrapped with target storage public key
 
 This allows the HSM to handle RSA operations while NSS handles AES operations that the HSM may not support.
+
+== TPS/TMS Key Migration and External Registration Recovery
+
+This section provides a complete workflow for migrating TPS-generated smart card keys from an HSM-backed source KRA to a target KRA, and then testing recovery via TPS external registration.
+
+NOTE: This example uses a specific test topology for illustration. Your environment will have different hostnames, ports, instance names, and HSM configurations. Adapt the commands and configuration to match your actual deployment.
+
+=== Example Test Topology
+
+This guide uses the following example topology:
+
+* **Host**: pki1.example.com
+* **CA**: topology-02-CA (port 20443)
+* **Source KRA**: topology-02-KRA (port 21443, HSM-backed, keys to be migrated out)
+* **Target KRA**: topology-02-KRA-1 (port 26443, receives migrated keys)
+* **TKS**: topology-02-TKS (shared)
+* **TPS**: topology-02-TPS-1 (port 25443, configured for external registration)
+* **LDAP**: port 3389
+* **HSM**: nCipher nShield (token: NHSM-CONN-XC)
+
+Your topology may differ - substitute your actual values throughout this guide.
+
+=== Overview
+
+This complete workflow demonstrates:
+
+1. **KRA Migration**: Exporting TPS smart card keys from an HSM-backed source KRA and migrating them to a target KRA using KRATool
+2. **TPS Configuration**: Configuring TPS for external registration recovery
+3. **Testing**: Verifying that migrated keys can be successfully recovered to smart cards
+
+TPS external registration allows you to recover a previously issued certificate and its associated archived private key onto a smart card or hardware token. This is essential for:
+
+* Re-issuing lost or damaged smart cards
+* Migrating users to new tokens after KRA migration
+* Verifying end-to-end key recovery workflow after cross-scheme migration
+
+=== Use Case
+
+* Migrating TPS/TMS (Token Management System) smart card enrollments
+* Source KRA uses HSM for storage key protection
+* Target KRA may use HSM or software token
+* Must preserve ability to recover keys to replacement smart cards via TPS external registration
+
+=== Prerequisites
+
+* PKI KRA instances (source and target) configured
+* Source KRA contains TPS-archived keys from smart card enrollments
+* HSM access credentials (if using HSM)
+* TPS instance configured and connected to target KRA
+* User LDAP directory with user entries
+* Smart card or hardware token for testing
+* ESC (Enterprise Security Client) or compatible enrollment tool
+
+=== Environment Setup
+
+Source KRA (`topology-02-KRA`):
+
+* HSM token: `NHSM-CONN-XC` (Entrust nShield)
+* Storage certificate nickname: `storageCert cert-topology-02-KRA KRA`
+* RSA wrapping: RSA-OAEP
+* Session key regeneration: enabled
+* Contains TPS-archived keys from smart card enrollments
+
+Target KRA (`topology-02-KRA-1`):
+
+* Storage certificate: exported to `target_kra_storage.pem`
+* RSA wrapping: RSA-OAEP (matching source)
+* Will receive migrated TPS keys
+
+=== Step 1: Export Keys from Source KRA LDAP
+
+[source,bash]
+----
+# Export keyRepository from source KRA
+ldapsearch -LLL -x -H ldap://pki1.example.com:3389 \
+  -D "cn=Directory Manager" \
+  -w "$(cat /secure/ds-password.txt)" \
+  -b "ou=keyRepository,ou=kra,o=topology-02-KRA-KRA" \
+  > kra-export.ldif
+
+# Remove organizational entry (first 7 lines)
+tail -n +8 kra-export.ldif > kra-keys-only.ldif
+----
+
+=== Step 2: Extract Target Storage Certificate
+
+Get the target KRA's storage certificate from the CA (only the certificate is needed, not the private key).
+
+**Using CA End-Entity Interface:**
+
+1. Navigate to `https://pki1.example.com:20443/ca/ee/ca/`
+2. Click "Retrieval" tab
+3. Enter the serial number of the target KRA storage certificate (or search by subject DN)
+4. Click "Submit"
+5. Copy the certificate in Base64 encoded format
+6. Save to `~/migration/target_kra_storage.pem`:
++
+[source,bash]
+----
+cat > ~/migration/target_kra_storage.pem << 'EOF'
+-----BEGIN CERTIFICATE-----
+<paste Base64 certificate here>
+-----END CERTIFICATE-----
+EOF
+
+# Verify the certificate
+openssl x509 -in ~/migration/target_kra_storage.pem -noout -subject -serial
+----
+
+=== Step 3: Create KRATool Configuration
+
+Create a configuration file that specifies which LDIF fields to process:
+
+[source,bash]
+----
+cat > ~/migration/kratool.cfg << 'EOF'
+kratool.ldif.ca_AgentSigningCert=true
+kratool.ldif.ca_AuditSigningCert=true
+kratool.ldif.ca_CrossCertificatePair=true
+kratool.ldif.ca_OCSPSigningCert=true
+kratool.ldif.ca_ServerCert=true
+kratool.ldif.ca_SubsystemCert=true
+kratool.ldif.ca_TransportCert=true
+kratool.ldif.ca_UserCertificate=true
+
+kratool.ldif.kra_PrivateKey=true
+kratool.ldif.kra_ExtData_Request=true
+kratool.ldif.kra_ExtData_KeyRecord=true
+kratool.ldif.kra_TransportCert=true
+kratool.ldif.kra_StorageToken=true
+kratool.ldif.kra_UpdateTime=true
+EOF
+----
+
+NOTE: Setting `kratool.ldif.kra_PrivateKey=true` is essential for rewrapping archived keys during cross-scheme migration.
+
+=== Step 4: Run KRATool with HSM
+
+[source,bash]
+----
+KRATool \
+  -use_cross_scheme \
+  -kratool_config_file ./kratool.cfg \
+  -source_ldif_file kra-keys-only.ldif \
+  -target_ldif_file ./kra-import.ldif \
+  -log_file ./kratool.log \
+  -source_pki_security_database_path /var/lib/pki/topology-02-KRA/alias \
+  -source_storage_token_name "NHSM-CONN-XC" \
+  -source_storage_certificate_nickname 'storageCert cert-topology-02-KRA KRA' \
+  -target_storage_certificate_file ~/migration/target_kra_storage.pem \
+  -source_pki_security_database_pwdfile ~/secure/nss-token-password.txt \
+  -source_hsm_token_pwdfile ~/secure/hsm-password.txt \
+  -source_rsa_wrap_algorithm RSA-OAEP \
+  -target_rsa_wrap_algorithm RSA-OAEP \
+  -source_kra_naming_context "topology-02-KRA-KRA" \
+  -target_kra_naming_context "topology-02-KRA-1-KRA" \
+  -regenerate_session_key \
+  -use_nss_for_payload_processing
+----
+
+IMPORTANT: Key parameters for TPS/TMS migration:
+
+* `-source_storage_token_name "NHSM-CONN-XC"` - Specifies HSM token containing storage private key
+* `-source_hsm_token_pwdfile` - Separate password file for HSM (if different from NSS DB password)
+* `-source_storage_certificate_nickname` - Full nickname with token prefix
+* `-regenerate_session_key` - Forces regeneration of session keys (needed when changing key sizes or payload algorithms)
+* `-use_nss_for_payload_processing` - Performs payload unwrap/rewrap in NSS DB instead of HSM (use when HSM doesn't support the payload algorithm)
+* Naming contexts must match source and target KRA LDAP suffixes
+
+=== Step 5: Verify Migration Output
+
+Check KRATool output:
+
+[source,text]
+----
+Source RSA wrap algorithm: RSA-OAEP
+Target RSA wrap algorithm: RSA-OAEP
+BEGIN "KRATool -kratool_config_file ./kratool.cfg ..."
+
+SUCCESSFULLY processed kratool config file!
+
+Initializing source PKI security databases in '/var/lib/pki/topology-02-KRA/alias'.
+Retrieving source storage token called 'NHSM-CONN-XC'.
+Retrieving source storage cert with nickname of 'NHSM-CONN-XC:storageCert cert-topology-02-KRA KRA'.
+
+BEGIN: Obtaining the private key from the source storage token . . .
+FINISHED: Obtaining the private key from the source storage token.
+
+BEGIN: Obtaining the public key from the target storage certificate . . .
+FINISHED: Obtaining the public key from the target storage certificate.
+
+PROCESSING: ........................... FINISHED.
+
+SUCCESSFULLY converted source LDIF file --> target LDIF file!
+
+Summary: 13 key record(s) processed successfully, 0 failed.
+
+Target LDIF file: ./kra-import.ldif
+----
+
+The "13 key record(s) processed successfully" indicates all TPS smart card keys were migrated.
+
+=== Step 6: Import to Target KRA
+
+[source,bash]
+----
+# Remove organizational entry from import file
+tail -n +8 kra-import.ldif > kra-import-keys-only.ldif
+
+# Import to target KRA LDAP
+ldapmodify -x -H ldap://pki1.example.com:3389 \
+  -D "cn=Directory Manager" \
+  -w "$(cat /secure/ds-password.txt)" \
+  -a -f kra-import-keys-only.ldif
+
+# Verify keys imported
+ldapsearch -LLL -x -H ldap://pki1.example.com:3389 \
+  -D "cn=Directory Manager" \
+  -w "$(cat /secure/ds-password.txt)" \
+  -b "ou=keyRepository,ou=kra,o=topology-02-KRA-1-KRA" \
+  "(cn=*)" cn | grep "^cn:" | wc -l
+# Should show: 13 (matching KRATool output)
+----
+
+=== Configure TPS for External Registration
+
+Now that the TPS keys have been migrated to the target KRA, configure TPS to recover these keys to smart cards via external registration.
+
+Add the following configuration to TPS CS.cfg:
+
+[source,properties]
+----
+# Enable external registration profile
+op.enroll.externalRegAddToToken.enable=true
+
+# Configure applet version for SCP03 protocol
+op.format.externalRegAddToToken.applet.requiredVersion=1.5.65cbf5a6
+op.enroll.externalRegAddToToken.applet.requiredVersion=1.5.65cbf5a6
+
+# Configure AES KWP for key unwrapping on token
+op.enroll.externalRegAddToToken.keyGen.aesKeyWrapAlg=KWP
+op.enroll.externalRegAddToToken.tks.keySet=defKeySet
+
+# Enable RSA-OAEP wrapping (if target KRA uses OAEP)
+keyWrap.useOAEP=1
+
+# External registration LDAP auth
+auths.instance.ldap1.externalReg.enable=true
+auths.instance.ldap1.externalReg.certs.recoverAttributeName=certsToAdd
+----
+
+Restart TPS after configuration changes:
+
+[source,bash]
+----
+sudo systemctl restart pki-tomcatd@pki-tomcat.service
+----
+
+=== Configure User LDAP Entry
+
+==== Finding Certificate and Key Serial Numbers
+
+At this point, we need to select a certificate and its corresponding private key that we want to recover to the smart card. These are based on the KRA key records that have been migrated to the new KRA (topology-02-KRA-1). The TPS external registration process requires the serial numbers of both the certificate (from the CA) and the archived key (from the KRA) to recover them to the token.
+
+Before configuring the `certsToAdd` attribute, you need to identify the certificate and key serial numbers for the user.
+
+**Method 1: Using Web Interfaces**
+
+1. **Find the certificate serial number** via CA EE interface:
+   * Navigate to `https://pki1.example.com:20443/ca/ee/ca/`
+   * Click "Retrieval" tab
+   * Search by serial number or subject DN
+   * Note the certificate serial number (displayed in hex format, e.g., `0x35`)
+
+2. **Find the associated key serial number** via KRA Agent interface:
+   * Navigate to `https://pki1.example.com:26443/kra/agent/kra/`
+   * Click "Retrieve Key"
+   * Search by certificate (paste the certificate PEM) or by client ID
+   * Note the key serial number (in hex format, e.g., `0x213`)
+
+**Method 2: Using LDAP Queries**
+
+[source,bash]
+----
+# Find certificate serial in CA LDAP
+ldapsearch -x -H ldap://pki1.example.com:3389 \
+  -D "cn=Directory Manager" \
+  -w "$(cat /secure/ldap-password.txt)" \
+  -b "ou=certificateRepository,ou=ca,o=topology-02-CA" \
+  "(subjectname=*user4*)" serialno
+
+# Find key serial in KRA LDAP (search by owner)
+ldapsearch -x -H ldap://pki1.example.com:3389 \
+  -D "cn=Directory Manager" \
+  -w "$(cat /secure/ldap-password.txt)" \
+  -b "ou=keyRepository,ou=kra,o=topology-02-KRA-1-KRA" \
+  "(ownerName=*user4*)" cn
+----
+
+==== Converting Hex to Decimal
+
+TPS external registration requires serial numbers in **decimal format**, but PKI displays them in hexadecimal.
+
+Convert using:
+
+[source,bash]
+----
+# Using printf and bash
+echo $((0x35))     # Output: 53
+echo $((0x213))    # Output: 531
+
+# Using Python
+python3 -c "print(int('0x35', 16))"   # Output: 53
+python3 -c "print(int('0x213', 16))"  # Output: 531
+
+# Using bc
+echo "ibase=16; 35" | bc    # Output: 53
+echo "ibase=16; 213" | bc   # Output: 531
+----
+
+==== Complete Example Workflow
+
+This example demonstrates external registration recovery after migrating keys from an HSM-backed source KRA to a target KRA.
+
+*Scenario:* User smart card certificate was originally generated on `topology-02-KRA` with storage keys on HSM. Keys were migrated to `topology-02-KRA-1` using KRATool cross-scheme migration with RSA-OAEP wrapping.
+
+*Step 1: Find certificate serial from CA*
+
+Using CA EE interface (`https://pki1.example.com:20443/ca/ee/ca/`):
+* Search for user4's certificate
+* Certificate serial shown: 0x35 (hex)
+
+*Step 2: Convert certificate serial to decimal*
+
+[source,bash]
+----
+echo $((0x35))
+# Output: 53
+----
+
+*Step 3: Find key serial from KRA*
+
+Using KRA Agent interface (`https://pki1.example.com:26443/kra/agent/kra/`):
+* Click "Retrieve Key" → "Search by Certificate"
+* Paste certificate PEM content or search by client ID
+* Key serial shown: 0x213 (hex)
+
+*Step 4: Convert key serial to decimal*
+
+[source,bash]
+----
+echo $((0x213))
+# Output: 531
+----
+
+*Step 5: Identify CA and KRA connectors*
+
+From CA CS.cfg: `ca.connector.KRA.enable=true` → connector name is `KRA`
+
+From TPS CS.cfg connector configuration → KRA connector name is `kra1`
+
+*Step 6: Build certsToAdd value*
+
+For user `user4`:
+
+* Certificate serial (decimal): 53
+* CA connector: KRA
+* Key serial (decimal): 531
+* KRA connector: kra1
+
+Final `certsToAdd` value: `53,KRA,531,kra1`
+
+==== Add certsToAdd Attribute to User
+
+Add the `certsToAdd` attribute to the user's LDAP entry to specify which certificate and key to recover:
+
+[source,bash]
+----
+# Format: cert_serial_decimal,ca_connector,key_serial_decimal,kra_connector
+# IMPORTANT: Use DECIMAL format for both cert and key serials, not hex!
+
+ldapmodify -x -H ldap://pki1.example.com:3389 \
+  -D "cn=Directory Manager" \
+  -w "$(cat /secure/ldap-password.txt)" << EOF
+dn: uid=user4,ou=people,dc=example,dc=org
+changetype: modify
+add: certsToAdd
+certsToAdd: 53,KRA,531,kra1
+EOF
+----
+
+This example adds external registration recovery information for user `user4`:
+* Certificate serial: 0x35 (hex) = 53 (decimal)
+* Key serial: 0x213 (hex) = 531 (decimal)
+* Originally archived on HSM-backed KRA, migrated with KRATool cross-scheme
+
+To verify the attribute was added:
+
+[source,bash]
+----
+ldapsearch -x -H ldap://pki1.example.com:3389 \
+  -D "cn=Directory Manager" \
+  -w "$(cat /secure/ldap-password.txt)" \
+  -b "uid=user4,ou=people,dc=example,dc=org" \
+  certsToAdd
+----
+
+=== Perform External Registration Enrollment
+
+Use ESC (Enterprise Security Client) or compatible smart card tool to:
+
+1. Format the token
+2. Enroll using the externalRegAddToToken profile
+3. Verify the recovered certificate and key are loaded onto the token
+
+=== Verify Success
+
+Check TPS debug log (`/var/lib/pki/pki-tomcat/logs/tps/debug.<date>`) for successful key recovery:
+
+[source,text]
+----
+ExternalRegAttrs: getCertsToAdd: certsToAdd: 53,KRA,531,kra1
+ExternalRegRecoverOp: recoverCertificates: found cert serial: 53
+ExternalRegRecoverOp: recoverKeys: found key serial: 531
+KRARecoveryClient: recoverKey: recovering key ID 0x213 from KRA
+KRARecoveryClient: recoverKey: using RSA-OAEP for session key unwrap
+TPSEnrollProcessor.importPrivateKeyPKCS8: unwrap the priv key with AES KWP
+TPSEnrollProcessor.importPrivateKeyPKCS8: kek wrapped key outgoing: size: 16
+TPSEnrollProcessor.importPrivateKeyPKCS8: importing RSA-2048 key
+...
+APDUResponse.checkResult: sw1: 0x90 sw2: 0x0
+TPSEnrollProcessor.importPrivateKeyPKCS8 successful, leaving...
+ExternalRegRecoverOp: certificate and key successfully recovered to token
+----
+
+Key indicators of success:
+* `sw1: 0x90 sw2: 0x0` - Smart card accepted the key import
+* `using RSA-OAEP for session key unwrap` - Shows cross-scheme migration worked
+* `unwrap the priv key with AES KWP` - Confirms modern wrapping algorithm
+* `ExternalRegRecoverOp: certificate and key successfully recovered to token` - Final success
+
+=== Verification Steps
+
+The successful enrollment shown in the TPS debug log (`sw1: 0x90 sw2: 0x0` and `certificate and key successfully recovered to token`) confirms that:
+
+* The HSM-migrated key was successfully recovered from the KRA
+* The private key was unwrapped and imported to the smart card
+* Cross-scheme migration (including any algorithm changes) is working correctly
+
+**View certificate on smart card:**
+
+Use ESC (Enterprise Security Client) to view the enrolled certificate:
+
+1. Launch ESC
+2. Select the smart card
+3. View enrolled certificates - should show the recovered certificate with user's subject DN
+
+Alternatively, use Firefox to view the certificate:
+
+1. Insert smart card
+2. Open Firefox → Settings → Privacy & Security → Security Devices
+3. Load the smart card module if not already loaded
+4. Go to Settings → Privacy & Security → Certificates → View Certificates
+5. Select "Your Certificates" tab
+6. The recovered certificate should appear with the smart card token name
+
+If the certificate appears in ESC or Firefox, the HSM-migrated key is fully functional on the token.
 
 == Command-Line Options Reference
 
