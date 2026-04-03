@@ -559,7 +559,7 @@ This guide uses the following example topology:
 * **TKS**: topology-02-TKS (shared)
 * **TPS**: topology-02-TPS-1 (port 25443, configured for external registration)
 * **LDAP**: port 3389
-* **HSM**: nCipher nShield (token: NHSM-CONN-XC)
+* **HSM**: SourceHSM (token: SOURCE-HSM)
 
 Your topology may differ - substitute your actual values throughout this guide.
 
@@ -598,7 +598,7 @@ TPS external registration allows you to recover a previously issued certificate 
 
 Source KRA (`topology-02-KRA`):
 
-* HSM token: `NHSM-CONN-XC` (Entrust nShield)
+* HSM token: `SOURCE-HSM` (SourceHSM)
 * Storage certificate nickname: `storageCert cert-topology-02-KRA KRA`
 * RSA wrapping: RSA-OAEP
 * Session key regeneration: enabled
@@ -688,7 +688,7 @@ KRATool \
   -target_ldif_file ./kra-import.ldif \
   -log_file ./kratool.log \
   -source_pki_security_database_path /var/lib/pki/topology-02-KRA/alias \
-  -source_storage_token_name "NHSM-CONN-XC" \
+  -source_storage_token_name "SOURCE-HSM" \
   -source_storage_certificate_nickname 'storageCert cert-topology-02-KRA KRA' \
   -target_storage_certificate_file ~/migration/target_kra_storage.pem \
   -source_pki_security_database_pwdfile ~/secure/nss-token-password.txt \
@@ -703,7 +703,7 @@ KRATool \
 
 IMPORTANT: Key parameters for TPS/TMS migration:
 
-* `-source_storage_token_name "NHSM-CONN-XC"` - Specifies HSM token containing storage private key
+* `-source_storage_token_name "SOURCE-HSM"` - Specifies HSM token containing storage private key
 * `-source_hsm_token_pwdfile` - Separate password file for HSM (if different from NSS DB password)
 * `-source_storage_certificate_nickname` - Full nickname with token prefix
 * `-regenerate_session_key` - Forces regeneration of session keys (needed when changing key sizes or payload algorithms)
@@ -723,8 +723,8 @@ BEGIN "KRATool -kratool_config_file ./kratool.cfg ..."
 SUCCESSFULLY processed kratool config file!
 
 Initializing source PKI security databases in '/var/lib/pki/topology-02-KRA/alias'.
-Retrieving source storage token called 'NHSM-CONN-XC'.
-Retrieving source storage cert with nickname of 'NHSM-CONN-XC:storageCert cert-topology-02-KRA KRA'.
+Retrieving source storage token called 'SOURCE-HSM'.
+Retrieving source storage cert with nickname of 'SOURCE-HSM:storageCert cert-topology-02-KRA KRA'.
 
 BEGIN: Obtaining the private key from the source storage token . . .
 FINISHED: Obtaining the private key from the source storage token.
