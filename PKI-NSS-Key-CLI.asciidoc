@@ -114,7 +114,7 @@ $ pki nss-key-create --key-type AES shared-secret
   Algorithm: AES
 ----
 
-**Availability:** Since PKI 11.3.
+**Availability:** Since PKI 11.3
 
 To store the ID of the new key into a file:
 
@@ -124,7 +124,7 @@ $ pki nss-key-create \
     --key-id-file key-id.txt
 ----
 
-**Availability:** Since PKI 11.9.
+**Availability:** Since PKI 11.9
 
 = Deleting Key from NSS Database =
 
@@ -140,7 +140,7 @@ To delete a key in HSM:
 $ pki --token HSM nss-key-del --key-id 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a591
 ----
 
-**Availability:** Since PKI 11.10.
+**Availability:** Since PKI 11.10
 
 = Exporting Key from NSS Database =
 
