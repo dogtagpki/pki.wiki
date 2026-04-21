@@ -126,19 +126,21 @@ $ pki nss-key-create \
 
 **Availability:** Since PKI 11.9.
 
-= Deleting Key from NSS Database (Not Implemented) =
+= Deleting Key from NSS Database =
 
 To delete a key in internal token:
 
 ----
-$ pki -c Secret.123 nss-key-del e47e4cbd15fadbdd17eb865ce55031122c7c1b6
+$ pki nss-key-del --key-id 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a591
 ----
 
 To delete a key in HSM:
 
 ----
-$ pki --token HSM -c Secret.123 nss-key-del e47e4cbd15fadbdd17eb865ce55031122c7c1b6
+$ pki --token HSM nss-key-del --key-id 0x12e1587cf58ab6e16a5d8cf9682252a8bdf7a591
 ----
+
+**Availability:** Since PKI 11.10.
 
 = Exporting Key from NSS Database =
 
