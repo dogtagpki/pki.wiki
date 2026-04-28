@@ -143,3 +143,4 @@ Attributes ::= SET OF Attribute
 = See Also =
 
 * link:https://datatracker.ietf.org/doc/html/rfc4211[RFC 4211 - Internet X.509 Public Key Infrastructure Certificate Request Message Format (CRMF)]
+* link:PKCS-%2310-Request[PKCS #10 Request]
