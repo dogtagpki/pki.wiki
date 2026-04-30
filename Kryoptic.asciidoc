@@ -187,7 +187,5 @@ $ rm -rf /home/pkiuser/.config/kryoptic
 
 = See Also =
 
-* link:https://github.com/latchset/kryoptic[latchset/kryoptic]
-* link:https://rcritten.wordpress.com/2024/10/04/introduction-to-hsm-tokens/[Introduction to HSM tokens]
-* link:https://rcritten.wordpress.com/2024/10/01/trying-a-new-pkcs11-driver-kryoptic/[Trying a new PKCS#11 driver: kryoptic]
-* link:https://github.com/latchset/kryoptic/blob/2a3f4d7ab76a64f7436d35c014d76f53988ac7a3/src/object/certs.rs#L257-L264[Supported trust flags in Kryoptic]
+* link:https://github.com/dogtagpki/kryoptic/wiki[Kryoptic Documentation]
+
