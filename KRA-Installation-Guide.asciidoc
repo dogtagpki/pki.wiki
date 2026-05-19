@@ -1,11 +1,11 @@
 = Installing KRA =
 
-* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra.adoc[Installing KRA]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra.adoc[Installing KRA] (RSA)
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-with-ecc.adoc[Installing KRA with ECC]
 * link:Installing-KRA-Interactively[Installing KRA Interactively]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-on-separate-instance.adoc[Installing KRA on Separate Instance]
 * link:Installing-KRA-on-Separate-Instance[Installing KRA on Separate Instance]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-with-custom-keys.adoc[Installing KRA with Custom Keys]
-* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-with-ecc.adoc[Installing KRA with ECC]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-with-external-certificates.adoc[Installing KRA with External Certificates]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-with-hsm.adoc[Installing KRA with HSM]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-with-ldaps-connection.adoc[Installing KRA with Secure LDAPS Database Connection]
