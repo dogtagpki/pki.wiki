@@ -1,9 +1,10 @@
 = Installing Root CA =
 
-* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca.adoc[Installing CA]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca.adoc[Installing CA] (RSA)
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-ecc.adoc[Installing CA with ECC]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-mldsa.adoc[Installing CA with PQC]
 * link:Installing-CA-Interactively[Installing CA Interactively]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-custom-ca-signing-key.adoc[Installing CA with Custom CA Signing Key]
-* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-ecc.adoc[Installing CA with ECC]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-hsm.adoc[Installing CA with HSM]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-ldaps-connection.adoc[Installing CA with Secure LDAPS Database Connection]
 * link:Installing-CA-with-Sequential-Serial-Numbers[Installing CA with Sequential Serial Numbers]
