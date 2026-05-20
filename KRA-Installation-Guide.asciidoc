@@ -2,6 +2,7 @@
 
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra.adoc[Installing KRA] (RSA)
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-with-ecc.adoc[Installing KRA with ECC]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-with-pqc.adoc[Installing KRA with PQC]
 * link:Installing-KRA-Interactively[Installing KRA Interactively]
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/kra/installing-kra-on-separate-instance.adoc[Installing KRA on Separate Instance]
 * link:Installing-KRA-on-Separate-Instance[Installing KRA on Separate Instance]
