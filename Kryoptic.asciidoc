@@ -1,10 +1,11 @@
-= Installating Kryoptic =
+= Installing Kryoptic =
 
 See link:https://github.com/dogtagpki/kryoptic/wiki/Installation-Guide[Kryoptic Installation Guide].
 
-= Using Kryoptic =
+= Installing PKI with Kryoptic =
 
-See link:https://github.com/dogtagpki/kryoptic/wiki/User-Guide[Kryoptic User Guide].
+* link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/ca-kryoptic-test.yml[Installing CA with Kryoptic]
+* link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/kra-kryoptic-test.yml[Installing KRA with Kryoptic]
 
 = See Also =
 
