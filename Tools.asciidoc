@@ -16,6 +16,8 @@ For older versions, see:
 * link:p7tool[p7tool]
 * link:p12tool[p12tool]
 * link:https://www.dogtagpki.org/wiki/PKCS12Export[PKCS12Export]
+* link:hsmCompatVerify[HSM Compatibility Tools (hsmCompatVerify)]
+** link:hsmCompatVerify-RSA-EC-Examples[RSA/EC Key Archival Examples]
 
 = Server Tools =
 
