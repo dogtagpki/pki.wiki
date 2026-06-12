@@ -6,6 +6,8 @@ The `hsmCompatVerify` tools (`hsmCompatVerifyClnt` and `hsmCompatVerifyServ`) ar
 
 These tools test the essential PKCS#11 mechanisms required for KRA key archival and recovery workflows without requiring a full PKI installation.
 
+**Availability:** Since PKI 11.10.
+
 == Purpose
 
 Before deploying a KRA with an HSM, administrators can use these tools to verify that the HSM supports the required cryptographic operations:
