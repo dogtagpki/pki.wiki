@@ -24,6 +24,11 @@ To test against Fedora Rawhide on GitHub, create an Action variable:
 * Enter `BASE_IMAGE` as the variable name.
 * Enter `registry.fedoraproject.org/fedora:rawhide` as the variable value.
 * Click *Add variable*.
+* Alternatively, use this command:
++
+----
+$ gh variable set BASE_IMAGE --body registry.fedoraproject.org/fedora:rawhide --repo <owner>/<project>
+----
 
 To test against Fedora Rawhide on Azure DevOps, create a Pipeline variable:
 
@@ -62,6 +67,11 @@ To reset the test OS on GitHub, remove the variable:
 * Go to *Settings* -> *Secrets and variables* -> *Actions* -> *Variables*.
 * Click *Remove* next to `BASE_IMAGE`.
 * Click *Yes, remove this variable*.
+* Alternatively, use the following command:
++
+----
+$ gh variable delete BASE_IMAGE --repo <owner>/<project>
+----
 
 To reset the test OS in Azure DevOps, remove the variable:
 
