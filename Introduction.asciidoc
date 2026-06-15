@@ -20,6 +20,7 @@ The Dogtag Certificate System is an enterprise-class Certificate Authority (CA) 
 * link:https://datatracker.ietf.org/doc/html/rfc5273[RFC 5273: Certificate Management over CMS (CMC): Transport Protocols]
 * link:https://datatracker.ietf.org/doc/html/rfc5280[RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile]
 * link:https://datatracker.ietf.org/doc/html/rfc6402[RFC 6402: Certificate Management over CMS (CMC) Updates]
+* link:https://datatracker.ietf.org/doc/html/rfc6960[RFC 6960: X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP]
 * link:https://datatracker.ietf.org/doc/html/rfc6962[RFC 6962: Certificate Transparency]
 * link:https://datatracker.ietf.org/doc/html/rfc7030[RFC 7030: Enrollment over Secure Transport]
 * link:https://datatracker.ietf.org/doc/html/rfc7292[RFC 7292: PKCS #12: Personal Information Exchange Syntax v1.1]
