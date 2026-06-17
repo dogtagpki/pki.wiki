@@ -1,4 +1,4 @@
-= RSA/EC Key Archival and Recovery with hsmCompatVerify
+= hsmCompatVerify: RSA/EC Key Archival and Recovery 
 // Author: Christina Fu (cfu)
 // Assisted-by: Claude
 :toc:
@@ -7,10 +7,11 @@
 
 == Overview
 
-This document demonstrates end-to-end RSA and EC private key archival and recovery using the `hsmCompatVerify` KRA simulator tool.
+This document demonstrates HSM compatibility verification for RSA and EC private key archival and recovery using the `hsmCompatVerify` tools.
 
 *Key Points:*
 
+* Verifies HSM compatibility with Dogtag KRA cryptographic operations
 * `hsmCompatVerify` is a standalone KRA simulator - no CA/KRA instances needed
 * Demonstrates traditional (non-PQC) key archival workflow
 * Uses RSA-2048 or EC (nistp256) for key generation
