@@ -1,5 +1,6 @@
 = KRATool Cross-Scheme Migration Guide
-Christina Fu <cfu@redhat.com>
+// Author: Christina Fu <cfu@redhat.com>
+// Assisted-by: Claude
 :toc: left
 :toclevels: 3
 :numbered:
@@ -8,6 +9,8 @@ Christina Fu <cfu@redhat.com>
 == Overview
 
 This guide demonstrates how to use KRATool to migrate archived keys between PKI Key Recovery Authority (KRA) instances, including cross-scheme cryptographic migration scenarios.
+
+Availability: Cross-scheme migration is available since PKI 11.10.
 
 === What is Cross-Scheme Migration?
 
@@ -1510,8 +1513,9 @@ The repository organizational entry in LDIF exports contains a `serialno` field.
 
 === References
 
-* https://www.dogtagpki.org[Dogtag PKI Documentation]
+* link:Tools[Tools Overview]
 * https://github.com/dogtagpki/pki[PKI GitHub Repository]
+* https://www.dogtagpki.org[Dogtag PKI Documentation]
 * https://www.rfc-editor.org/rfc/rfc3394[RFC 3394: AES Key Wrap]
 * https://www.rfc-editor.org/rfc/rfc5649[RFC 5649: AES Key Wrap with Padding]
 * https://www.rfc-editor.org/rfc/rfc8017[RFC 8017: PKCS #1 v2.2 (RSA-OAEP)]
