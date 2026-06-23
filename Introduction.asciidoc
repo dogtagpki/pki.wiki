@@ -30,6 +30,11 @@ The Dogtag Certificate System is an enterprise-class Certificate Authority (CA) 
 * link:https://datatracker.ietf.org/doc/html/rfc9579[RFC 9579: Use of Password-Based Message Authentication Code 1 (PBMAC1) in PKCS #12 Syntax]
 * link:https://datatracker.ietf.org/doc/html/rfc9879[RFC 9879: Use of Password-Based Message Authentication Code 1 (PBMAC1) in PKCS #12 Syntax]
 
+= FIPS =
+
+* link:https://csrc.nist.gov/pubs/fips/203/final[FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard]
+* link:https://csrc.nist.gov/pubs/fips/204/final[FIPS 204: Module-Lattice-Based Digital Signature Standard]
+
 = See Also =
 
 * link:http://www.admin-magazin.de/Das-Heft/2009/01/Public-Key-Infrastruktur-mit-Dogtag[Public Key Infrastructure with Dogtag]
