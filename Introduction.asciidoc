@@ -32,6 +32,7 @@ The Dogtag Certificate System is an enterprise-class Certificate Authority (CA) 
 
 = FIPS =
 
+* link:https://csrc.nist.gov/pubs/fips/140-3/final[FIPS 140-3: Security Requirements for Cryptographic Modules]
 * link:https://csrc.nist.gov/pubs/fips/203/final[FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard]
 * link:https://csrc.nist.gov/pubs/fips/204/final[FIPS 204: Module-Lattice-Based Digital Signature Standard]
 
