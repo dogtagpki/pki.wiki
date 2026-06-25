@@ -4,9 +4,9 @@ By default the CI will run all test suites (i.e. `<name>-tests.yml`) defined in 
 
 * https://github.com/dogtagpki/pki/tree/master/.github/workflows
 
-Sometimes it is necessary to limit the test suites in order to conserve time and resources.
+Sometimes it is necessary to limit the test suites that will run in the CI in order to conserve time and resources.
 
-The list of test suites that will run in the CI can be specified in a GitHub Action variable called `TESTS`.
+The list of test suites can be specified in a GitHub Action variable called `TESTS`.
 The variable can be specified directly in GitHub Settings or via GitHub CLI.
 
 The variable should contain a space-delimited names of the test suites (e.g. `ca kra ocsp`).
