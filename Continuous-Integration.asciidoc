@@ -7,7 +7,7 @@ which are stored at:
 
 = Test Configuration =
 
-* link:Configuring-Tests[Configuring Tests]
+* link:Configuring-Test-Suites[Configuring Test Suites]
 * link:Configuring-Test-OS[Configuring Test OS]
 * link:Configuring-Test-Repository[Configuring Test Repository]
 * link:Configuring-Test-Database[Configuring Test Database]
