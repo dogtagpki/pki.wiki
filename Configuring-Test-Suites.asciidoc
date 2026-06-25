@@ -8,6 +8,7 @@ Sometimes it is necessary to limit the test suites that will run in the CI in or
 
 The list of test suites can be specified in a GitHub Action variable called `TESTS`.
 The variable can be specified directly in GitHub Settings or using link:https://cli.github.com/[GitHub CLI].
+See also link:https://koji.fedoraproject.org/koji/packageinfo?packageID=34915[gh] package in Fedora.
 
 The variable should contain a space-delimited names of the test suites (e.g. `ca kra ocsp`).
 Test suites that are not listed in this variable will be canceled automatically.
