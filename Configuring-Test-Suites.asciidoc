@@ -1,20 +1,25 @@
 = Overview =
 
-By default the CI will run all test suites (i.e. `<name>-tests.yml`) defined in the following folder:
+The CI tests are organized under multiple test suites (i.e. `<name>-tests.yml`) in the following folder:
 
 * https://github.com/dogtagpki/pki/tree/master/.github/workflows
 
 Sometimes it is necessary to limit the test suites that will run in the CI in order to conserve time and resources.
 
 The list of test suites can be specified in a GitHub Action variable called `TESTS`.
-The variable can be specified directly in GitHub Settings or via GitHub CLI.
+The variable can be specified directly in GitHub Settings or using link:https://cli.github.com/[GitHub CLI].
 
 The variable should contain a space-delimited names of the test suites (e.g. `ca kra ocsp`).
-If the variable is not defined or empty all test suites will run.
+Test suites that are not listed in this variable will be canceled automatically.
+However, sometimes the test suite will continue to run despite being canceled.
+
+If the variable is not defined or empty all test suites will run by default.
+
+
 
 = Configuring List of Test Suites =
 
-To configure the list:
+To configure the list using GitHub CLI:
 
 ----
 $ gh variable set TESTS -b <test list> -R <owner>/<project>
@@ -28,7 +33,7 @@ $ gh variable set TESTS -b "ca ca-clone kra kra-clone" -R edewata/pki
 
 = Removing List of Test Suites =
 
-To remove the list:
+To remove the list using GitHub CLI:
 
 ----
 $ gh variable delete TESTS -R <owner>/<project>
