@@ -48,12 +48,12 @@ See link:Submitting-Certificate-Request[Submitting Certificate Request].
 
 See link:Issuing-Certificates[Issuing Certificates].
 
-== Retrieving a Certificate ==
+== Exporting a Certificate ==
 
-To retrieve a certificate:
+To export a certificate:
 
 ----
-$ pki ca-cert-show <certificate ID> --encoded --output <filename>
+$ pki ca-cert-export <certificate ID> --output-file <filename>
 ----
 
 == Revoking a Certificate ==
