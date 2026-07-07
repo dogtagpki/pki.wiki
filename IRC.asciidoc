@@ -1,6 +1,20 @@
+= Installing IRC Client =
+
+To install WeeChat:
+
+----
+$ dnf install weechat
+----
+
 = Connecting to IRC Server =
 
-Use an IRC client to connect to the IRC server at `irc.libera.chat`.
+To connect to the IRC server:
+
+----
+/server add libera irc.libera.chat
+/connect libera
+/nick <nickname>
+----
 
 See also link:https://libera.chat/guides/connect[Connecting to Libera.Chat].
 
@@ -58,6 +72,15 @@ To join 389 DS channel:
 
 See also link:https://libera.chat/guides/channels[Using Channels].
 
+= Managing Users =
+
+To add an admin user:
+
+----
+/msg ChanServ FLAGS #dogtag-pki <nickname> +AFRefiorstv
+----
+
 = See Also =
 
+* link:https://weechat.org/files/doc/stable/weechat_user.en.html[WeeChat user’s guide]
 * link:https://libera.chat[Libera]
