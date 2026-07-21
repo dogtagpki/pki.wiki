@@ -20,7 +20,7 @@ To test using link:https://copr.fedorainfracloud.org/coprs/edewata/pki[edewata/p
 * Alternatively, use this command:
 +
 ----
-$ gh variable set COPR_REPO --body edewata/pki --repo <owner>/<project>
+$ gh variable set COPR_REPO -b edewata/pki -R <owner>/<project>
 ----
 
 == Configuring test repository for older PKI versions ==
@@ -55,7 +55,7 @@ To reset the test repository, remove the variable:
 * Alternatively, use the following command:
 +
 ----
-$ gh variable delete COPR_REPO --repo <owner>/<project>
+$ gh variable delete COPR_REPO -R <owner>/<project>
 ----
 
 == Resetting test repository for older PKI versions ==
