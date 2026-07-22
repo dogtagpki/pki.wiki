@@ -12,11 +12,11 @@ $ gh repo set-default
 = Setting Variable =
 
 ----
-$ gh variable set <variable> -b <value>
+$ gh variable set <variable> -b <value> -R <owner>/<project>
 ----
 
 = Removing Variable =
 
 ----
-$ gh variable delete <variable>
+$ gh variable delete <variable> -R <owner>/<project>
 ----
