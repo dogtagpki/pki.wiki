@@ -21,7 +21,7 @@ If the variable is empty or not defined all test suites will run by default.
 To display the list using GitHub CLI:
 
 ----
-$ gh variable get TESTS
+$ gh variable get TESTS -R <owner>/<project>
 ----
 
 = Configuring List of Test Suites =
@@ -29,13 +29,13 @@ $ gh variable get TESTS
 To configure the list using GitHub CLI:
 
 ----
-$ gh variable set TESTS -b <test suites>
+$ gh variable set TESTS -b <test suites> -R <owner>/<project>
 ----
 
 For example, to run CA, CA Clone, KRA, and KRA Clone test suites only:
 
 ----
-$ gh variable set TESTS -b "ca ca-clone kra kra-clone"
+$ gh variable set TESTS -b "ca ca-clone kra kra-clone" -R <owner>/<project>
 ----
 
 = Removing List of Test Suites =
@@ -43,5 +43,5 @@ $ gh variable set TESTS -b "ca ca-clone kra kra-clone"
 To remove the list using GitHub CLI:
 
 ----
-$ gh variable delete TESTS
+$ gh variable delete TESTS -R <owner>/<project>
 ----
