@@ -12,6 +12,11 @@ When changing the OS configuration, be sure to delete old GitHub caches such tha
 
 * Go to *Actions* -> Click *Caches* in the left menu.
 * Delete caches as appropriate.
+* Alternatively, use this command:
++
+----
+$ gh cache delete --all
+----
 
 = Configuring Test OS =
 
@@ -27,7 +32,7 @@ To test against Fedora Rawhide on GitHub, create an Action variable:
 * Alternatively, use this command:
 +
 ----
-$ gh variable set BASE_IMAGE -b registry.fedoraproject.org/fedora:rawhide -R <owner>/<project>
+$ gh variable set BASE_IMAGE -b registry.fedoraproject.org/fedora:rawhide
 ----
 
 To test against Fedora Rawhide on Azure DevOps, create a Pipeline variable:
@@ -70,7 +75,7 @@ To reset the test OS on GitHub, remove the variable:
 * Alternatively, use the following command:
 +
 ----
-$ gh variable delete BASE_IMAGE -R <owner>/<project>
+$ gh variable delete BASE_IMAGE
 ----
 
 To reset the test OS in Azure DevOps, remove the variable:
