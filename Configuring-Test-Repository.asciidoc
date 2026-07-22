@@ -6,6 +6,8 @@ In PKI 11.4 or later the repository can be configured by creating a GitHub varia
 
 Prior to PKI 11.4 the repository can be configured by creating a GitHub secret called `BASE64_REPO` to store the base64-encoded value of the test repository name. To reset the test repository simply remove the secret.
 
+The variable can be configured directly in GitHub project settings or using link:GitHub-CLI[GitHub CLI].
+
 = Configuring Test Repository =
 
 == Configuring test repository for PKI 11.4 or newer ==
@@ -20,7 +22,7 @@ To test using link:https://copr.fedorainfracloud.org/coprs/edewata/pki[edewata/p
 * Alternatively, use this command:
 +
 ----
-$ gh variable set COPR_REPO -b edewata/pki -R <owner>/<project>
+$ gh variable set COPR_REPO -b edewata/pki
 ----
 
 == Configuring test repository for older PKI versions ==
@@ -55,7 +57,7 @@ To reset the test repository, remove the variable:
 * Alternatively, use the following command:
 +
 ----
-$ gh variable delete COPR_REPO -R <owner>/<project>
+$ gh variable delete COPR_REPO
 ----
 
 == Resetting test repository for older PKI versions ==
