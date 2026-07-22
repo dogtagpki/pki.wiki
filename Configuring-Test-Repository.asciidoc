@@ -8,6 +8,14 @@ Prior to PKI 11.4 the repository can be configured by creating a GitHub secret c
 
 The variable can be configured directly in GitHub project settings or using link:GitHub-CLI[GitHub CLI].
 
+= Displaying Current Test Repository =
+
+To display the current test repository using GitHub CLI:
+
+----
+$ gh variable get COPR_REPO -R <owner>/<project>
+----
+
 = Configuring Test Repository =
 
 == Configuring test repository for PKI 11.4 or newer ==
@@ -22,7 +30,7 @@ To test using link:https://copr.fedorainfracloud.org/coprs/edewata/pki[edewata/p
 * Alternatively, use this command:
 +
 ----
-$ gh variable set COPR_REPO -b edewata/pki
+$ gh variable set COPR_REPO -b edewata/pki -R <owner>/<project>
 ----
 
 == Configuring test repository for older PKI versions ==
@@ -57,7 +65,7 @@ To reset the test repository, remove the variable:
 * Alternatively, use the following command:
 +
 ----
-$ gh variable delete COPR_REPO
+$ gh variable delete COPR_REPO -R <owner>/<project>
 ----
 
 == Resetting test repository for older PKI versions ==
