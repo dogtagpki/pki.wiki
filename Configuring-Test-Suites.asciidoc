@@ -7,8 +7,7 @@ The CI tests are organized as test suites (i.e. `<name>-tests.yml`, not `<name>-
 Sometimes it is necessary to limit the test suites that will run in the CI in order to conserve time and resources.
 
 The list of test suites can be specified in a GitHub Action variable `TESTS`.
-The variable can be specified directly in GitHub project settings or using link:https://cli.github.com/[GitHub CLI].
-On Fedora the CLI is available from the link:https://koji.fedoraproject.org/koji/packageinfo?packageID=34915[gh] package.
+The variable can be specified directly in GitHub project settings or using link:GitHub-CLI[GitHub CLI].
 
 The variable should contain a space-delimited names of the test suites (e.g. `ca kra ocsp`).
 Test suites that are not listed in this variable will be canceled automatically.
@@ -22,7 +21,7 @@ If the variable is empty or not defined all test suites will run by default.
 To display the list using GitHub CLI:
 
 ----
-$ gh variable get TESTS -R <owner>/<project>
+$ gh variable get TESTS
 ----
 
 = Configuring List of Test Suites =
@@ -30,13 +29,13 @@ $ gh variable get TESTS -R <owner>/<project>
 To configure the list using GitHub CLI:
 
 ----
-$ gh variable set TESTS -b <test suites> -R <owner>/<project>
+$ gh variable set TESTS -b <test suites>
 ----
 
 For example, to run CA, CA Clone, KRA, and KRA Clone test suites only:
 
 ----
-$ gh variable set TESTS -b "ca ca-clone kra kra-clone" -R edewata/pki
+$ gh variable set TESTS -b "ca ca-clone kra kra-clone"
 ----
 
 = Removing List of Test Suites =
@@ -44,5 +43,5 @@ $ gh variable set TESTS -b "ca ca-clone kra kra-clone" -R edewata/pki
 To remove the list using GitHub CLI:
 
 ----
-$ gh variable delete TESTS -R <owner>/<project>
+$ gh variable delete TESTS
 ----
