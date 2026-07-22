@@ -8,6 +8,14 @@ Prior to PKI 11.5 the test OS can be configured by creating a GitHub secret call
 
 The variable can be configured directly in GitHub project settings or using link:GitHub-CLI[GitHub CLI].
 
+= Displaying Current Test OS =
+
+To display the current test OS using GitHub CLI:
+
+----
+$ gh variable get BASE_IMAGE -R <owner>/<project>
+----
+
 = Deleting Old Caches =
 
 When changing the OS configuration, be sure to delete old GitHub caches such that the tests will run with the correct OS:
@@ -34,7 +42,7 @@ To test against Fedora Rawhide on GitHub, create an Action variable:
 * Alternatively, use this command:
 +
 ----
-$ gh variable set BASE_IMAGE -b registry.fedoraproject.org/fedora:rawhide
+$ gh variable set BASE_IMAGE -b registry.fedoraproject.org/fedora:rawhide -R <owner>/<project>
 ----
 
 To test against Fedora Rawhide on Azure DevOps, create a Pipeline variable:
@@ -77,7 +85,7 @@ To reset the test OS on GitHub, remove the variable:
 * Alternatively, use the following command:
 +
 ----
-$ gh variable delete BASE_IMAGE
+$ gh variable delete BASE_IMAGE -R <owner>/<project>
 ----
 
 To reset the test OS in Azure DevOps, remove the variable:
