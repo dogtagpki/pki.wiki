@@ -133,13 +133,19 @@ The enrollment request will be stored in `/var/lib/pki/<instance>/conf/certs/<ce
 
 = Creating System Certificate =
 
-== Creating Permanent Certificate ==
-
-The `pki-server cert-create` can be used to create a permanent system certificate using PKI server's NSS database directly with RSNv3 serial numbers so it can be used before the CA subsystem is created or while the server is down.
+The `pki-server cert-create` can be used to create a permanent system certificate or to renew a system certificate using PKI server's NSS database directly with RSNv3 serial numbers so it can be used before the CA subsystem is created or while the server is down.
 
 **Note:** Do not use this command with legacy serial number generators (i.e. sequential or RSNv1).
 
-To create a self-signed CA signing certificate:
+The `pki-server cert-create` can also be used to create a temporary SSL server certificate to restore the CA subsystem in case the existing certificate has already expired.
+
+**Note:** The temporary certificate needs to be replaced with the permanent one once the CA subsystem is restored.
+
+By default the new certificate will be stored in `/var/lib/pki/<instance>/conf/certs/<cert ID>.crt`. An optional `--output <file>` parameter can be added to specify a different output file.
+
+== Creating Permanent Certificate ==
+
+To create a permanent self-signed CA signing certificate:
 
 ----
 $ pki-server cert-create \
@@ -147,7 +153,7 @@ $ pki-server cert-create \
     ca_signing
 ----
 
-To issue a certificate signed by the CA signing certificate:
+To issue a permanent certificate signed by the CA signing certificate:
 
 ----
 $ pki-server cert-create \
@@ -161,10 +167,6 @@ To sign with a key in HSM, specify `--token <name>` option.
 **Availability:** Since PKI 11.5
 
 == Creating Temporary Certificate ==
-
-The `pki-server cert-create` can be used to create a temporary SSL server certificate to restore the CA subsystem in case the existing certificate has already expired.
-
-**Note:** The temporary certificate needs to be replaced with the permanent one once the CA subsystem is restored.
 
 To create temporary certificate with the same serial number:
 
@@ -185,8 +187,6 @@ To renew permanent certificate:
 ----
 $ pki-server cert-create <cert ID> --renew
 ----
-
-By default the new certificate will be stored in `/var/lib/pki/<instance>/conf/certs/<cert ID>.crt`. An optional `--output <file>` parameter can be added to specify a different output file.
 
 = Importing System Certificate =
 
