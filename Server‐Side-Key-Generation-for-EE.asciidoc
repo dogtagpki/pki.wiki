@@ -16,9 +16,9 @@ Note: it is highly recommended that the Server-Side Keygen mechanism only being 
 * Support for both RSA and EC keys
 * Support for both manual (agent) approval and automatic approval (e.g. directory password-based)
 
-= Installation configuration =
+= Configuration =
 
-A KRA instance  is required in addition to the CA for setting up Server-Side Keygen.
+A KRA instance  is required in addition to the CA for setting up server-side key generation.
 
 == CA and KRA in Shared Instance ==
 
