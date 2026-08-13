@@ -3,13 +3,13 @@
 original author: Christina Fu <cfu@redhat.com>
 ////
 
-Many newer versions of browsers, including Firefox v69 and up, as well as Chrome, have removed the functionality to generate PKI keys and the support for CRMF for key archival.  While CLIs  such as `CRMFPopClient` (see `CRMFPopClient --help`) or `pki` (see `pki client-cert-request --help`) could be used as a workaround on the Fedora or RHEL platforms, clients on the non-RedHat platforms have been largely left out.
+Many newer versions of browsers, including Firefox 69 and up, as well as Chrome, have removed the functionality to generate PKI keys and the support for CRMF for key archival.  While CLIs  such as `CRMFPopClient` (see `CRMFPopClient --help`) or `pki` (see `pki nss-cert-request --help`) could be used as a workaround on the Fedora or RHEL platforms, clients on other platforms have been largely left out.
 
-Server-Side Keygen enrollment has been around for a long time since the introduction of Token Key Management System (TMS), where keys could be generated on KRA instead of locally on smart cards.  In this release, we adopt a similar mechanism to resolve the browser keygen deficiency issue.  Keys are generated on the server (KRA to be specific) and then transferred securely back to the client in PKCS#12.
+Server-Side Keygen enrollment has been around for a long time since the introduction of Token Key Management System (TMS), where keys could be generated on KRA instead of locally on smart cards.  In this release, we adopt a similar mechanism to resolve the browser keygen deficiency issue.  Keys are generated on the server (KRA to be specific) and then transferred securely back to the client in PKCS #12.
 
 Note: it is highly recommended that the Server-Side Keygen mechanism only being employed for encryption certificates.
 
-= Functionality highlights =
+= Highlights =
 
 * Certificate request keys are generated on KRA (Note: KRA must be installed to work with the CA)
 * The profile default plugin, `serverKeygenUserKeyDefaultImpl`, provides selection to enable or disable key archival (i.e. the `enableArchival` parameter)
@@ -20,7 +20,13 @@ Note: it is highly recommended that the Server-Side Keygen mechanism only being 
 
 A KRA instance  is required in addition to the CA for setting up Server-Side Keygen.
 
-After installing CA and KRA instances, in the case of stand-alone Tomcat web server instances, you’d need to add the KRA’s transport cert to the CA’s nssdb. 
+== CA and KRA in Shared Instance ==
+
+If CA and KRA are installed in a shared instance, the transport certificate is already stored in the NSS database, so you just need to specify the nickname in the KRA connector configuration in the CA. 
+
+== CA and KRA in Separate Instances ==
+
+If CA and KRA are installed in separate instances, the transport certificate does not exist in the CA's NSS database, so it needs to be imported first.
 
 * Shut down CA
 ** `systemctl stop pki-tomcatd@instance_name.service`
@@ -36,7 +42,7 @@ After installing CA and KRA instances, in the case of stand-alone Tomcat web ser
 
 Note: in the case when the CA and KRA are sharing a Tomcat instance, there is no need to execute the above step to import the transport certificate.
 
-= Profile configuration =
+= Profile Configuration =
 
 Two default profiles, and `caServerKeygen_UserCert` and `caServerKeygen_DirUserCert.cfg`, are provided by default to allow for certificate enrollments where keys are generated on the server side.  However, any profile with the right input, output, and policy set could be turned into a server-side keygen profile
 
@@ -54,7 +60,7 @@ input.i1.class_id=serverKeygenInputImpl
 output.o1.class_id=pkcs12OutputImpl
 ----
 
-== Policyset ==
+== PolicySet ==
 
 Key type and key size parameters can be configured as exemplified below:
 
