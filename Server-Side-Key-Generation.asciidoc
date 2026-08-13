@@ -1,3 +1,9 @@
+= Server-Side Key Generation for EE =
+
+See link:PKI-10.9-ServerSide-Keygen-Enrollment-for-EE[PKI 10.9 ServerSide Keygen Enrollment for EE].
+
+= Server-Side Key Generation for TMS =
+
 Key Recovery Authority (KRA) supports server-side key generation.
 The process of the server-side key generation is as the following:
  
