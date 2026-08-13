@@ -1,6 +1,6 @@
 = Server-Side Key Generation for EE =
 
-See link:PKI-10.9-ServerSide-Keygen-Enrollment-for-EE[PKI 10.9 ServerSide Keygen Enrollment for EE].
+See link:Server‐Side-Key-Generation-for-EE[Server‐Side Key Generation for EE].
 
 = Server-Side Key Generation for TMS =
 
