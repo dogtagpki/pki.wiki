@@ -73,6 +73,20 @@ $ sed \
 $ setpin optfile=setpin.conf
 ----
 
+It will add the following attribute type and object class to the schema:
+
+----
+attributeTypes: ( pin-oid NAME 'pin' DESC 'User Defined Attribute' SYNTAX 1.3.6.1.4.1.1466.115.121.1.40 SINGLE-VALUE X-ORIGIN ( 'custom for setpin' 'user defined' ) )
+objectClasses: ( 2.16.840.1.117370.999.1.2.10 NAME 'pinPerson' DESC 'User Defined ObjectClass' SUP top STRUCTURAL MAY ( aci $ pin ) X-ORIGIN 'user defined' )
+----
+
+It will also add the following ACI attributes to the user subtree:
+
+----
+aci: (target="ldap:///ou=people,dc=example,dc=com")(targetattr="pin")(version 3.0; acl "Pin attribute"; allow (all) userdn = "ldap:///uid=pinmanager,dc=example,dc=com"; deny(proxy,selfwrite,compare,add,write,delete,search) userdn = "ldap:///self";)
+aci: (target="ldap:///ou=people,dc=example,dc=com")(targetattr="objectclass")(version 3.0; acl "Pin Objectclass"; allow (all) userdn = "ldap:///uid=pinmanager,dc=example,dc=com";)
+----
+
 = Generating User PINs =
 
 Use `setpin` to generate PINs for all users:
