@@ -13,6 +13,7 @@ In general certificate enrollment can be done with the following steps:
 * link:Certificate-Enrollment-with-Directory-Authenticated-Profile[Certificate Enrollment with Directory-Authenticated Profile]
 * link:Certificate-Enrollment-with-PIN-Authenticated-Profile[Certificate Enrollment with PIN-Authenticated Profile]
 * link:Certificate-Enrollment-with-Key-Archival[Certificate Enrollment with Key Archival]
+* link:Certificate-Enrollment-with-ACME[Certificate Enrollment with ACME]
 * link:Certificate-Enrollment-with-SCEP[Certificate Enrollment with SCEP]
 * link:Certificate-Enrollment-with-CMC[Certificate Enrollment with CMC]
 * link:Certificate-Renewal[Certificate Renewal]
