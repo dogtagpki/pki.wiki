@@ -1,6 +1,6 @@
-= Certificate Renewal =
+= Basic Operations =
 
-Basic certificate renewal can be done with the following steps:
+In general certificate renewal can be done with the following steps:
 
 * link:Submitting-Certificate-Renewal-Request[Submitting Certificate Renewal Request]
 * link:Handling-Certificate-Request[Handling Certificate Request]
