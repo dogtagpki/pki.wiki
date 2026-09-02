@@ -96,10 +96,10 @@ The `UidPwdDirAuth` authentication plugin is already defined in the `CS.cfg`:
 auths.impl.UidPwdDirAuth.class=com.netscape.cms.authentication.UidPwdDirAuthentication
 ----
 
-Finally, restart PKI server:
+Finally, restart CA subsystem:
 
 ----
-$ systemctl restart pki-tomcatd@pki-tomcat.service
+$ pki-server ca-redeploy --wait
 ----
 
 = Enrollment =
