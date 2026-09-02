@@ -6,7 +6,7 @@ This document describes how to configure directory-authenticated certificate pro
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caECDirUserCert.cfg[caECDirUserCert]: Directory-Authenticated User ECC Certificate Enrollment
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caDirUserRenewal.cfg[caDirUserRenewal]: Directory-Authenticated User Certificate Self-Renew profile
 
-= Prerequisites =
+= Setting up LDAP Directory =
 
 Prepare a publicly accessible LDAP subtree that contains users.
 Each user must be able to authenticate using a password.
@@ -24,7 +24,13 @@ aci: (target="ldap:///ou=people,dc=example,dc=com")
 aci: (target="ldap:///ou=people,dc=example,dc=com")
  (targetattr=*)
  (version 3.0; acl "Allow anyone to read and search itself"; allow (search, read) userdn = "ldap:///self";)
+EOF
+----
 
+Add the users under the subtree as follows:
+
+----
+$ ldapadd -H ldap://$HOSTNAME -x -D "cn=Directory Manager" -w Secret.123 << EOF
 dn: uid=testuser,ou=people,dc=example,dc=com
 objectClass: person
 objectClass: organizationalPerson
