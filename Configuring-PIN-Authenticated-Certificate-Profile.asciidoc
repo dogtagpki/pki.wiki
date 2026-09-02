@@ -5,11 +5,9 @@ This document describes how to configure a PIN-authenticated certificate profile
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caDirPinUserCert.cfg[caDirPinUserCert]: Directory-Pin-Authenticated User Dual-Use Certificate Enrollment
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caECDirPinUserCert.cfg[caECDirPinUserCert]: Directory-Pin-Authenticated User Dual-Use ECC Certificate Enrollment
 
-= Setting up LDAP Users and PIN Manager =
+= Setting up LDAP Directory =
 
-Prepare a publicly accessible LDAP subtree that contains users.
-Each user must be able to authenticate using a password.
-For example:
+Prepare a PIN manager:
 
 ----
 $ ldapadd -H ldap://ds.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
@@ -21,7 +19,15 @@ uid: pinmanager
 cn: PIN Manager
 sn: Manager
 userPassword: Secret.123
+EOF
+----
 
+Prepare a publicly accessible LDAP subtree that contains users.
+Each user must be able to authenticate using a password.
+For example:
+
+----
+$ ldapadd -H ldap://ds.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
 dn: ou=people,dc=example,dc=com
 objectclass: top
 objectclass: organizationalUnit
@@ -32,7 +38,13 @@ aci: (target="ldap:///ou=people,dc=example,dc=com")
 aci: (target="ldap:///ou=people,dc=example,dc=com")
  (targetattr=*)
  (version 3.0; acl "Allow anyone to read and search itself"; allow (search, read) userdn = "ldap:///self";)
+EOF
+----
 
+Add the users under the subtree as follows:
+
+----
+$ ldapadd -H ldap://ds.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
 dn: uid=testuser,ou=people,dc=example,dc=com
 objectClass: person
 objectClass: organizationalPerson
