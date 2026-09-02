@@ -1,6 +1,6 @@
-= Certificate Enrollment =
+= Basic Operations =
 
-Basic certificate enrollment can be done with the following steps:
+In general certificate enrollment can be done with the following steps:
 
 * link:Generating-Certificate-Request[Generating Certificate Request]
 * link:Submitting-Certificate-Request[Submitting Certificate Request]
