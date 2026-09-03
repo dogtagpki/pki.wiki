@@ -79,7 +79,7 @@ $ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.ldapconn.secure
 
 = Setting up Certificate Profile =
 
-Create or enable a certificate profile that uses the authentication manager.
+Create or update a certificate profile to use the authentication manager.
 
 By default the `caDirUserCert` profile in `/var/lib/pki/pki-tomcat/ca/profiles/ca/caDirUserCert.cfg`
 is already configured with `UserDirEnrollment` authentication manager.
