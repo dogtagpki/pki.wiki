@@ -157,4 +157,4 @@ $ pki-server ca-redeploy --wait
 
 = Enrollment =
 
-See link:Certificate-Enrollment-with-PIN-Authenticated-Profile[Certificate Enrollment with PIN Authenticated Profile].
+See link:Certificate-Enrollment-with-PIN-Authentication[Certificate Enrollment with PIN Authentication].
