@@ -14,5 +14,5 @@ In general certificate renewal can be done with the following steps:
 
 = See Also =
 
-* link:Certificate-Renewal-with-Directory-Authenticated-Profile[Certificate Renewal with Directory-Authenticated Profile]
+* link:Certificate-Renewal-with-Directory-Authentication[Certificate Renewal with Directory-Authentication]
 * link:https://access.redhat.com/documentation/en-us/red_hat_certificate_system/9/html/planning_installation_and_deployment_guide/sect-deployment_guide-planning_your_crts-determining_the_requirements_for_subsystem_certificates#renewing-ca-certs[RHCS 9: Renewing or Reissuing CA Signing Certificates]
