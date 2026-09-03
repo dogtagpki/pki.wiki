@@ -58,7 +58,7 @@ userPassword: Secret.123
 EOF
 ----
 
-= Setting up LDAP Schema and ACI =
+= Setting up LDAP Schema and ACI attributes =
 
 Use `setpin` to set up the LDAP schema and ACI attributes:
 
