@@ -19,6 +19,7 @@
 * link:Certificate-Profile-Defaults[Certificate Profile Defaults]
 * link:Configuring-Certificate-Profiles[Configuring Certificate Profiles]
 * link:Setting-Up-Certificate-Enrollment-with-Directory-Authentication[Setting Up Certificate Enrollment with Directory Authentication]
+* link:Setting-Up-Certificate-Enrollment-with-PIN-Authentication[Setting Up Certificate Enrollment with PIN Authentication]
 
 = Certificate Publishing =
 
