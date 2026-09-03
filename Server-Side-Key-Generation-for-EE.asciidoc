@@ -16,90 +16,10 @@ Note: it is highly recommended that the Server-Side Keygen mechanism only being 
 * Support for both RSA and EC keys
 * Support for both manual (agent) approval and automatic approval (e.g. directory password-based)
 
-= KRA Connector Configuration =
+= Setting Up Server‐Side Key Generation =
 
-A KRA instance  is required in addition to the CA for setting up server-side key generation.
+See link:Setting-Up-Certificate-Enrollment-with-Server‐Side-Key-Generation[Setting Up Certificate Enrollment with Server‐Side Key Generation].
 
-== CA and KRA in Shared Instance ==
-
-If CA and KRA are installed in a shared instance, the transport certificate is already stored in the NSS database, so you just need to specify the nickname in the KRA connector configuration in the CA. 
-
-== CA and KRA in Separate Instances ==
-
-If CA and KRA are installed in separate instances, the transport certificate does not exist in the CA's NSS database, so it needs to be imported first.
-
-* Shut down CA
-** `systemctl stop pki-tomcatd@instance_name.service`
-* Export KRA’s transport certificate into a file
-** `certutil -d /var/lib/pki/instance_name/kra/alias -L -n transport-cert-nickname -a > kra.cert`
-* Import KRA’s transport cert into CA’s nssdb, using the nickname specified in CA’s `CS.cfg`
-** List the transport cert nickname:
-*** `grep "ca.connector.KRA.transportCertNickname" /var/lib/pki/instance_name/ca/conf/CS.cfg`
-** Import using the nickname listed from above step:
-*** `certutil -d /var/lib/pki/instance_name/ca/alias -A -t “,,” -n transportNickName`
-* Restart CA
-** `systemctl restart pki-tomcatd@instance_name.service`
-
-Note: in the case when the CA and KRA are sharing a Tomcat instance, there is no need to execute the above step to import the transport certificate.
-
-= Profile Configuration =
-
-Two default profiles, and `caServerKeygen_UserCert` and `caServerKeygen_DirUserCert.cfg`, are provided by default to allow for certificate enrollments where keys are generated on the server side.  However, any profile with the right input, output, and policy set could be turned into a server-side keygen profile
-
-A Server-Side Keygen profile must contain the following components.
-
-== Input ==
-
-----
-input.i1.class_id=serverKeygenInputImpl
-----
-
-== Output ==
-
-----
-output.o1.class_id=pkcs12OutputImpl
-----
-
-== PolicySet ==
-
-Key type and key size parameters can be configured as exemplified below:
-
-----
-policyset.userCertSet.3.constraint.class_id=keyConstraintImpl
-policyset.userCertSet.3.constraint.name=Key Constraint
-policyset.userCertSet.3.constraint.params.keyType=-
-policyset.userCertSet.3.constraint.params.keyParameters=1024,2048,3072,4096,nistp256,nistp384,nistp521
-policyset.userCertSet.3.default.class_id=serverKeygenUserKeyDefaultImpl
-policyset.userCertSet.3.default.name=Server-Side Keygen Default
-policyset.userCertSet.3.default.params.keyType=RSA
-policyset.userCertSet.3.default.params.keySize=2048
-policyset.userCertSet.3.default.params.enableArchival=true
-----
-
-== Authentication ==
-
-The two default server-side keygen enrollment profiles different in the authentication mechanism, where
-
-* `caServerKeygen_UserCert.cfg`
-** contains empty value to `auth.class_id=`, meaning that enrollment requests through this profile will require approval from a CA agent.
-* `caServerKeygen_DirUserCert.cfg`
-** contains `auth.instance_id=UserDirEnrollment`, meaning that the user is required to pass LDAP uid/password authentication; Such authentication mechanism is considered as an automatic certificate issuance as it does not require per-request approval from a CA agent.
-
-Automatic approval could be configured by setting the `auth.instance_id` directive to any compatible authentication plugin class, as examplified in the `caServerKeygen_DirUserCert.cfg` profile mentioned above. Here is an example of such configuration in `CS.cfg`:
-
-----
-auths.instance.UserDirEnrollment.dnpattern=
-auths.instance.UserDirEnrollment.ldap.basedn=ou=People,dc=example,dc=com
-auths.instance.UserDirEnrollment.ldap.ldapconn.host=host.example.com
-auths.instance.UserDirEnrollment.ldap.ldapconn.port=389
-auths.instance.UserDirEnrollment.ldap.ldapconn.secureConn=false
-auths.instance.UserDirEnrollment.ldap.maxConns=
-auths.instance.UserDirEnrollment.ldap.minConns=
-auths.instance.UserDirEnrollment.ldapByteAttributes=
-auths.instance.UserDirEnrollment.ldapStringAttributes=mail
-auths.instance.UserDirEnrollment.pluginName=UidPwdDirAuth
-----
-
-= Enrolling a Certificate Using Server-Side Keygen =
+= Enrolling Certificate with Server-Side Keygen =
 
 See link:Certificate-Enrollment-with-Server-Side-Key-Generation[Certificate Enrollment with Server-Side Key Generation].
