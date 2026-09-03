@@ -9,4 +9,4 @@ Password: ********
 
 = See Also =
 
-* link:Configuring-Directory-Authenticated-Certificate-Profiles[Configuring Directory-Authenticated Certificate Profiles]
+* link:Setting-Up-Certificate-Enrollment-with-Directory-Authentication[Setting Up Certificate Enrollment with Directory Authentication]
