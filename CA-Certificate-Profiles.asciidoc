@@ -16,6 +16,6 @@ PKI CA provides certificate profiles that can be used by end-entities for certif
 * link:Certificate-Profile-Constraints[Certificate Profile Constraints]
 * link:Certificate-Profile-Defaults[Certificate Profile Defaults]
 * link:Configuring-Certificate-Profiles[Configuring Certificate Profiles]
-* link:Configuring-Directory-Authenticated-Certificate-Profiles[Configuring Directory-Authenticated Certificate Profiles]
+* link:Setting-Up-Certificate-Enrollment-with-Directory-Authentication[Setting Up Certificate Enrollment with Directory Authentication]
 * link:Using-Certificate-Profiles[Using Certificate Profiles]
 * link:ACME-Server-Certificate-Profile[ACME Server Certificate Profile]
