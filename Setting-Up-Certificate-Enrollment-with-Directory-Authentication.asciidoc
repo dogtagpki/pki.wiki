@@ -110,7 +110,7 @@ See link:Certificate-Enrollment-with-Directory-Authentication[Certificate Enroll
 
 = Renewal =
 
-See link:Certificate-Renewal-with-Directory-Authenticated-Profile[Certificate Renewal with Directory-Authenticated Profile].
+See link:Certificate-Renewal-with-Directory-Authentication[Certificate Renewal with Directory Authentication].
 
 = See Also =
 
