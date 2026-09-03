@@ -15,7 +15,7 @@ Each user must be able to authenticate using a password.
 For example:
 
 ----
-$ ldapadd -H ldap://$HOSTNAME -x -D "cn=Directory Manager" -w Secret.123 << EOF
+$ ldapadd -H ldap://pki.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
 dn: ou=people,dc=example,dc=com
 objectclass: top
 objectclass: organizationalUnit
@@ -32,7 +32,7 @@ EOF
 Add the users under the subtree as follows:
 
 ----
-$ ldapadd -H ldap://$HOSTNAME -x -D "cn=Directory Manager" -w Secret.123 << EOF
+$ ldapadd -H ldap://pki.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
 dn: uid=testuser,ou=people,dc=example,dc=com
 objectClass: person
 objectClass: organizationalPerson
@@ -48,7 +48,7 @@ Verify the authentication using the following command:
 
 ----
 $ ldapsearch \
-    -H ldap://$HOSTNAME \
+    -H ldap://pki.example.com \
     -x \
     -D "uid=testuser,ou=People,dc=example,dc=com" \
     -w Secret.123 \
@@ -56,11 +56,38 @@ $ ldapsearch \
     "(objectClass=*)"
 ----
 
-= Configuring caDirUserCert Profile =
+= Setting up Authentication Manager =
 
-The `caDirUserCert` profile is stored in `/var/lib/pki/pki-tomcat/ca/profiles/ca/caDirUserCert.cfg`.
+By default the `UidPwdDirAuth` authentication plugin is already defined in the CA's `CS.cfg`:
 
-By default the profile is disabled. To enable the profile update the following parameter:
+----
+auths.impl.UidPwdDirAuth.class=com.netscape.cms.authentication.UidPwdDirAuthentication
+----
+
+Create an authentication manager instance (e.g. `UserDirEnrollment`) that uses the authentication plugin with the following commands:
+
+----
+$ pki-server ca-config-set auths.instance.UserDirEnrollment.pluginName UidPwdDirAuth
+$ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.basedn dc=example,dc=com
+$ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.ldapauth.authtype BasicAuth
+$ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.ldapauth.bindDN "cn=Directory Manager"
+$ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.ldapauth.bindPWPrompt internaldb
+$ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.ldapconn.host pki.example.com
+$ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.ldapconn.port 389
+$ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.ldapconn.secureConn false
+----
+
+= Setting up Certificate Profile =
+
+Create or enable a certificate profile that uses the authentication manager.
+
+By default the `caDirUserCert` profile in `/var/lib/pki/pki-tomcat/ca/profiles/ca/caDirUserCert.cfg` is already configured with `UserDirEnrollment` authentication manager.
+
+----
+auth.instance_id=UserDirEnrollment
+----
+
+Enable the profile by updating the following parameter:
 
 ----
 enable=true
@@ -73,32 +100,7 @@ policyset.userCertSet.2.default.params.range=5
 policyset.userCertSet.2.default.params.rangeUnit=minute
 ----
 
-By default the profile is configured with `UserDirEnrollment` authentication manager:
-
-----
-auth.instance_id=UserDirEnrollment
-----
-
-Add the `UserDirEnrollment` authentication manager into `/var/lib/pki/pki-tomcat/ca/conf/CS.cfg`:
-
-----
-auths.instance.UserDirEnrollment.pluginName=UidPwdDirAuth
-auths.instance.UserDirEnrollment.ldap.basedn=dc=example,dc=com
-auths.instance.UserDirEnrollment.ldap.ldapauth.authtype=BasicAuth
-auths.instance.UserDirEnrollment.ldap.ldapauth.bindDN=cn=Directory Manager
-auths.instance.UserDirEnrollment.ldap.ldapauth.bindPWPrompt=internaldb
-auths.instance.UserDirEnrollment.ldap.ldapconn.host=pki.example.com
-auths.instance.UserDirEnrollment.ldap.ldapconn.port=389
-auths.instance.UserDirEnrollment.ldap.ldapconn.secureConn=false
-----
-
-The `UidPwdDirAuth` authentication plugin is already defined in the `CS.cfg`:
-
-----
-auths.impl.UidPwdDirAuth.class=com.netscape.cms.authentication.UidPwdDirAuthentication
-----
-
-Finally, restart CA subsystem:
+= Restarting CA Subsystem =
 
 ----
 $ pki-server ca-redeploy --wait
