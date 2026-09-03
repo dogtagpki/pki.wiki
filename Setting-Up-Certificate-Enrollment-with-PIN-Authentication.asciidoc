@@ -1,6 +1,6 @@
 = Overview =
 
-This document describes the process to set up certificate enrollment with PIN authentication.
+This page describes the process to set up certificate enrollment with PIN authentication.
 
 By default the CA provides the following PIN-authenticated profiles:
 
