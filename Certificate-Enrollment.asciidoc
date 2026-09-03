@@ -11,7 +11,7 @@ In general certificate enrollment can be done with the following steps:
 = See Also =
 
 * link:Certificate-Enrollment-with-Directory-Authentication[Certificate Enrollment with Directory Authentication]
-* link:Certificate-Enrollment-with-PIN-Authentication[Certificate Enrollment with PIN-Authentication]
+* link:Certificate-Enrollment-with-PIN-Authentication[Certificate Enrollment with PIN Authentication]
 * link:Certificate-Enrollment-with-Key-Archival[Certificate Enrollment with Key Archival]
 * link:Certificate-Enrollment-with-ACME[Certificate Enrollment with ACME]
 * link:Certificate-Enrollment-with-EST[Certificate Enrollment with EST]
