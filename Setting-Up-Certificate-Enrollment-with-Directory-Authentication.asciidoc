@@ -106,7 +106,7 @@ $ pki-server ca-redeploy --wait
 
 = Enrollment =
 
-See link:Certificate-Enrollment-with-Directory-Authenticated-Profile[Certificate Enrollment with Directory Authenticated Profile].
+See link:Certificate-Enrollment-with-Directory-Authentication[Certificate Enrollment with Directory Authentication].
 
 = Renewal =
 
