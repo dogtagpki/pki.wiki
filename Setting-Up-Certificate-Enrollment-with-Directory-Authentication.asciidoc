@@ -1,6 +1,6 @@
 = Overview =
 
-This document describes the process to set up certificate enrollment with directory-authentication.
+This page describes the process to set up certificate enrollment with directory-authentication.
 
 By default the CA provides the following directory-authenticated profiles:
 
