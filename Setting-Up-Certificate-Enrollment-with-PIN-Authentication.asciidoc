@@ -110,11 +110,36 @@ pin:GIRbLe
 status:added
 ----
 
-= Configuring caDirPinUserCert Profile =
+= Setting up Authentication Manager =
 
-The `caDirPinUserCert` profile is stored in `/var/lib/pki/pki-tomcat/ca/profiles/ca/caDirPinUserCert.cfg`.
+By default the `UidPwdPinDirAuth` authentication plugin is already defined in CA's `CS.cfg`:
 
-By default the profile is disabled. To enable the profile update the following parameter:
+----
+auths.impl.UidPwdPinDirAuth.class=com.netscape.cms.authentication.UidPwdPinDirAuthentication
+----
+
+Create an authentication manager instance (e.g. `PinDirEnrollment`) that uses the authentication plugin with the following commands:
+
+----
+$ pki-server ca-config-set auths.instance.PinDirEnrollment.pluginName UidPwdPinDirAuth
+$ pki-server ca-config-set auths.instance.PinDirEnrollment.ldap.basedn ou=people,dc=example,dc=com
+$ pki-server ca-config-set auths.instance.PinDirEnrollment.ldap.ldapauth.authtype BasicAuth
+$ pki-server ca-config-set auths.instance.PinDirEnrollment.ldap.ldapconn.host ds.example.com
+$ pki-server ca-config-set auths.instance.PinDirEnrollment.ldap.ldapconn.port 389
+----
+
+= Setting up Certificate Profile =
+
+Create or enable a certificate profile that uses the authentication manager.
+
+By default the `caDirPinUserCert` profile in `/var/lib/pki/pki-tomcat/ca/profiles/ca/caDirPinUserCert.cfg`
+is already configured with `PinDirEnrollment` authentication manager:
+
+----
+auth.instance_id=PinDirEnrollment
+----
+
+Enable the profile by updating the following parameter:
 
 ----
 enable=true
@@ -127,29 +152,7 @@ policyset.userCertSet.2.default.params.range=5
 policyset.userCertSet.2.default.params.rangeUnit=minute
 ----
 
-By default the profile is configured with `PinDirEnrollment` authentication manager:
-
-----
-auth.instance_id=PinDirEnrollment
-----
-
-Add the `PinDirEnrollment` authentication manager into `/var/lib/pki/pki-tomcat/ca/conf/CS.cfg`:
-
-----
-auths.instance.PinDirEnrollment.pluginName=UidPwdPinDirAuth
-auths.instance.PinDirEnrollment.ldap.basedn=ou=people,dc=example,dc=com
-auths.instance.PinDirEnrollment.ldap.ldapauth.authtype=BasicAuth
-auths.instance.PinDirEnrollment.ldap.ldapconn.host=ds.example.com
-auths.instance.PinDirEnrollment.ldap.ldapconn.port=389
-----
-
-The `UidPwdPinDirAuth` authentication plugin is already defined in the `CS.cfg`:
-
-----
-auths.impl.UidPwdPinDirAuth.class=com.netscape.cms.authentication.UidPwdPinDirAuthentication
-----
-
-Finally, restart CA subsystem:
+= Restarting CA Subsystem =
 
 ----
 $ pki-server ca-redeploy --wait
