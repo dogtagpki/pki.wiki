@@ -8,7 +8,7 @@ By default the CA provides the following directory-authenticated profiles:
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caECDirUserCert.cfg[caECDirUserCert]: Directory-Authenticated User ECC Certificate Enrollment
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caDirUserRenewal.cfg[caDirUserRenewal]: Directory-Authenticated User Certificate Self-Renew profile
 
-= Setting up LDAP Directory =
+= Setting Up LDAP Directory =
 
 Prepare a publicly accessible LDAP subtree that contains users.
 Each user must be able to authenticate using a password.
@@ -56,7 +56,7 @@ $ ldapsearch \
     "(objectClass=*)"
 ----
 
-= Setting up Authentication Manager =
+= Setting Up Authentication Manager =
 
 By default the `UidPwdDirAuth` authentication plugin is already defined in CA's `CS.cfg`:
 
@@ -77,7 +77,7 @@ $ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.ldapconn.port 3
 $ pki-server ca-config-set auths.instance.UserDirEnrollment.ldap.ldapconn.secureConn false
 ----
 
-= Setting up Certificate Profile =
+= Setting Up Certificate Profile =
 
 Create or update a certificate profile to use the authentication manager.
 
