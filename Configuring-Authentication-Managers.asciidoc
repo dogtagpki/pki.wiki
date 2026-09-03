@@ -180,7 +180,7 @@ auths.instance.<instance name>.externalReg.registrationTypeAttributeName=registr
 auths.instance.<instance name>.externalReg.tokenTypeAttributeName=tokenType
 ----
 
-See also link:Configuring-Directory-Authenticated-Certificate-Profiles[Configuring Directory-Authenticated Certificate Profiles].
+See also link:Setting-Up-Certificate-Enrollment-with-Directory-Authentication[Setting Up Certificate Enrollment with Directory Authentication].
 
 = HashAuthentication =
 
