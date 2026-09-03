@@ -94,13 +94,6 @@ Enable the profile by updating the following parameter:
 enable=true
 ----
 
-By default the certificate will be valid for 180 days. For testing the validity range can be shortened, e.g. to 5 minutes:
-
-----
-policyset.userCertSet.2.default.params.range=5
-policyset.userCertSet.2.default.params.rangeUnit=minute
-----
-
 = Restarting CA Subsystem =
 
 ----
