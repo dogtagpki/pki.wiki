@@ -11,4 +11,4 @@
 = See Also =
 
 * link:Certificate-Enrollment-with-Directory-Authentication[Certificate Enrollment with Directory Authentication]
-* link:Certificate-Renewal-with-Directory-Authenticated-Profile[Certificate Renewal with Directory-Authenticated Profile]
+* link:Certificate-Renewal-with-Directory-Authentication[Certificate Renewal with Directory Authentication]
