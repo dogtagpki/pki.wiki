@@ -6,7 +6,7 @@ This page describes the process to enroll a certificate using a PIN-authenticate
 
 = Prerequisites =
 
-* link:Configuring-PIN-Authenticated-Certificate-Profile[Configure] PIN-authenticated profile.
+* link:Setting-Up-Certificate-Enrollment-with-PIN-Authentication[Set up] certificate enrollment with PIN authentication.
 * link:Generating-Certificate-Request[Generate] a certificate request and store it in a file (e.g. `testuser.csr`).
 
 = Enrollment using pki ca-cert-issue =
