@@ -7,29 +7,17 @@ By default the CA provides the following PIN-authenticated profiles:
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caDirPinUserCert.cfg[caDirPinUserCert]: Directory-Pin-Authenticated User Dual-Use Certificate Enrollment
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caECDirPinUserCert.cfg[caECDirPinUserCert]: Directory-Pin-Authenticated User Dual-Use ECC Certificate Enrollment
 
-= Setting Up LDAP Directory =
-
-Prepare a PIN manager:
-
-----
-$ ldapadd -H ldap://ds.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
-dn: uid=pinmanager,dc=example,dc=com
-objectClass: person
-objectClass: organizationalPerson
-objectClass: inetOrgPerson
-uid: pinmanager
-cn: PIN Manager
-sn: Manager
-userPassword: Secret.123
-EOF
-----
+= Setting Up User Database =
 
 Prepare a publicly accessible LDAP subtree that contains users.
 Each user must be able to authenticate using a password.
 For example:
 
 ----
-$ ldapadd -H ldap://ds.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
+$ ldapadd \
+    -H ldap://ds.example.com \
+    -D "cn=Directory Manager" \
+    -w Secret.123 << EOF
 dn: ou=people,dc=example,dc=com
 objectclass: top
 objectclass: organizationalUnit
@@ -46,7 +34,10 @@ EOF
 Add the users under the subtree as follows:
 
 ----
-$ ldapadd -H ldap://ds.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
+$ ldapadd \
+    -H ldap://ds.example.com \
+    -D "cn=Directory Manager" \
+    -w Secret.123 << EOF
 dn: uid=testuser,ou=people,dc=example,dc=com
 objectClass: person
 objectClass: organizationalPerson
@@ -58,9 +49,9 @@ userPassword: Secret.123
 EOF
 ----
 
-= Setting Up LDAP Schema and ACI Attributes =
+= Setting Up PIN Database =
 
-Use `setpin` to set up the LDAP schema and ACI attributes:
+The `setpin` command can be used to add the PIN schema, PIN manager, and PIN access control:
 
 ----
 $ sed \
@@ -75,18 +66,58 @@ $ sed \
 $ setpin optfile=setpin.conf
 ----
 
-It will add the following attribute type and object class to the schema:
+**NOTE:** Currently `setpin` will crash due to buffer overflow so the operations need to be executed manually instead.
+
+To add the PIN schema manually:
 
 ----
+$ ldapmodify \
+    -H ldap://ds.example.com \
+    -D "cn=Directory Manager" \
+    -w Secret.123 << EOF
+dn: cn=schema
+changeType: modify
+add: attributeTypes
 attributeTypes: ( pin-oid NAME 'pin' DESC 'User Defined Attribute' SYNTAX 1.3.6.1.4.1.1466.115.121.1.40 SINGLE-VALUE X-ORIGIN ( 'custom for setpin' 'user defined' ) )
+-
+add: objectClasses
 objectClasses: ( 2.16.840.1.117370.999.1.2.10 NAME 'pinPerson' DESC 'User Defined ObjectClass' SUP top STRUCTURAL MAY ( aci $ pin ) X-ORIGIN 'user defined' )
+-
+EOF
 ----
 
-It will also add the following ACI attributes to the user subtree:
+To add the PIN manager manually:
 
 ----
+$ ldapadd \
+    -H ldap://ds.example.com \
+    -D "cn=Directory Manager" \
+    -w Secret.123 << EOF
+dn: uid=pinmanager,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+uid: pinmanager
+cn: PIN Manager
+sn: Manager
+userPassword: Secret.123
+EOF
+----
+
+To add the PIN access control manually:
+
+----
+$ ldapmodify \
+    -H ldap://ds.example.com \
+    -D "cn=Directory Manager" \
+    -w Secret.123 << EOF
+dn: ou=people,dc=example,dc=com
+changeType: modify
+add: aci
 aci: (target="ldap:///ou=people,dc=example,dc=com")(targetattr="pin")(version 3.0; acl "Pin attribute"; allow (all) userdn = "ldap:///uid=pinmanager,dc=example,dc=com"; deny(proxy,selfwrite,compare,add,write,delete,search) userdn = "ldap:///self";)
 aci: (target="ldap:///ou=people,dc=example,dc=com")(targetattr="objectclass")(version 3.0; acl "Pin Objectclass"; allow (all) userdn = "ldap:///uid=pinmanager,dc=example,dc=com";)
+-
+EOF
 ----
 
 = Generating User PINs =
