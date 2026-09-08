@@ -8,14 +8,17 @@ By default the CA provides the following directory-authenticated profiles:
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caECDirUserCert.cfg[caECDirUserCert]: Directory-Authenticated User ECC Certificate Enrollment
 * link:https://github.com/dogtagpki/pki/blob/master/base/ca/shared/profiles/ca/caDirUserRenewal.cfg[caDirUserRenewal]: Directory-Authenticated User Certificate Self-Renew profile
 
-= Setting Up LDAP Directory =
+= Setting Up User Database =
 
 Prepare a publicly accessible LDAP subtree that contains users.
 Each user must be able to authenticate using a password.
 For example:
 
 ----
-$ ldapadd -H ldap://ds.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
+$ ldapadd \
+    -H ldap://ds.example.com \
+    -D "cn=Directory Manager" \
+    -w Secret.123 << EOF
 dn: ou=people,dc=example,dc=com
 objectclass: top
 objectclass: organizationalUnit
@@ -32,7 +35,10 @@ EOF
 Add the users under the subtree as follows:
 
 ----
-$ ldapadd -H ldap://ds.example.com -x -D "cn=Directory Manager" -w Secret.123 << EOF
+$ ldapadd \
+    -H ldap://ds.example.com \
+    -D "cn=Directory Manager" \
+    -w Secret.123 << EOF
 dn: uid=testuser,ou=people,dc=example,dc=com
 objectClass: person
 objectClass: organizationalPerson
@@ -49,7 +55,6 @@ Verify the authentication using the following command:
 ----
 $ ldapsearch \
     -H ldap://ds.example.com \
-    -x \
     -D "uid=testuser,ou=People,dc=example,dc=com" \
     -w Secret.123 \
     -b "dc=example,dc=com" \
