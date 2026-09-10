@@ -6,22 +6,6 @@ For older versions see:
 
 * link:PKI-9-Configuring-SCEP-Responder[PKI 9 Configuring SCEP Responder]
 
-= Setting Up Client Database =
-
-Edit `/var/lib/pki/pki-tomcat/ca/conf/flatfile.txt` and specify the client's IP addresses and passwords as follows:
-
-----
-UID:<IP address>
-PWD:<password>
-
-UID:<IP address>
-PWD:<password>
-
-...
-----
-
-**Note:** The `<IP address>` can be either ipv4 or ipv6. It is important to use the one identifying the client connection. This is related to the server host and DNS configuration. 
-
 = Setting Up Authentication Manager =
 
 By default the `FlatFileAuth` authentication plugin is already defined in CA’s `CS.cfg`:
@@ -36,11 +20,27 @@ auths.instance.flatFileAuth.fileName=/var/lib/pki/pki-tomcat/conf/ca/flatfile.tx
 auths.instance.flatFileAuth.pluginName=FlatFileAuth
 ----
 
-The authentication manager instance can be customized as needed. For example, to disable `deferOnFailure` execute the following command:
+The authentication manager instance can be configured as needed. For example, to disable `deferOnFailure` execute the following command:
 
 ----
 $ pki-server ca-config-set auths.instance.flatFileAuth.deferOnFailure false
 ----
+
+= Registering SCEP Clients =
+
+Edit `/var/lib/pki/pki-tomcat/ca/conf/flatfile.txt` and specify the client's IP addresses and passwords as follows:
+
+----
+UID:<IP address>
+PWD:<password>
+
+UID:<IP address>
+PWD:<password>
+
+...
+----
+
+**Note:** The `<IP address>` can be either ipv4 or ipv6. It is important to use the one identifying the client connection. This is related to the server host and DNS configuration. 
 
 = Setting Up Certificate Profile =
 
