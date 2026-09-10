@@ -1,0 +1,55 @@
+= Overview =
+
+Simple Certificate Enrollment Protocol (SCEP) is defined in link:https://datatracker.ietf.org/doc/html/rfc8894[RFC 8894].
+
+= Get CA Certificate =
+
+HTTP GET request:
+
+----
+GET /cgi-bin/pkiclient.exe?operation=GetCACert HTTP/1.1
+----
+
+CA certificate response:
+
+----
+Content-Type: application/x-x509-ca-cert
+
+<binary X.509>
+----
+
+CA certificate chain response:
+
+----
+Content-Type: application/x-x509-ca-ra-cert
+
+<binary CMS>
+----
+
+= Certificate Enrollment/Renewal =
+
+HTTP POST request:
+
+----
+POST /cgi-bin/pkiclient.exe?operation=PKIOperation HTTP/1.1
+Content-Length: <length of data>
+Content-Type: application/x-pki-message
+
+<binary CMS data>
+----
+
+HTTP GET request:
+
+----
+GET /cgi-bin/pkiclient.exe?operation=PKIOperation& \
+message=MIAGCSqGSIb3DQEHA6CAMIACAQAxgDCBzAIBADB2MG \
+IxETAPBgNVBAcTCE......AAAAAA== HTTP/1.1
+----
+
+HTTP POST/GET response:
+
+----
+Content-Type: application/x-pki-message
+
+<binary CertRep message>
+----
