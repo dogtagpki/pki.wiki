@@ -2,6 +2,8 @@
 
 Simple Certificate Enrollment Protocol (SCEP) is defined in link:https://datatracker.ietf.org/doc/html/rfc8894[RFC 8894].
 
+SCEP makes extensive use of CMS defined in link:https://datatracker.ietf.org/doc/html/rfc5652[RFC5652] and PKCS #10 defined in link:https://datatracker.ietf.org/doc/html/rfc2986[RFC2986].
+
 = PKI Message =
 
 ----
@@ -118,3 +120,27 @@ Content-Type: application/x-pki-message
 ----
 
 See link:https://datatracker.ietf.org/doc/html/rfc8894#section-4.3[Section 4.3 Certificate Enrolment/Renewal].
+
+= Certificate Access =
+
+----
+IssuerAndSerialNumber ::= SEQUENCE {
+  issuer Name,
+  serialNumber CertificateSerialNumber }
+
+CertificateSerialNumber ::= INTEGER
+----
+
+See link:https://datatracker.ietf.org/doc/html/rfc8894#section-4.5[Section 4.5 Certificate Access].
+
+= CRL Access =
+
+----
+IssuerAndSerialNumber ::= SEQUENCE {
+  issuer Name,
+  serialNumber CertificateSerialNumber }
+
+CertificateSerialNumber ::= INTEGER
+----
+
+See link:https://datatracker.ietf.org/doc/html/rfc8894#section-4.6[Section 4.6 CRL Access].
