@@ -5,5 +5,5 @@ It assumes the SCEP responder has been configured in the CA.
 
 = See Also =
 
-* link:https://github.com/dogtagpki/pki/wiki/Configuring-SCEP-Responder[Configuring SCEP Responder]
+* link:https://github.com/dogtagpki/pki/wiki/Setting-Up-SCEP-Responder[Setting Up SCEP Responder]
 * link:https://github.com/dogtagpki/sscep/wiki/User-Guide[SSCEP User Guide]
