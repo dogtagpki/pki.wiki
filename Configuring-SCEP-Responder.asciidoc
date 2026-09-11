@@ -40,7 +40,7 @@ PWD:<password>
 ...
 ----
 
-**Note:** The `<IP address>` can be either ipv4 or ipv6. It is important to use the one identifying the client connection. This is related to the server host and DNS configuration. 
+**Note:** The `<IP address>` can be either IPv4 or IPv6. It is important to use the one identifying the client connection. This is related to the server host and DNS configuration. 
 
 = Setting Up Certificate Profile =
 
