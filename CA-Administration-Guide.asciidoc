@@ -40,7 +40,7 @@
 
 = SCEP Responder =
 
-* link:Configuring-SCEP-Responder[Configuring SCEP Responder]
+* link:Setting-Up-SCEP-Responder[Setting Up SCEP Responder]
 
 = See Also =
 
