@@ -8,6 +8,6 @@ The protocol is defined in link:https://datatracker.ietf.org/doc/html/rfc8894[RF
 = See Also =
 
 * link:SCEP[SCEP]
-* link:Configuring-SCEP-Responder[Configuring SCEP Responder]
+* link:Setting-Up-SCEP-Responder[Setting Up SCEP Responder]
 * link:Certificate-Enrollment-with-SCEP[Certificate Enrollment with SCEP]
 * link:SCEP-Development-Guide[SCEP Development Guide]
