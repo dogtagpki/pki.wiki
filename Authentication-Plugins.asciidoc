@@ -1,4 +1,4 @@
-= Introduction to Authentication Plugins =
+= Introduction =
 
 Authentication plugins are used to _verify a user's identity_ to a particular Public Key Infrastructure (PKI) Certificate System (CS) server instance.  This can be accomplished in numerous ways as detailed by the various out-of-the-box authentication plugin samples included in the PKI source code, or as described in detail in link:Creating-Authentication-Plugin[Creating Authentication Plugin].
 
@@ -18,7 +18,7 @@ Basic authentication plugins `implement` the link:https://www.dogtagpki.org/pki/
 and the link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/certsrv/base/IExtendedPluginInfo.html[com.netscape.certsrv.base.IExtendedPluginInfo] interface.
 Additionally, if an authentication plugin needs to interact with the *profiles* framework, it will also need to `implement` the link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/certsrv/profile/IProfileAuthenticator.html[com.netscape.certsrv.profile.IProfileAuthenticator] interface.
 
-= Typical Internal Structure of Authentication Plugins =
+= Typical Internal Structure =
 
 == Package Statement ==
 
@@ -518,19 +518,19 @@ protected void log(int level, String msg)
 }
 ----
 
-= Customization of Authentication Plugins =
+= Customization =
 
 After creating, building, and installing a custom authentication plugin and all of its supplementary items, follow these steps to customize the effort:
 
-== Register the Authentication Plugin ==
+== Registering Authentication Plugin ==
 
 Utilize the PKI console to register the implementation of this custom authentication plugin.
 
-== Create an Instance of the Authentication Plugin ==
+== Creating Instance of the Authentication Plugin ==
 
 Utilize the PKI console to create an instance of this custom authentication plugin.
 
-== Customize the End-Entity Enrollment Forms for the Authentication Plugin ==
+== Customizing End-Entity Enrollment Forms for Authentication Plugin ==
 
 If the authentication plugin requires interaction with the profiles framework:
 
