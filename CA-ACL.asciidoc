@@ -132,3 +132,17 @@ Operations:
 Rules:
 
 * allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
+
+= certServer.ca.configuration =
+
+Administrators, auditors, and agents are allowed to read CA configuration but only administrators allowed to modify.
+
+Ooerations:
+
+* read
+* modify
+
+Rukes:
+
+* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
+* allow (modify) group="Administrators"
