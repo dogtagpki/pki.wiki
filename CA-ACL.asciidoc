@@ -26,3 +26,31 @@ Rules:
 
 * allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
 * allow (modify) group="Administrators"
+
+= certServer.acl.configuration =
+
+Administrators, agents and auditors are allowed to read ACL configuration but only administrators allowed to modify.
+
+Operations:
+
+* read
+* modify
+
+Rules:
+
+* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
+* allow (modify) group="Administrators"
+
+= certServer.log.configuration =
+
+Administrators, Agents, and auditors are allowed to read the log configuration but only administrators are allowed to modify.
+
+Operations:
+
+* read
+* modify
+
+Rules:
+
+* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
+* allow (modify) group="Administrators"
