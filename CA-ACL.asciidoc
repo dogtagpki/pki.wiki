@@ -173,3 +173,17 @@ Rules:
 
 * allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
 * allow (modify) group="Administrators"
+
+= certServer.ocsp.configuration =
+
+Administrators, Agents, and auditors are allowed to read ocsp configuration but only administrators allowed to modify.
+
+Operations:
+
+* read
+* modify
+
+Rules:
+
+* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
+* allow (modify) group="Administrators"
