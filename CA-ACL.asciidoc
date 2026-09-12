@@ -109,3 +109,15 @@ Rules:
 
 * allow (read) group="Auditors"
 
+= certServer.log.content.system =
+
+Administrators, auditors, and agents are allowed to read the log content.
+
+Operations:
+
+* read
+
+Rules:
+
+* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
+
