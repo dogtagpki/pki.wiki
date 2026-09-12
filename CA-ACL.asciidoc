@@ -96,3 +96,16 @@ Rules:
 
 * allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
 * deny (modify) user=anybody
+
+= certServer.log.content.signedAudit =
+
+Only auditor is allowed to read the signed audit log.
+
+Operations:
+
+* read
+
+Rules:
+
+* allow (read) group="Auditors"
+
