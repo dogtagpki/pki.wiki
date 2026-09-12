@@ -82,3 +82,17 @@ Rules:
 
 * allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
 * deny (modify) user=anybody
+
+= certServer.log.configuration.signedAudit.expirationTime (DISABLED) =
+
+Nobody is allowed to modify an expirationTime parameter.
+
+Operations:
+
+* read
+* modify
+
+Rules:
+
+* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
+* deny (modify) user=anybody
