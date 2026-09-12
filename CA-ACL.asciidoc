@@ -1,0 +1,15 @@
+= certServer.general.configuration =
+
+Administrators, auditors, and agents are allowed to read CMS general configuration but only administrators are allowed to modify and delete.
+
+Operations:
+
+* read
+* modify
+* delete
+
+Rules:
+
+* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
+* allow (modify,delete) group="Administrators"
+
