@@ -146,3 +146,17 @@ Rukes:
 
 * allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
 * allow (modify) group="Administrators"
+
+= certServer.auth.configuration =
+
+Administrators, agents, and auditors are allowed to read authentication configuration but only administrators allowed to modify.
+
+Operations:
+
+* read
+* modify
+
+Rules:
+
+* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
+* allow (modify) group="Administrators"
