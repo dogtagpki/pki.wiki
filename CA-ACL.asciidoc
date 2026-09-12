@@ -68,3 +68,17 @@ Rules:
 
 * allow (read) user="anybody"
 * allow (modify) group="Subsystem Group" || group="Enterprise CA Administrators" || group="Enterprise KRA Administrators" || group="Enterprise RA Administrators" || group="Enterprise OCSP Administrators" || group="Enterprise TKS Administrators" || group="Enterprise TPS Administrators" || group="Enterprise EST Administrators"
+
+= certServer.log.configuration.fileName =
+
+Nobody is allowed to modify a fileName parameter.
+
+Operations:
+
+* read
+* modify
+
+Rules:
+
+* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
+* deny (modify) user=anybody
