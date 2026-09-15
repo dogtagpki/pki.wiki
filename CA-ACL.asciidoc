@@ -17,14 +17,14 @@ Administrators, auditors, and agents are allowed to read CMS general configurati
 
 Operations:
 
-* read
-* modify
-* delete
+* `read`
+* `modify`
+* `delete`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
-* allow (modify,delete) group="Administrators"
+* `allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"`
+* `allow (modify,delete) group="Administrators"`
 
 = certServer.policy.configuration =
 
@@ -32,13 +32,13 @@ Administrators, agents and auditors are allowed to read policy configuration but
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
+* `allow (modify) group="Administrators"`
 
 = certServer.acl.configuration =
 
@@ -46,13 +46,13 @@ Administrators, agents and auditors are allowed to read ACL configuration but on
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
+* `allow (modify) group="Administrators"`
 
 = certServer.log.configuration =
 
@@ -60,13 +60,13 @@ Administrators, Agents, and auditors are allowed to read the log configuration b
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"`
+* `allow (modify) group="Administrators"`
 
 = certServer.securitydomain.domainxml =
 
@@ -74,13 +74,13 @@ Anybody is allowed to read domain.xml but only Subsystem group and Enterprise Ad
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) user="anybody"
-* allow (modify) group="Subsystem Group" || group="Enterprise CA Administrators" || group="Enterprise KRA Administrators" || group="Enterprise RA Administrators" || group="Enterprise OCSP Administrators" || group="Enterprise TKS Administrators" || group="Enterprise TPS Administrators" || group="Enterprise EST Administrators"
+* `allow (read) user="anybody"`
+* `allow (modify) group="Subsystem Group" || group="Enterprise CA Administrators" || group="Enterprise KRA Administrators" || group="Enterprise RA Administrators" || group="Enterprise OCSP Administrators" || group="Enterprise TKS Administrators" || group="Enterprise TPS Administrators" || group="Enterprise EST Administrators"`
 
 = certServer.log.configuration.fileName =
 
@@ -88,13 +88,13 @@ Nobody is allowed to modify a fileName parameter.
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
-* deny (modify) user=anybody
+* `allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"`
+* `deny (modify) user=anybody`
 
 = certServer.log.configuration.signedAudit.expirationTime (DISABLED) =
 
@@ -102,13 +102,13 @@ Nobody is allowed to modify an expirationTime parameter.
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
-* deny (modify) user=anybody
+* `allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"`
+* `deny (modify) user=anybody`
 
 = certServer.log.content.signedAudit =
 
@@ -116,11 +116,11 @@ Only auditor is allowed to read the signed audit log.
 
 Operations:
 
-* read
+* `read`
 
 Rules:
 
-* allow (read) group="Auditors"
+* `allow (read) group="Auditors"`
 
 = certServer.log.content.system =
 
@@ -128,11 +128,11 @@ Administrators, auditors, and agents are allowed to read the log content.
 
 Operations:
 
-* read
+* `read`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
 
 = certServer.log.content.transactions =
 
@@ -140,11 +140,11 @@ Administrators, auditors, and agents are allowed to read the log content.
 
 Operations:
 
-* read
+* `read`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
 
 = certServer.ca.configuration =
 
@@ -152,13 +152,13 @@ Administrators, auditors, and agents are allowed to read CA configuration but on
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
+* `allow (modify) group="Administrators"`
 
 = certServer.auth.configuration =
 
@@ -166,13 +166,13 @@ Administrators, agents, and auditors are allowed to read authentication configur
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
+* `allow (modify) group="Administrators"`
 
 = certServer.ocsp.configuration =
 
@@ -180,13 +180,13 @@ Administrators, Agents, and auditors are allowed to read ocsp configuration but 
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
+* `allow (modify) group="Administrators"`
 
 = certServer.registry.configuration =
 
@@ -194,13 +194,13 @@ This ACL is shared by all admin servlets.
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
+* `allow (modify) group="Administrators"`
 
 = certServer.profile.configuration =
 
@@ -208,13 +208,13 @@ Administrators, agents, and auditors are allowed to read profile configuration b
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
+* `allow (modify) group="Administrators"`
 
 = certServer.job.configuration =
 
@@ -222,13 +222,13 @@ Administrators, agents, and auditors are allowed to read job configuration but o
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Certificate Manager Agents" || group="Registration Manager Agents" || group="Auditors"`
+* `allow (modify) group="Administrators"`
 
 = certServer.publisher.configuration =
 
@@ -236,13 +236,13 @@ Administrators, auditors, and agents are allowed to read publisher configuration
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"`
+* `allow (modify) group="Administrators"`
 
 = certServer.kra.configuration =
 
@@ -250,13 +250,13 @@ Administrators, auditors, and agents are allowed to read DRM configuration but o
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"`
+* `allow (modify) group="Administrators"`
 
 = certServer.ra.configuration =
 
@@ -264,13 +264,13 @@ Administrators, auditors, and agents are allowed to read RA configuration but on
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"
-* allow (modify) group="Administrators"
+* `allow (read) group="Administrators" || group="Auditors" || group="Certificate Manager Agents" || group="Registration Manager Agents"`
+* `allow (modify) group="Administrators"`
 
 = certServer.ca.directory =
 
@@ -278,11 +278,11 @@ Certificate Manager agents may update directory.
 
 Operations:
 
-* update
+* `update`
 
 Rules:
 
-* allow (update) group="Certificate Manager Agents"
+* `allow (update) group="Certificate Manager Agents"`
 
 = certServer.ca.certificate =
 
@@ -290,14 +290,14 @@ Certificate Manager agents may import, unrevoke, revoke, read a certificate.
 
 Operations:
 
-* import
-* unrevoke
-* revoke
-* read
+* `import`
+* `unrevoke`
+* `revoke`
+* `read`
 
 Rules:
 
-* allow (import,unrevoke,revoke,read) group="Certificate Manager Agents"
+* `allow (import,unrevoke,revoke,read) group="Certificate Manager Agents"`
 
 = certServer.ca.certificates =
 
@@ -305,12 +305,12 @@ Only certificate and registration manager agents revoke, list certificates.
 
 Operations:
 
-* revoke
-* list
+* `revoke`
+* `list`
 
 Rules:
 
-* allow (revoke,list) group="Certificate Manager Agents" || group="Registration Manager Agents"
+* `allow (revoke,list) group="Certificate Manager Agents" || group="Registration Manager Agents"`
 
 = certServer.ca.requests =
 
@@ -318,11 +318,11 @@ Only certificate and registration manager agents list requests.
 
 Operations:
 
-* list
+* `list`
 
 Rules:
 
-* allow (list) group="Certificate Manager Agents" || group="Registration Manager Agents"
+* `allow (list) group="Certificate Manager Agents" || group="Registration Manager Agents"`
 
 = certServer.ca.request.enrollment =
 
@@ -330,16 +330,16 @@ Anybody may submit an enrollment request, Certificate Manager Agents may read, e
 
 Operations:
 
-* submit
-* read
-* execute
-* assign
-* unassign
+* `submit`
+* `read`
+* `execute`
+* `assign`
+* `unassign`
 
 Rules:
 
-* allow (submit) user="anybody"
-* allow (read,execute,assign,unassign) group="Certificate Manager Agents"
+* `allow (submit) user="anybody"`
+* `allow (read,execute,assign,unassign) group="Certificate Manager Agents"`
 
 = certServer.ca.ocsp =
 
@@ -347,11 +347,11 @@ Certificate Manager agents may read ocsp information.
 
 Operations:
 
-* read
+* `read`
 
 Rules:
 
-* allow (read) group="Certificate Manager Agents"
+* `allow (read) group="Certificate Manager Agents"`
 
 = certServer.ee.request.ocsp =
 
@@ -359,11 +359,11 @@ Any clients can submit ocsp requests.
 
 Operations:
 
-* submit
+* `submit`
 
 Rules:
 
-* allow (submit) ipaddress=".*"
+* `allow (submit) ipaddress=".*"`
 
 = certServer.ca.crl =
 
@@ -371,12 +371,12 @@ Certificate Manager agents may read or update crl.
 
 Operations:
 
-* read
-* update
+* `read`
+* `update`
 
 Rules:
 
-* allow (read,update) group="Certificate Manager Agents"
+* `allow (read,update) group="Certificate Manager Agents"`
 
 = certServer.ee.certificate =
 
@@ -384,14 +384,14 @@ Anybody may renew, import, revoke, read a certificate.
 
 Operations:
 
-* renew
-* revoke
-* read
-* import
+* `renew`
+* `revoke`
+* `read`
+* `import`
 
 Rules:
 
-* allow (renew,revoke,read,import) user="anybody"
+* `allow (renew,revoke,read,import) user="anybody"`
 
 = certServer.ee.certificates =
 
@@ -399,12 +399,12 @@ Anybody may revoke, list certificates.
 
 Operations:
 
-* revoke
-* list
+* `revoke`
+* `list`
 
 Rules:
 
-* allow (revoke,list) user="anybody"
+* `allow (revoke,list) user="anybody"`
 
 = certServer.ee.certchain =
 
@@ -412,12 +412,12 @@ Anybody may download a certificate chain.
 
 Operations:
 
-* download
-* read
+* `download`
+* `read`
 
 Rules:
 
-* allow (download,read) user="anybody"
+* `allow (download,read) user="anybody"`
 
 = certServer.ee.crl =
 
@@ -425,12 +425,12 @@ Anybody may add or retrieve CRL.
 
 Operations:
 
-* read
-* add
+* `read`
+* `add`
 
 Rules:
 
-* allow (read,add) user="anybody"
+* `allow (read,add) user="anybody"`
 
 = certServer.ee.request.enrollment =
 
@@ -438,11 +438,11 @@ Anybody may submit an enrollment request.
 
 Operations:
 
-* submit
+* `submit`
 
 Rules:
 
-* allow (submit) user="anybody"
+* `allow (submit) user="anybody"`
 
 = certServer.ee.requestStatus =
 
@@ -450,11 +450,11 @@ Anybody may read request status.
 
 Operations:
 
-* read
+* `read`
 
 Rules:
 
-* allow (read) user="anybody"
+* `allow (read) user="anybody"`
 
 = certServer.ee.request.revocation =
 
@@ -462,11 +462,11 @@ Anybody may submit a revocation request.
 
 Operations:
 
-* submit
+* `submit`
 
 Rules:
 
-* allow (submit) user="anybody"
+* `allow (submit) user="anybody"`
 
 = certServer.admin.certificate =
 
@@ -474,11 +474,11 @@ Any user may import a certificate.
 
 Operations:
 
-* import
+* `import`
 
 Rules:
 
-* allow (import) user="anybody"
+* `allow (import) user="anybody"`
 
 = certServer.admin.request.enrollment =
 
@@ -486,14 +486,14 @@ Anybody may submit an enrollment request, Certificate Manager Agents may read or
 
 Operations:
 
-* submit
-* read
-* execute
+* `submit`
+* `read`
+* `execute`
 
 Rules:
 
-* allow (submit) user="anybody"
-* allow (read,execute) group="Certificate Manager Agents"
+* `allow (submit) user="anybody"`
+* `allow (read,execute) group="Certificate Manager Agents"`
 
 = certServer.ca.request.profile =
 
@@ -501,12 +501,12 @@ Certificate Manager agents may approve profile.
 
 Operations:
 
-* approve
-* read
+* `approve`
+* `read`
 
 Rules:
 
-* allow (approve,read) group="Certificate Manager Agents"
+* `allow (approve,read) group="Certificate Manager Agents"`
 
 = certServer.ca.profiles =
 
@@ -514,11 +514,11 @@ Certificate Manager agents may list profiles.
 
 Operations:
 
-* list
+* `list`
 
 Rules:
 
-* allow (list) group="Certificate Manager Agents"
+* `allow (list) group="Certificate Manager Agents"`
 
 = certServer.ca.profile =
 
@@ -526,12 +526,12 @@ Certificate Manager agents may read profile.
 
 Operations:
 
-* read
-* approve
+* `read`
+* `approve`
 
 Rules:
 
-* allow (read,approve) group="Certificate Manager Agents"
+* `allow (read,approve) group="Certificate Manager Agents"`
 
 = certServer.ee.profile =
 
@@ -539,12 +539,12 @@ Anybody may submit certificate profiles.
 
 Operations:
 
-* submit
-* read
+* `submit`
+* `read`
 
 Rules:
 
-* allow (submit,read) user="anybody"
+* `allow (submit,read) user="anybody"`
 
 = certServer.ee.profiles =
 
@@ -552,11 +552,11 @@ Anybody may list certificate profiles.
 
 Operations:
 
-* list
+* `list`
 
 Rules:
 
-* allow (list) user="anybody"
+* `allow (list) user="anybody"`
 
 = certServer.ca.connector =
 
@@ -564,11 +564,11 @@ Only Trusted Managers submit requests.
 
 Operations:
 
-* submit
+* `submit`
 
 Rules:
 
-* allow (submit) group="Trusted Managers"
+* `allow (submit) group="Trusted Managers"`
 
 = certServer.ca.clone =
 
@@ -576,11 +576,11 @@ Certificate Manager Agents are allowed to submit request to the master CA.
 
 Operations:
 
-* submit
+* `submit`
 
 Rules:
 
-* allow (submit) group="Certificate Manager Agents"
+* `allow (submit) group="Certificate Manager Agents"`
 
 = certServer.ca.systemstatus =
 
@@ -588,11 +588,11 @@ Certificate Manager agents may view statistics.
 
 Operations:
 
-* read
+* `read`
 
 Rules:
 
-* allow (read) group="Certificate Manager Agents"
+* `allow (read) group="Certificate Manager Agents"`
 
 = certServer.ca.group =
 
@@ -600,12 +600,12 @@ Only administrators are allowed to read and modify users and groups.
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (modify,read) group="Administrators"
+* `allow (modify,read) group="Administrators"`
 
 = certServer.ca.connectorInfo =
 
@@ -613,13 +613,13 @@ Only Enterprise Administrators and Subsystem Group are allowed to update the con
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (read) group="Enterprise KRA Administrators"
-* allow (modify) group="Enterprise KRA Administrators" || group="Subsystem Group"
+* `allow (read) group="Enterprise KRA Administrators"`
+* `allow (modify) group="Enterprise KRA Administrators" || group="Subsystem Group"`
 
 = certServer.ca.registerUser =
 
@@ -627,12 +627,12 @@ Only Enterprise Administrators are allowed to register a new agent.
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (modify,read) group="Enterprise CA Administrators" || group="Enterprise KRA Administrators" || group="Enterprise RA Administrators" || group="Enterprise OCSP Administrators" || group="Enterprise TKS Administrators" || group="Enterprise TPS Administrators" || group="Enterprise EST Administrators"
+* `allow (modify,read) group="Enterprise CA Administrators" || group="Enterprise KRA Administrators" || group="Enterprise RA Administrators" || group="Enterprise OCSP Administrators" || group="Enterprise TKS Administrators" || group="Enterprise TPS Administrators" || group="Enterprise EST Administrators"`
 
 = certServer.clone.configuration =
 
@@ -640,12 +640,12 @@ Only Enterprise Administrators are allowed to clone the configuration.
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (modify,read) group="Enterprise CA Administrators" || group="Enterprise KRA Administrators" || group="Enterprise RA Administrators" || group="Enterprise OCSP Administrators" || group="Enterprise TKS Administrators"
+* `allow (modify,read) group="Enterprise CA Administrators" || group="Enterprise KRA Administrators" || group="Enterprise RA Administrators" || group="Enterprise OCSP Administrators" || group="Enterprise TKS Administrators"`
 
 = certServer.admin.ocsp =
 
@@ -653,12 +653,12 @@ Only Enterprise Administrators are allowed to read or update the OCSP configurat
 
 Operations:
 
-* read
-* modify
+* `read`
+* `modify`
 
 Rules:
 
-* allow (modify,read) group="Enterprise OCSP Administrators"
+* `allow (modify,read) group="Enterprise OCSP Administrators"`
 
 = certServer.ca.account =
 
@@ -666,12 +666,12 @@ Anybody can login and logout.
 
 Operations:
 
-* login
-* logout
+* `login`
+* `logout`
 
 Rules:
 
-* allow (login,logout) user="anybody"
+* `allow (login,logout) user="anybody"`
 
 = certServer.ca.certrequests =
 
@@ -679,11 +679,11 @@ Agents may execute cert request operations.
 
 Operations:
 
-* execute
+* `execute`
 
 Rules:
 
-* allow (execute) group="Certificate Manager Agents"
+* `allow (execute) group="Certificate Manager Agents"`
 
 = certServer.ca.certs =
 
@@ -691,11 +691,11 @@ Agents may execute cert operations.
 
 Operations:
 
-* execute
+* `execute`
 
 Rules:
 
-* allow (execute) group="Certificate Manager Agents"
+* `allow (execute) group="Certificate Manager Agents"`
 
 = certServer.ca.groups =
 
@@ -703,11 +703,11 @@ Admins may execute group operations.
 
 Operations:
 
-* execute
+* `execute`
 
 Rules:
 
-* allow (execute) group="Administrators"
+* `allow (execute) group="Administrators"`
 
 = certServer.ca.selftests =
 
@@ -715,12 +715,12 @@ Only admins can access selftests.
 
 Operations:
 
-* read
-* execute
+* `read`
+* `execute`
 
 Rules:
 
-* allow (read,execute) group="Administrators"
+* `allow (read,execute) group="Administrators"`
 
 = certServer.ca.users =
 
@@ -728,11 +728,11 @@ Admins may execute user operations.
 
 Operations:
 
-* execute
+* `execute`
 
 Rules:
 
-* allow (execute) group="Administrators"
+* `allow (execute) group="Administrators"`
 
 = certServer.ca.authorities =
 
@@ -740,14 +740,14 @@ Anybody may list and read lightweight authorities. Administrators may create, mo
 
 Operations:
 
-* list
-* read
-* create
-* modify
-* delete
+* `list`
+* `read`
+* `create`
+* `modify`
+* `delete`
 
 Rules:
 
-* allow (list,read) user="anybody"
-* allow (create,modify) group="Administrators"
-* allow (delete) group="Administrators"
+* `allow (list,read) user="anybody"`
+* `allow (create,modify) group="Administrators"`
+* `allow (delete) group="Administrators"`
