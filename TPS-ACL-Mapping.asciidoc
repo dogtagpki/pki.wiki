@@ -1,6 +1,10 @@
-The TPS ACL is used to protect TPS REST API.
+= Overview =
+
+The link:TPS-ACL[TPS ACL] is used to protect link:TPS-REST-API[TPS REST API].
 
 The mapping is stored in link:https://github.com/dogtagpki/pki/blob/master/base/tps/shared/conf/acl.properties[/usr/share/pki/tps/conf/acl.properties].
+
+= ACL Mapping =
 
 ----
 account.login = certServer.tps.account,login
