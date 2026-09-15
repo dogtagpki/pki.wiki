@@ -1,6 +1,6 @@
 = Overview =
 
-The default CA ACL is defined in link:https://github.com/dogtagpki/pki/blob/master/base/ca/database/ds/acl.ldif[/usr/share/pki/ca/conf/acl.ldif]. When CA is installed, the ACL will be stored in the following entry which can be customized as needed:
+The default CA ACL is defined in link:https://github.com/dogtagpki/pki/blob/master/base/ca/database/ds/acl.ldif[/usr/share/pki/ca/database/ds/acl.ldif]. When CA is installed, the ACL will be stored in the following entry which can be customized as needed:
 
 ----
 dn: cn=aclResources,dc=ca,dc=pki,dc=example,dc=com
