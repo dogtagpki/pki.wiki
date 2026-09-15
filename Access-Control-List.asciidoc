@@ -58,6 +58,7 @@ Then restart the server.
 
 * link:CA-ACL[CA ACL]
 * link:KRA-ACL[KRA ACL]
+* link:OCSP-ACL[OCSP ACL]
 * link:TPS-ACL[TPS ACL]
 * link:Enabling-TPS-Agent-Approval[Enabling TPS Agent Approval]
 * link:REST-API-Authentication[REST API Authentication]
