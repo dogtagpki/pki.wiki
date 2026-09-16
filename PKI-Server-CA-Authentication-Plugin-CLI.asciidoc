@@ -7,54 +7,54 @@ NOTE: This feature is still under development.
 ----
 $ pki-server ca-auth-plugin-find
   Plugin ID: FlatFileAuth
-  Plugin Class: com.netscape.cms.authentication.FlatFileAuth
+  Class Name: com.netscape.cms.authentication.FlatFileAuth
 
   Plugin ID: CMCUserSignedAuth
-  Plugin Class: com.netscape.cms.authentication.CMCUserSignedAuth
+  Class Name: com.netscape.cms.authentication.CMCUserSignedAuth
 
   Plugin ID: UidPwdGroupDirAuth
-  Plugin Class: com.netscape.cms.authentication.UidPwdGroupDirAuthentication
+  Class Name: com.netscape.cms.authentication.UidPwdGroupDirAuthentication
 
   Plugin ID: UserPwdDirAuth
-  Plugin Class: com.netscape.cms.authentication.UserPwdDirAuthentication
+  Class Name: com.netscape.cms.authentication.UserPwdDirAuthentication
 
   Plugin ID: SharedToken
-  Plugin Class: com.netscape.cms.authentication.SharedSecret
+  Class Name: com.netscape.cms.authentication.SharedSecret
 
   Plugin ID: SessionAuthentication
-  Plugin Class: com.netscape.cms.authentication.SessionAuthentication
+  Class Name: com.netscape.cms.authentication.SessionAuthentication
 
   Plugin ID: UidPwdPinDirAuth
-  Plugin Class: com.netscape.cms.authentication.UidPwdPinDirAuthentication
+  Class Name: com.netscape.cms.authentication.UidPwdPinDirAuthentication
 
   Plugin ID: AgentCertAuth
-  Plugin Class: com.netscape.cms.authentication.AgentCertAuthentication
+  Class Name: com.netscape.cms.authentication.AgentCertAuthentication
 
   Plugin ID: TokenAuth
-  Plugin Class: com.netscape.cms.authentication.TokenAuthentication
+  Class Name: com.netscape.cms.authentication.TokenAuthentication
 
   Plugin ID: UidPwdDirAuth
-  Plugin Class: com.netscape.cms.authentication.UidPwdDirAuthentication
+  Class Name: com.netscape.cms.authentication.UidPwdDirAuthentication
 
   Plugin ID: SSLclientCertAuth
-  Plugin Class: com.netscape.cms.authentication.SSLclientCertAuthentication
+  Class Name: com.netscape.cms.authentication.SSLclientCertAuthentication
 
   Plugin ID: CMCAuth
-  Plugin Class: com.netscape.cms.authentication.CMCAuth
+  Class Name: com.netscape.cms.authentication.CMCAuth
 ----
 
 = Adding Authentication Plugin =
 
 ----
 $ pki-server ca-auth-plugin-add \
-    --class org.class.example.com.SystemAuth \
-    SysAuth
+    --class-name com.example.pki.auth.CustomAuth \
+    CustomAuth
 ----
 
 = Removing Authentication Plugin =
 
 ----
-$ pki-server ca-auth-plugin-del SysAuth
+$ pki-server ca-auth-plugin-del CustomAuth
 ----
 
 = See Also =
