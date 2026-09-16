@@ -79,5 +79,6 @@ auths.revocationChecking.validityInterval=120
 
 = See Also =
 
+* link:Authentication-Plugins[Authentication Plugins]
 * link:Configuring-Authentication-Managers[Configuring Authentication Managers]
 * link:PKI-Server-CA-Authentication-Plugin-CLI[PKI Server CA Authentication Plugin CLI]
