@@ -6,35 +6,35 @@ NOTE: This feature is still under development.
 
 ----
 $ pki-server ca-auth-manager-find
-  Instance Name: AgentCertAuth
-  Plugin Name: AgentCertAuth
-  Plugin Group: Certificate Manager Agents
+  Manager ID: AgentCertAuth
+  Plugin ID: AgentCertAuth
+  Agent Group: Certificate Manager Agents
 
-  Instance Name: CMCUserSignedAuth
-  Plugin Name: CMCUserSignedAuth
+  Manager ID: CMCUserSignedAuth
+  Plugin ID: CMCUserSignedAuth
 
-  Instance Name: SSLclientCertAuth
-  Plugin Name: SSLclientCertAuth
+  Manager ID: SSLclientCertAuth
+  Plugin ID: SSLclientCertAuth
 
-  Instance Name: SessionAuthentication
-  Plugin Name: SessionAuthentication
+  Manager ID: SessionAuthentication
+  Plugin ID: SessionAuthentication
 
-  Instance Name: TokenAuth
-  Plugin Name: TokenAuth
+  Manager ID: TokenAuth
+  Plugin ID: TokenAuth
 
-  Instance Name: flatFileAuth
-  Plugin Name: FlatFileAuth
+  Manager ID: flatFileAuth
+  Plugin ID: FlatFileAuth
   Authentication Attributes: PWD
   Defer On Failure: true
   File name: /var/lib/pki/topology-02-CA/conf/ca/flatfile.txt
   Key Attributes: UID
 
-  Instance Name: raCertAuth
-  Plugin Name: AgentCertAuth
-  Plugin Group: Registration Manager Agents
+  Manager ID: raCertAuth
+  Plugin ID: AgentCertAuth
+  Agent Group: Registration Manager Agents
 
-  Instance Name: sharedTok2
-  Plugin Name: SharedToken
+  Manager ID: sharedTok2
+  Plugin ID: SharedToken
   DN Pattern: UID=$attr.uid
   Bind DN: cn=Directory Manager
   Bind PW Prompt: Rule sharedTok2
@@ -48,8 +48,8 @@ $ pki-server ca-auth-manager-find
   LDAP String Attributes: mail
   Shared Token Attribute: mail2
 
-  Instance Name: uidpwd2
-  Plugin Name: UidPwdDirAuth
+  Manager ID: uidpwd2
+  Plugin ID: UidPwdDirAuth
   DN Pattern: UID=$attr.uid
   Hostname: pki1.example.com
   Port: 3389
@@ -64,26 +64,8 @@ $ pki-server ca-auth-manager-find
 
 ----
 $ pki-server ca-auth-manager-show uidpwd2
-  Instance Name: uidpwd2
-  Plugin Name: UidPwdDirAuth
-  DN Pattern: UID=$attr.uid
-  Hostname: pki1.example.com
-  Port: 3389
-  Secure Connection: false
-  Version: 3
-  Base DN: o=topology-02-CA-CA
-  LDAP Bytes Attributes: mail
-  LDAP String Attributes: mail
-----
-
-If you want to store plugin in to the file.
-
-----
-$ pki-server ca-auth-manager-show \
-     --output /tmp/plug.cfg \
-     uidpwd2
-  Instance Name: uidpwd2
-  Plugin Name: UidPwdDirAuth
+  Manager ID: uidpwd2
+  Plugin ID: UidPwdDirAuth
   DN Pattern: UID=$attr.uid
   Hostname: pki1.example.com
   Port: 3389
