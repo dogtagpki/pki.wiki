@@ -1,3 +1,139 @@
+= Overview =
+
+NOTE: This feature is still under development.
+
+= Listing Authentication Managers =
+
+----
+$ pki-server ca-auth-manager-find
+  Instance Name: AgentCertAuth
+  Plugin Name: AgentCertAuth
+  Plugin Group: Certificate Manager Agents
+
+  Instance Name: CMCUserSignedAuth
+  Plugin Name: CMCUserSignedAuth
+
+  Instance Name: SSLclientCertAuth
+  Plugin Name: SSLclientCertAuth
+
+  Instance Name: SessionAuthentication
+  Plugin Name: SessionAuthentication
+
+  Instance Name: TokenAuth
+  Plugin Name: TokenAuth
+
+  Instance Name: flatFileAuth
+  Plugin Name: FlatFileAuth
+  Authentication Attributes: PWD
+  Defer On Failure: true
+  File name: /var/lib/pki/topology-02-CA/conf/ca/flatfile.txt
+  Key Attributes: UID
+
+  Instance Name: raCertAuth
+  Plugin Name: AgentCertAuth
+  Plugin Group: Registration Manager Agents
+
+  Instance Name: sharedTok2
+  Plugin Name: SharedToken
+  DN Pattern: UID=$attr.uid
+  Bind DN: cn=Directory Manager
+  Bind PW Prompt: Rule sharedTok2
+  Hostname: pki1.example.com
+  Port: 3389
+  Secure Connection: false
+  Version: 3
+  Base DN: o=topology-02-CA-CA
+  Auth Type: basicAuth
+  LDAP Bytes Attributes: mail
+  LDAP String Attributes: mail
+  Shared Token Attribute: mail2
+
+  Instance Name: uidpwd2
+  Plugin Name: UidPwdDirAuth
+  DN Pattern: UID=$attr.uid
+  Hostname: pki1.example.com
+  Port: 3389
+  Secure Connection: false
+  Version: 3
+  Base DN: o=topology-02-CA-CA
+  LDAP Bytes Attributes: mail
+  LDAP String Attributes: mail
+----
+
+= Displaying Authentication Manager =
+
+----
+$ pki-server ca-auth-manager-show uidpwd2
+  Instance Name: uidpwd2
+  Plugin Name: UidPwdDirAuth
+  DN Pattern: UID=$attr.uid
+  Hostname: pki1.example.com
+  Port: 3389
+  Secure Connection: false
+  Version: 3
+  Base DN: o=topology-02-CA-CA
+  LDAP Bytes Attributes: mail
+  LDAP String Attributes: mail
+----
+
+If you want to store plugin in to the file.
+
+----
+$ pki-server ca-auth-manager-show uidpwd2 -o /tmp/plug.cfg
+  Instance Name: uidpwd2
+  Plugin Name: UidPwdDirAuth
+  DN Pattern: UID=$attr.uid
+  Hostname: pki1.example.com
+  Port: 3389
+  Secure Connection: false
+  Version: 3
+  Base DN: o=topology-02-CA-CA
+  LDAP Bytes Attributes: mail
+  LDAP String Attributes: mail
+----
+
+= Adding Authentication Manager =
+
+To create `SharedToken` authentication manager:
+
+----
+$ pki-server ca-auth-manager-add \
+    -n sharedTok2 \
+    -t SharedToken \
+    -h pki1.example.com \
+    -p 3389 \
+    --dnPattern "UID=\$attr.uid" \
+    --stringAttribute mail \
+    --byteAttributes mail \
+    --ldapBaseDN "o=topology-02-CA-CA" \
+    --bindDN "cn=Directory Manager" \
+    --password SECret.123 \
+    --authType basicAuth \
+    --attr "mail2"
+----
+
+To create `UidPwdDirAuth` authentication manager:
+
+----
+$ pki-server ca-auth-manager-add \
+    -n uidpwd2 \
+    -t UidPwdDirAuth \
+    -h pki1.example.com \
+    -p 3389 \
+    --dnPattern "UID=\$attr.uid" \
+    --stringAttribute mail \
+    --byteAttributes mail \
+    --ldapBaseDN "o=topology-02-CA-CA" \
+    --ldapAttrName "mail" \
+    --ldapAttrDesc "mail"
+----
+
+= Removing Authentication Mmanager = 
+
+----
+$ pki-server ca-auth-managergin-del uidpwd2
+----
+
 = See Also =
 
 * link:PKI-Server-CA-CLI[PKI Server CA CLI]
