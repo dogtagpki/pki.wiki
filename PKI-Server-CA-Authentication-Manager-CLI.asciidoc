@@ -112,7 +112,7 @@ $ pki-server ca-auth-manager-add \
     uidpwd2
 ----
 
-= Removing Authentication Mmanager = 
+= Removing Authentication Manager = 
 
 ----
 $ pki-server ca-auth-manager-del uidpwd2
