@@ -12,15 +12,16 @@ For older versions, see:
 
 = General Tools =
 
+* link:hsmCompatVerify[HSM Compatibility Tools (hsmCompatVerify)]
+** link:hsmCompatVerify-RSA-EC-Examples[RSA/EC Key Archival Examples (pre-v11.10)]
+** link:hsmCompatVerify-Combined-Examples[RSA/EC and PQC Key Archival Examples (v11.10+)]
+* link:KRATool-Examples[KRATool Cross-Scheme Migration Guide]
 * link:PKI-CLI[PKI CLI]
 * link:OCSPClient[OCSPClient]
 * link:pistool[pistool]
 * link:p7tool[p7tool]
 * link:p12tool[p12tool]
 * link:https://www.dogtagpki.org/wiki/PKCS12Export[PKCS12Export]
-* link:hsmCompatVerify[HSM Compatibility Tools (hsmCompatVerify)]
-** link:hsmCompatVerify-RSA-EC-Examples[RSA/EC Key Archival Examples]
-* link:KRATool-Examples[KRATool Cross-Scheme Migration Guide]
 
 = Server Tools =
 

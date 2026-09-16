@@ -41,13 +41,13 @@ The tools simulate the complete KRA workflow:
 * **CA Keys**: RSA (2048-4096 bits), EC (nistp256, nistp384, nistp521)
 * **Transport/Storage Keys**: RSA-2048 (required for key wrapping)
 
-=== Post-Quantum Cryptography (In Development)
+=== Post-Quantum Cryptography (Since PKI 11.10)
 
 * **User Keys**: ML-KEM-768
 * **CA Keys**: ML-DSA-65
 * **Transport/Storage Keys**: ML-KEM-768
 
-See link:hsmCompatVerify-RSA-EC-Examples[RSA/EC Key Archival Examples] for usage instructions.
+See link:hsmCompatVerify-Combined-Examples[RSA/EC and PQC Key Archival Examples] for usage instructions.
 
 == Important Notes and Disclaimers
 
@@ -104,7 +104,8 @@ Developers can use these tools to test KRA-related code changes without a full P
 
 == Documentation
 
-* link:hsmCompatVerify-RSA-EC-Examples[RSA/EC Key Archival Examples] - Complete walkthrough with RSA and EC keys
+* link:hsmCompatVerify-RSA-EC-Examples[RSA/EC Key Archival Examples] - Complete walkthrough with RSA and EC keys (pre-v11.10)
+* link:hsmCompatVerify-Combined-Examples[RSA/EC and PQC Key Archival Examples] - RSA/EC and post-quantum (ML-DSA/ML-KEM) workflows (v11.10+)
 
 == Getting Started
 
@@ -115,7 +116,8 @@ Developers can use these tools to test KRA-related code changes without a full P
 $ sudo dnf install pki-tools
 ----
 
-2. Follow the link:hsmCompatVerify-RSA-EC-Examples[RSA/EC Key Archival Examples] guide
+2. For PKI v11.10+, follow the link:hsmCompatVerify-Combined-Examples[RSA/EC and PQC Key Archival Examples] guide.
+   For earlier versions, follow the link:hsmCompatVerify-RSA-EC-Examples[RSA/EC Key Archival Examples] guide.
 
 3. For HSM testing, ensure your HSM's PKCS#11 library is properly configured with NSS
 

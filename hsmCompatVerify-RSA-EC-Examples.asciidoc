@@ -182,7 +182,7 @@ $ hsmCompatVerifyServ \
   --subject-dn "CN=Test User RSA" \
   --archive-only \
   --ldif-file client-nssdb/kra-archived-key.ldif \
-  --keywrap-alg "AES KeyWrap/Wrapped" \
+  --keywrap-alg "AES KeyWrap/Padding" \
   --rsa-keywrap RSA-OAEP \
   --verbose
 ----
@@ -379,7 +379,7 @@ $ hsmCompatVerifyServ \
   --subject-dn "CN=Test User EC" \
   --archive-only \
   --ldif-file client-nssdb/kra-archived-key-ec.ldif \
-  --keywrap-alg "AES KeyWrap/Wrapped" \
+  --keywrap-alg "AES KeyWrap/Padding" \
   --rsa-keywrap RSA-OAEP \
   --verbose
 
