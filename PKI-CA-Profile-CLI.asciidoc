@@ -68,12 +68,18 @@ $ pki -n caadmin ca-profile-show caUserCert --raw
 policyset.userCertSet.6.constraint.params.keyUsageNonRepudiation=true
 policyset.userCertSet.7.constraint.class_id=noConstraintImpl
 policyset.userCertSet.6.default.params.keyUsageKeyAgreement=false
-policyset.userCertSet.3.constraint.params.keyType=RSA
+policyset.userCertSet.3.constraint.params.allowedKeys.RSA.1024=false
+policyset.userCertSet.3.constraint.params.allowedKeys.RSA.2048=true
+policyset.userCertSet.3.constraint.params.allowedKeys.RSA.3072=true
+policyset.userCertSet.3.constraint.params.allowedKeys.RSA.4096=true
 input.i2.class_id=subjectNameInputImpl
 policyset.userCertSet.7.default.params.exKeyUsageCritical=false
 policyset.userCertSet.10.constraint.params.renewal.graceBefore=30
 output.o1.class_id=certOutputImpl
 ...
+
+**Note:** Older profiles may still show `keyType`/`keyParameters` until migrated.
+See link:Key-Constraint[Key Constraint].
 ----
 
 = Exporting Certificate Profile =

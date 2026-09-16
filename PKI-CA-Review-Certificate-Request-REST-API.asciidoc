@@ -9,6 +9,9 @@
 
 = Examples =
 
+**Note:** Since PKI 11.10.2, Key Constraint profiles use `allowedKeys.<alg>.<strength>`
+parameters instead of `keyType`/`keyParameters`. See link:Key-Constraint[Key Constraint].
+
 .JSON
 [%collapsible]
 ====
@@ -237,27 +240,35 @@ $ curl \
                     "constraint": {
                         "classId": "KeyConstraint",
                         "id": "Key Constraint",
-                        "description": "This constraint accepts the key only if Key Type=-, Key Parameters =1024,2048,3072,4096,nistp256,nistp384,nistp521",
+                        "description": "This constraint accepts allowed RSA and EC key sizes",
                         "constraint": [
                             {
-                                "descriptor": {
-                                    "Syntax": "choice",
-                                    "Constraint": "-,RSA,EC",
-                                    "Description": "Key Type",
-                                    "DefaultValue": "RSA"
-                                },
-                                "value": "-",
-                                "id": "keyType"
+                                "id": "allowedKeys.RSA.1024",
+                                "value": "false"
                             },
                             {
-                                "descriptor": {
-                                    "Syntax": "string",
-                                    "Constraint": null,
-                                    "Description": "Key Lengths or Curves. For EC use comma separated list of curves, otherise use list of key sizes. Ex: 1024,2048,4096,8192 or: nistp256,nistp384,nistp521,sect163k1,nistk163 for EC.",
-                                    "DefaultValue": ""
-                                },
-                                "value": "1024,2048,3072,4096,nistp256,nistp384,nistp521",
-                                "id": "keyParameters"
+                                "id": "allowedKeys.RSA.2048",
+                                "value": "true"
+                            },
+                            {
+                                "id": "allowedKeys.RSA.3072",
+                                "value": "true"
+                            },
+                            {
+                                "id": "allowedKeys.RSA.4096",
+                                "value": "true"
+                            },
+                            {
+                                "id": "allowedKeys.EC.nistp256",
+                                "value": "true"
+                            },
+                            {
+                                "id": "allowedKeys.EC.nistp384",
+                                "value": "true"
+                            },
+                            {
+                                "id": "allowedKeys.EC.nistp521",
+                                "value": "true"
                             }
                         ]
                     }
@@ -676,24 +687,19 @@ osikU4aC15xi78BUrYnnpHGxTjueZgrmjyYA2ihcy6tLsWVpp1OHMmQ=&#13;
         </policyAttribute>
       </def>
       <constraint id="Key Constraint">
-        <description>This constraint accepts the key only if Key Type=RSA, Key Parameters =1024,2048,3072,4096</description>
+        <description>This constraint accepts allowed RSA key sizes 2048, 3072, and 4096</description>
         <classId>KeyConstraint</classId>
-        <constraint id="keyType">
-          <descriptor>
-            <Syntax>choice</Syntax>
-            <Constraint>-,RSA,EC</Constraint>
-            <Description>Key Type</Description>
-            <DefaultValue>RSA</DefaultValue>
-          </descriptor>
-          <value>RSA</value>
+        <constraint id="allowedKeys.RSA.1024">
+          <value>false</value>
         </constraint>
-        <constraint id="keyParameters">
-          <descriptor>
-            <Syntax>string</Syntax>
-            <Description>Key Lengths or Curves. For EC use comma separated list of curves, otherise use list of key sizes. Ex: 1024,2048,4096,8192 or: nistp256,nistp384,nistp521,sect163k1,nistk163 for EC.</Description>
-            <DefaultValue/>
-          </descriptor>
-          <value>1024,2048,3072,4096</value>
+        <constraint id="allowedKeys.RSA.2048">
+          <value>true</value>
+        </constraint>
+        <constraint id="allowedKeys.RSA.3072">
+          <value>true</value>
+        </constraint>
+        <constraint id="allowedKeys.RSA.4096">
+          <value>true</value>
         </constraint>
       </constraint>
     </policies>

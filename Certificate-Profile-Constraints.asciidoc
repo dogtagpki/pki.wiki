@@ -61,6 +61,10 @@
 | link:https://github.com/dogtagpki/pki/blob/master/base/ca/src/main/java/com/netscape/cms/profile/constraint/ExternalProcessConstraint.java[com.netscape.cms.profile.constraint.ExternalProcessConstraint]
 |===
 
+= Key Constraint Parameters =
+
+See link:Key-Constraint[Key Constraint].
+
 = Certificate Constraints =
 
 * link:Configuring-Bootstrap-Profiles[Configuring Bootstrap Profiles]

@@ -48,11 +48,15 @@ policyset.serverCertSet.list=...
 ----
 <prefix>.constraint.class_id=keyConstraintImpl
 <prefix>.constraint.name=Key Constraint
-<prefix>.constraint.params.keyType=RSA
-<prefix>.constraint.params.keyParameters=1024,2048,3072,4096
+<prefix>.constraint.params.allowedKeys.RSA.1024=false
+<prefix>.constraint.params.allowedKeys.RSA.2048=true
+<prefix>.constraint.params.allowedKeys.RSA.3072=true
+<prefix>.constraint.params.allowedKeys.RSA.4096=true
 <prefix>.default.class_id=userKeyDefaultImpl
 <prefix>.default.name=Key Default
 ----
+
+See link:Key-Constraint[Key Constraint] for parameter details.
 
 = Authority Key Identifier Extension =
 

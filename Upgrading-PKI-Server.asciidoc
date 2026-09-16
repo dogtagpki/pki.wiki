@@ -14,6 +14,7 @@ In general PKI 10 server can be upgraded with the following procedure:
 Certain versions may require specific upgrade procedure:
 
 * link:Upgrading-PKI-10.5-to-PKI-10.6[Upgrading PKI 10.5 to PKI 10.6]
+* link:Migrating-Key-Constraint-Parameters[Migrating Key Constraint Parameters] (PKI 11.10.2)
 
 = Upgrading PKI 9 Server =
 
