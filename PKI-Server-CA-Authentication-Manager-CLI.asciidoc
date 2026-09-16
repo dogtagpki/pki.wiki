@@ -79,7 +79,9 @@ $ pki-server ca-auth-manager-show uidpwd2
 If you want to store plugin in to the file.
 
 ----
-$ pki-server ca-auth-manager-show uidpwd2 -o /tmp/plug.cfg
+$ pki-server ca-auth-manager-show \
+     --output /tmp/plug.cfg \
+     uidpwd2
   Instance Name: uidpwd2
   Plugin Name: UidPwdDirAuth
   DN Pattern: UID=$attr.uid
@@ -98,7 +100,6 @@ To create `SharedToken` authentication manager:
 
 ----
 $ pki-server ca-auth-manager-add \
-    -n sharedTok2 \
     -t SharedToken \
     -h pki1.example.com \
     -p 3389 \
@@ -109,14 +110,14 @@ $ pki-server ca-auth-manager-add \
     --bindDN "cn=Directory Manager" \
     --password SECret.123 \
     --authType basicAuth \
-    --attr "mail2"
+    --attr "mail2" \
+    sharedTok2
 ----
 
 To create `UidPwdDirAuth` authentication manager:
 
 ----
 $ pki-server ca-auth-manager-add \
-    -n uidpwd2 \
     -t UidPwdDirAuth \
     -h pki1.example.com \
     -p 3389 \
@@ -125,13 +126,14 @@ $ pki-server ca-auth-manager-add \
     --byteAttributes mail \
     --ldapBaseDN "o=topology-02-CA-CA" \
     --ldapAttrName "mail" \
-    --ldapAttrDesc "mail"
+    --ldapAttrDesc "mail" \
+    uidpwd2
 ----
 
 = Removing Authentication Mmanager = 
 
 ----
-$ pki-server ca-auth-managergin-del uidpwd2
+$ pki-server ca-auth-manager-del uidpwd2
 ----
 
 = See Also =
