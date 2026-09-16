@@ -1,4 +1,4 @@
-= hsmCompatVerify: Supported Examples for PKI v11.10
+= hsmCompatVerify: RSA/EC + PQC Examples (v11.10)
 // Author: Christina Fu (cfu)
 // Assisted-by: Claude
 // Version: v11.10

@@ -1,4 +1,4 @@
-= hsmCompatVerify: RSA/EC Key Archival and Recovery 
+= hsmCompatVerify: RSA/EC Examples (pre-v11.10)
 // Author: Christina Fu (cfu)
 // Assisted-by: Claude
 :toc:
