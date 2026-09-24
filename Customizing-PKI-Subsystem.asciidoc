@@ -1,12 +1,27 @@
 = Overview =
 
-This page describes the process to customize a PKI subsystem (e.g. for installing custom authentication plugin).
+This page describes the process to customize a subsystem already deployed in PKI server.
 
-PKI subsystems are implemented as web applications in Tomcat, but PKI server also provide other webapps (e.g. ROOT webapp, PKI webapp) which are not considered a subsystem.
+Subsystems in PKI are implemented as J2EE web applications. PKI also provides other webapps (e.g. ROOT webapp, PKI webapp) but they are not considered a subsystem.
+By default the webapps in PKI server are deployed directly from `/usr/share/pki`.
+Since this folder is owned by PKI packages, the content is read-only and will be updated automatically when the packages are upgraded.
 
-= Default Web Applications =
+Sometimes it's necessary to modify a webapp, for example to customize a specific page or to deploy a custom plugin.
+In this case the original webapp needs to be copied into a new writable folder, then the modification can be done in that folder.
+However, once the webapp is copied into a new folder, the content will no longer be updated automatically during package upgrade.
+The admin will be responsible to manually update the custom webapp to match the changes coming automatically in the original webapp.
 
-A webapp is deployed in Tomcat by creating a context file at `$CATALINA_BASE/conf/[enginename]/[hostname]/<context>.xml`.
+To simplify maintenance, instead of copying the entire webapp most of the content can be linked to the original content except for the customized files and the folders that contain the custom files. For example, to customize  the `logging.properties` in `WEB-INF/classes` folder in the CA webapp the following folders need to be created in PKI server's instance folder:
+
+* `webapps/ca`
+* `webapps/ca/WEB-INF`
+* `webapps/ca/WEB-INF/classes`
+
+Each file in these folders should be a link to the corresponding file in the original webapp except the `logging.properties` will be a real file.
+
+= Web Application Context File =
+
+A webapp is deployed by creating a context file at `conf/Catalina/localhost/<context>.xml` under PKI server's instance folder.
 Typically the file specifies the source (i.e. `docBase`) of the webapp:
 
 ----
@@ -15,10 +30,10 @@ Typically the file specifies the source (i.e. `docBase`) of the webapp:
 </Context>
 ----
 
-By default the webapps are deployed directly from read-only locations under `/usr/share/pki`:
+By default the webapps are deployed directly from `/usr/share/pki`:
 
 |===
-| Web Application/Subsystem | Context File | Web Path | Source
+| Web Application | Context File | Web Path | Source
 
 | ROOT webapp
 | link:https://github.com/dogtagpki/pki/blob/master/base/tomcat-10.1/conf/Catalina/localhost/ROOT.xml[ROOT.xml]
@@ -30,52 +45,63 @@ By default the webapps are deployed directly from read-only locations under `/us
 | `/pki`
 | link:https://github.com/dogtagpki/pki/tree/master/base/server-webapp/webapps/pki[`/usr/share/pki/server/webapps/pki`]
 
-| CA subsystem
+| CA webapp
 | link:https://github.com/dogtagpki/pki/blob/master/base/ca/tomcat-10.1/conf/Catalina/localhost/ca.xml[ca.xml]
 | `/ca`
 | link:https://github.com/dogtagpki/pki/tree/master/base/ca/shared/webapps/ca[`/usr/share/pki/ca/webapps/ca`]
 
-| KRA subsystem
+| KRA webapp
 | link:https://github.com/dogtagpki/pki/blob/master/base/kra/tomcat-10.1/conf/Catalina/localhost/kra.xml[kra.xml]
 | `/kra`
 | link:https://github.com/dogtagpki/pki/tree/master/base/kra/shared/webapps/kra[`/usr/share/pki/kra/webapps/kra`]
 
-| OCSP subsystem
+| OCSP webapp
 | link:https://github.com/dogtagpki/pki/blob/master/base/ocsp/tomcat-10.1/conf/Catalina/localhost/ocsp.xml[ocsp.xml]
 | `/ocsp`
 | link:https://github.com/dogtagpki/pki/tree/master/base/ocsp/shared/webapps/ocsp[`/usr/share/pki/ocsp/webapps/ocsp`]
 
-| TKS subsystem
+| TKS webapp
 | link:https://github.com/dogtagpki/pki/blob/master/base/tks/tomcat-10.1/conf/Catalina/localhost/tks.xml[tks.xml]
 | `/tks`
 | link:https://github.com/dogtagpki/pki/tree/master/base/tks/shared/webapps/tks[`/usr/share/pki/tks/webapps/tks`]
 
-| TPS subsystem
+| TPS webapp
 | link:https://github.com/dogtagpki/pki/blob/master/base/tps/tomcat-10.1/conf/Catalina/localhost/tps.xml[tps.xml]
 | `/tps`
 | link:https://github.com/dogtagpki/pki/tree/master/base/tps/shared/webapps/tps[`/usr/share/pki/tps/webapps/tps`]
 
-| ACME subsystem
+| ACME webapp
 | link:https://github.com/dogtagpki/pki/blob/master/base/acme/tomcat-10.1/conf/Catalina/localhost/acme.xml[acme.xml]
 | `/acme`
 | link:https://github.com/dogtagpki/pki/tree/master/base/acme/webapps/acme[`/usr/share/pki/acme/webapps/acme`]
 
-| EST subsystem
+| EST webapp
 | link:https://github.com/dogtagpki/pki/blob/master/base/est/tomcat-10.1/conf/Catalina/localhost/est.xml[est.xml]
 | `/est`
 | link:https://github.com/dogtagpki/pki/tree/master/base/est/webapps/est[`/usr/share/pki/est/webapps/est`]
 
 |===
 
+= Undeploying Web Application =
+
+To customize a webapp, first undeploy the webapp which will remove the context file from PKI server.
+For example:
+
+----
+$ pki-server webapp-undeploy --wait ca
+----
+
 = Customizing Web Application Folder =
 
-First, create a new folder under `$CATALINA_BASE/webapps`. For example:
+Once it's undeployed, create a new webapp folder in PKI server's `webapps` folder.
+For example:
 
 ----
 $ mkdir -p /var/lib/pki/pki-tomcat/webapps/ca
 ----
 
-Next, create links in the new folder to the files in original webapp folder. For example:
+Then create links in the new webapp folder to the files/folders in original webapp folder.
+For example:
 
 ----
 $ find /usr/share/pki/ca/webapps/ca \
@@ -84,9 +110,35 @@ $ find /usr/share/pki/ca/webapps/ca \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca \;
 ----
 
+Finally, assign the proper owner/permission.
+For example:
+
+----
+$ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca
+----
+
+Verify that everything is a link to the original file/folder.
+For example:
+
+----
+$ ls -l /var/lib/pki/pki-tomcat/webapps/ca
+... 404.html -> /usr/share/pki/ca/webapps/ca/404.html
+... 500.html -> /usr/share/pki/ca/webapps/ca/500.html
+... GenUnexpectedError.template -> /usr/share/pki/ca/webapps/ca/GenUnexpectedError.template
+... WEB-INF -> /usr/share/pki/ca/webapps/ca/WEB-INF
+... admin -> /usr/share/pki/ca/webapps/ca/admin
+... agent -> /usr/share/pki/ca/webapps/ca/agent
+... ee -> /usr/share/pki/ca/webapps/ca/ee
+... index.jsp -> /usr/share/pki/ca/webapps/ca/index.jsp
+... js -> /usr/share/pki/ca/webapps/ca/js
+... services.template -> /usr/share/pki/ca/webapps/ca/services.template
+... ui -> /usr/share/pki/ca/webapps/ca/ui
+----
+
 = Customizing WEB-INF Folder =
 
-First, replace the `WEB-INF` link under `$CATALINA_BASE/webapps/<name>` with a real folder.
+This step is only required if there is a custom plugin.
+Replace the `WEB-INF` link in the new webapp folder with a real folder.
 For example:
 
 ----
@@ -94,13 +146,119 @@ $ rm -f /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
 $ mkdir -p /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
 ----
 
-Then, create links to the files in original WEB-INF folder. For example:
+Then create links to the files in original `WEB-INF` folder.
+For example:
 
 ----
 $ find /usr/share/pki/ca/webapps/ca/WEB-INF \
     -mindepth 1 \
     -maxdepth 1 \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF \;
+----
+
+Finally, assign the proper owner/permission.
+For example:
+
+----
+$ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
+----
+
+Verify that everything is a link to the original file/folder.
+
+----
+$ ls -l /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
+... classes -> /usr/share/pki/ca/webapps/ca/WEB-INF/classes
+... lib -> /usr/share/pki/ca/webapps/ca/WEB-INF/lib
+... web.xml -> /usr/share/pki/ca/webapps/ca/WEB-INF/web.xml
+----
+
+= Customizing WEB-INF/classes Folder =
+
+This step is only required if the custom plugin is to be distributed as Java classes.
+Replace the `classes` link in the new `WEB-INF` folder with a real folder.
+For example:
+
+----
+$ rm -f /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes
+$ mkdir -p /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes
+----
+
+Then create links to the files in the original `classes` folder .
+For example:
+
+----
+$ find /usr/share/pki/ca/webapps/ca/WEB-INF/classes \
+    -mindepth 1 \
+    -maxdepth 1 \
+    -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes \;
+----
+
+Finally, assign the proper owner/permission.
+For example:
+
+----
+$ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes
+----
+
+Verify that everything is a link to the original file/folder.
+For example:
+
+----
+$ ls -l /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes
+... logging.properties -> /usr/share/pki/ca/webapps/ca/WEB-INF/classes/logging.properties
+----
+
+= Customizing WEB-INF/lib Folder =
+
+This step is only required if the custom plugin is to be distributed as a JAR file.
+Replace the `lib` link in the new `WEB-INF` folder with a real folder.
+For example:
+
+----
+$ rm -f /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib
+$ mkdir -p /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib
+----
+
+Then create links to the files in the original `lib` folder.
+For example:
+
+----
+$ find /usr/share/pki/ca/webapps/ca/WEB-INF/lib \
+    -mindepth 1 \
+    -maxdepth 1 \
+    -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib \;
+----
+
+Finally, assign the proper owner/permission.
+For example:
+
+----
+$ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib
+----
+
+Verify that everything is a link to the original file/folder.
+For example:
+
+----
+$ ls -l /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib
+.... pki-ca.jar -> ../../../../../../../../usr/share/java/pki/pki-ca.jar
+.... pki-server.jar -> ../../../../../../../../usr/share/java/pki/pki-server.jar
+.... resteasy-servlet-initializer.jar -> ../../../../../server/common/lib/resteasy-servlet-initializer.jar
+.... slf4j-api.jar -> ../../../../../lib/slf4j-api.jar
+.... slf4j-jdk14.jar -> ../../../../../lib/slf4j-jdk14.jar
+----
+
+= Redeploying Web Application =
+
+Once the customization is complete, the webapp can be redeployed from the new location.
+For example:
+
+----
+$ pki-server webapp-deploy \
+    --descriptor /usr/share/pki/ca/conf/Catalina/localhost/ca.xml \
+    --doc-base /var/lib/pki/pki-tomcat/webapps/ca \
+    --wait \
+    ca
 ----
 
 = See Also =
