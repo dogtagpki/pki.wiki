@@ -1,0 +1,72 @@
+= Overview =
+
+This page describes the process to customize a PKI subsystem (e.g. for installing custom authentication plugin).
+
+PKI subsystems are implemented as web applications in Tomcat, but PKI server also provide other webapps (e.g. ROOT webapp, PKI webapp) which are not considered a subsystem.
+
+= Default Web Applications =
+
+A webapp is deployed in Tomcat by creating a context file at `$CATALINA_BASE/conf/[enginename]/[hostname]/<context>.xml`.
+Typically the file specifies the source (i.e. `docBase`) of the webapp:
+
+----
+<Context docBase="<source>" ...>
+    ...
+</Context>
+----
+
+By default the webapps are deployed directly from read-only locations under `/usr/share/pki`:
+
+|===
+| Web Application/Subsystem | Context File | Web Path | Source
+
+| ROOT webapp
+| link:https://github.com/dogtagpki/pki/blob/master/base/tomcat-10.1/conf/Catalina/localhost/ROOT.xml[ROOT.xml]
+| `/`
+| link:https://github.com/dogtagpki/pki/tree/master/base/server-webapp/webapps/ROOT[`/usr/share/pki/server/webapps/ROOT`]
+
+| PKI webapp
+| link:https://github.com/dogtagpki/pki/blob/master/base/tomcat-10.1/conf/Catalina/localhost/pki.xml[pki.xml]
+| `/pki`
+| link:https://github.com/dogtagpki/pki/tree/master/base/server-webapp/webapps/pki[`/usr/share/pki/server/webapps/pki`]
+
+| CA subsystem
+| link:https://github.com/dogtagpki/pki/blob/master/base/ca/tomcat-10.1/conf/Catalina/localhost/ca.xml[ca.xml]
+| `/ca`
+| link:https://github.com/dogtagpki/pki/tree/master/base/ca/shared/webapps/ca[`/usr/share/pki/ca/webapps/ca`]
+
+| KRA subsystem
+| link:https://github.com/dogtagpki/pki/blob/master/base/kra/tomcat-10.1/conf/Catalina/localhost/kra.xml[kra.xml]
+| `/kra`
+| link:https://github.com/dogtagpki/pki/tree/master/base/kra/shared/webapps/kra[`/usr/share/pki/kra/webapps/kra`]
+
+| OCSP subsystem
+| link:https://github.com/dogtagpki/pki/blob/master/base/ocsp/tomcat-10.1/conf/Catalina/localhost/ocsp.xml[ocsp.xml]
+| `/ocsp`
+| link:https://github.com/dogtagpki/pki/tree/master/base/ocsp/shared/webapps/ocsp[`/usr/share/pki/ocsp/webapps/ocsp`]
+
+| TKS subsystem
+| link:https://github.com/dogtagpki/pki/blob/master/base/tks/tomcat-10.1/conf/Catalina/localhost/tks.xml[tks.xml]
+| `/tks`
+| link:https://github.com/dogtagpki/pki/tree/master/base/tks/shared/webapps/tks[`/usr/share/pki/tks/webapps/tks`]
+
+| TPS subsystem
+| link:https://github.com/dogtagpki/pki/blob/master/base/tps/tomcat-10.1/conf/Catalina/localhost/tps.xml[tps.xml]
+| `/tps`
+| link:https://github.com/dogtagpki/pki/tree/master/base/tps/shared/webapps/tps[`/usr/share/pki/tps/webapps/tps`]
+
+| ACME subsystem
+| link:https://github.com/dogtagpki/pki/blob/master/base/acme/tomcat-10.1/conf/Catalina/localhost/acme.xml[acme.xml]
+| `/acme`
+| link:https://github.com/dogtagpki/pki/tree/master/base/acme/webapps/acme[`/usr/share/pki/acme/webapps/acme`]
+
+| EST subsystem
+| link:https://github.com/dogtagpki/pki/blob/master/base/est/tomcat-10.1/conf/Catalina/localhost/est.xml[est.xml]
+| `/est`
+| link:https://github.com/dogtagpki/pki/tree/master/base/est/webapps/est[`/usr/share/pki/est/webapps/est`]
+
+|===
+
+= See Also =
+
+* link:https://tomcat.apache.org/tomcat-10.0-doc/config/context.html[Tomcat 10: The Context Container]
