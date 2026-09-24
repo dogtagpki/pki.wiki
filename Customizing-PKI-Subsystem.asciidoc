@@ -94,7 +94,7 @@ $ rm -f /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
 $ mkdir -p /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
 ----
 
-Then, create links to the files in original WEB-INF folder:
+Then, create links to the files in original WEB-INF folder. For example:
 
 ----
 $ find /usr/share/pki/ca/webapps/ca/WEB-INF \
