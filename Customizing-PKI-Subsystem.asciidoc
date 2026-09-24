@@ -67,6 +67,23 @@ By default the webapps are deployed directly from read-only locations under `/us
 
 |===
 
+= Customizing Web Application Folder =
+
+First, create a new folder under `$CATALINA_BASE/webapps`. For example:
+
+----
+$ mkdir -p /var/lib/pki/pki-tomcat/webapps/ca
+----
+
+Next, create links in the new folder to the files in original webapp folder. For example:
+
+----
+$ find /usr/share/pki/ca/webapps/ca \
+    -mindepth 1 \
+    -maxdepth 1 \
+    -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca \;
+----
+
 = See Also =
 
 * link:https://tomcat.apache.org/tomcat-10.0-doc/config/context.html[Tomcat 10: The Context Container]
