@@ -84,6 +84,25 @@ $ find /usr/share/pki/ca/webapps/ca \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca \;
 ----
 
+= Customizing WEB-INF Folder =
+
+First, replace the `WEB-INF` link under `$CATALINA_BASE/webapps/<name>` with a real folder.
+For example:
+
+----
+$ rm -f /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
+$ mkdir -p /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
+----
+
+Then, create links to the files in original WEB-INF folder:
+
+----
+$ find /usr/share/pki/ca/webapps/ca/WEB-INF \
+    -mindepth 1 \
+    -maxdepth 1 \
+    -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF \;
+----
+
 = See Also =
 
 * link:https://tomcat.apache.org/tomcat-10.0-doc/config/context.html[Tomcat 10: The Context Container]
