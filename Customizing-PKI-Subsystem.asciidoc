@@ -6,18 +6,31 @@ Subsystems in PKI are implemented as J2EE web applications. PKI also provides ot
 By default the webapps in PKI server are deployed directly from `/usr/share/pki`.
 Since this folder is owned by PKI packages, the content is read-only and will be updated automatically when the packages are upgraded.
 
-Sometimes it's necessary to modify a webapp, for example to customize a specific page or to deploy a custom plugin.
-In this case the original webapp needs to be copied into a new writable folder, then the modification can be done in that folder.
+Sometimes it's necessary to customize a webapp, for example to modify a file or to deploy a custom plugin.
+In this case the original webapp folder needs to be copied into a new webapp folder in PKI server's instance folder, then the customization can be done in that folder.
 However, once the webapp is copied into a new folder, the content will no longer be updated automatically during package upgrade.
 The admin will be responsible to manually update the custom webapp to match the changes coming automatically in the original webapp.
 
-To simplify maintenance, instead of copying the entire webapp most of the content can be linked to the original content except for the customized files and also the folders that contain the customized files. For example, in order to customize  the `WEB-INF/classes/logging.properties` in the CA webapp the following folders should be created in PKI server's instance folder:
+To simplify maintenance, instead of copying the entire webapp most of the content can be linked to the original content except for the customized files and the folders that contain the customized files including their parent folders.
 
-* `webapps/ca`
-* `webapps/ca/WEB-INF`
-* `webapps/ca/WEB-INF/classes`
+For example, to customize the `logging.properties` for CA subsystem the following folders should be created:
 
-Each folders should contain links to the corresponding files in the original folders except that the `logging.properties` will be a regular file that has been customized.
+* a new CA webapp folder (i.e. `<instance>/webapps/ca`)
+* a new `WEB-INF` folder (i.e. `<instance>/webapps/ca/WEB-INF`)
+* a new `classes` folder (i.e. `<instance>/webapps/ca/WEB-INF/classes`)
+
+Each folders should contain links to the content of the original folders except for the custom `logging.properties` in `<instance>/webapps/ca/WEB-INF/classes`.
+
+Another example, to deploy a `custom-plugin.jar` for CA subsystem the following folders should be created:
+
+* a new CA webapp folder (i.e. `<instance>/webapps/ca`)
+* a new `WEB-INF` folder (i.e. `<instance>/webapps/ca/WEB-INF`)
+* a new `lib` folder (i.e. `<instance>/webapps/ca/WEB-INF/lib`)
+
+Each folders should contain links to the content of the original folders except for the `custom-plugin.jar` in `<instance>/webapps/ca/WEB-INF/lib`.
+
+Please note that subsystem customization is local.
+Each PKI server replica will need to be customized individually.
 
 = Web Application Context File =
 
@@ -110,14 +123,16 @@ $ find /usr/share/pki/ca/webapps/ca \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca \;
 ----
 
-Finally, assign the proper owner/permission.
+Once the links are created the content can be customized as needed.
+
+Finally, ensure everything has the proper owner/permission.
 For example:
 
 ----
 $ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca
 ----
 
-Verify that everything is a link to the original file/folder.
+Verify that everything is a link except for the custom content.
 For example:
 
 ----
@@ -137,7 +152,8 @@ $ ls -l /var/lib/pki/pki-tomcat/webapps/ca
 
 = Customizing WEB-INF Folder =
 
-This step is only required if there is a custom plugin.
+This step is only required if there is a need to customize the `WEB-INF` folder.
+
 Replace the `WEB-INF` link in the new webapp folder with a real folder.
 For example:
 
@@ -156,14 +172,17 @@ $ find /usr/share/pki/ca/webapps/ca/WEB-INF \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF \;
 ----
 
-Finally, assign the proper owner/permission.
+Once the links are created the content can be customized as needed.
+
+Finally, ensure everything has the proper owner/permission.
 For example:
 
 ----
 $ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
 ----
 
-Verify that everything is a link to the original file/folder.
+Verify that everything is a link except for the custom content.
+For example:
 
 ----
 $ ls -l /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
@@ -174,7 +193,8 @@ $ ls -l /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
 
 = Customizing WEB-INF/classes Folder =
 
-This step is only required if the custom plugin is to be distributed as Java classes.
+This step is only required if there is a need to customize the `WEB-INF/classes` folder.
+
 Replace the `classes` link in the new `WEB-INF` folder with a real folder.
 For example:
 
@@ -193,14 +213,16 @@ $ find /usr/share/pki/ca/webapps/ca/WEB-INF/classes \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes \;
 ----
 
-Finally, assign the proper owner/permission.
+Once the links are created the content can be customized as needed.
+
+Finally, ensure everything has the proper owner/permission.
 For example:
 
 ----
 $ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes
 ----
 
-Verify that everything is a link to the original file/folder.
+Verify that everything is a link except for the custom content.
 For example:
 
 ----
@@ -210,7 +232,8 @@ $ ls -l /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes
 
 = Customizing WEB-INF/lib Folder =
 
-This step is only required if the custom plugin is to be distributed as a JAR file.
+This step is only required if there is a need to customize the `WEB-INF/lib` folder.
+
 Replace the `lib` link in the new `WEB-INF` folder with a real folder.
 For example:
 
@@ -229,14 +252,16 @@ $ find /usr/share/pki/ca/webapps/ca/WEB-INF/lib \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib \;
 ----
 
-Finally, assign the proper owner/permission.
+Once the links are created the content can be customized as needed.
+
+Finally, ensure everything has the proper owner/permission.
 For example:
 
 ----
 $ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib
 ----
 
-Verify that everything is a link to the original file/folder.
+Verify that everything is a link except for the custom content.
 For example:
 
 ----
@@ -247,6 +272,10 @@ $ ls -l /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib
 .... slf4j-api.jar -> ../../../../../lib/slf4j-api.jar
 .... slf4j-jdk14.jar -> ../../../../../lib/slf4j-jdk14.jar
 ----
+
+= Customizing Other Folders =
+
+Other folders can also be customized using the same process.
 
 = Redeploying Web Application =
 
