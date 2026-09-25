@@ -2,7 +2,7 @@
 
 This page describes the process to customize a subsystem already deployed in PKI server.
 
-Subsystems in PKI are implemented as J2EE web applications. PKI also provides other webapps (e.g. ROOT webapp, PKI webapp) but they are not considered a subsystem.
+Subsystems in PKI are implemented as J2EE web applications. PKI also provides other webapps (e.g. ROOT webapp, PKI webapp) but they are not considered subsystems.
 By default the webapps in PKI server are deployed directly from `/usr/share/pki`.
 Since this folder is owned by PKI packages, the content is read-only and will be updated automatically when the packages are upgraded.
 
@@ -11,13 +11,13 @@ In this case the original webapp needs to be copied into a new writable folder, 
 However, once the webapp is copied into a new folder, the content will no longer be updated automatically during package upgrade.
 The admin will be responsible to manually update the custom webapp to match the changes coming automatically in the original webapp.
 
-To simplify maintenance, instead of copying the entire webapp most of the content can be linked to the original content except for the customized files and the folders that contain the custom files. For example, to customize  the `logging.properties` in `WEB-INF/classes` folder in the CA webapp the following folders need to be created in PKI server's instance folder:
+To simplify maintenance, instead of copying the entire webapp most of the content can be linked to the original content except for the customized files and also the folders that contain the customized files. For example, in order to customize  the `WEB-INF/classes/logging.properties` in the CA webapp the following folders should be created in PKI server's instance folder:
 
 * `webapps/ca`
 * `webapps/ca/WEB-INF`
 * `webapps/ca/WEB-INF/classes`
 
-Each file in these folders should be a link to the corresponding file in the original webapp except the `logging.properties` will be a real file.
+Each folders should contain links to the corresponding files in the original folders except that the `logging.properties` will be a regular file that has been customized.
 
 = Web Application Context File =
 
