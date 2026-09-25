@@ -15,7 +15,7 @@ When a new branch (e.g. `v11.2`) is created from an existing branch (e.g. `maste
 
 = Creating New Repository =
 
-To create a new upstream COPR repository (e.g. link:https://copr.fedorainfracloud.org/coprs/g/pki/11.2/[`@pki/11.2`]) using Web UI, open the original repository (e.g. link:https://copr.fedorainfracloud.org/coprs/g/pki/master[`@pki/master`]) and click **Fork this project**. Change the **Fork owner** to `@pki` and **Fork name** to `11.2`, then click **Fork it**.
+To create a new upstream COPR repository (e.g. link:https://copr.fedorainfracloud.org/coprs/g/pki/11.2/[`@pki/11.2`]) using Web UI, open the source repository (e.g. link:https://copr.fedorainfracloud.org/coprs/g/pki/master[`@pki/master`]) and click **Fork this project**. Change the **Fork owner** to `@pki` and **Fork name** to `11.2`, then click **Fork it**.
 
 To create a new personal COPR repository (e.g. link:https://copr.fedorainfracloud.org/coprs/edewata/pki/[`edewata/pki`]) select your Fedora username (e.g. `edewata`) as the **Fork owner**.
 
