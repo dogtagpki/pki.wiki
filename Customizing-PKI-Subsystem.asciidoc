@@ -125,14 +125,14 @@ $ find /usr/share/pki/ca/webapps/ca \
 
 Once the links are created the content can be customized as needed.
 
-Finally, ensure everything has the proper owner/permission.
+Then ensure everything has the proper owner/permission.
 For example:
 
 ----
 $ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca
 ----
 
-Verify that everything is a link except for the custom content.
+Finally, verify that everything is a link except for the custom content.
 For example:
 
 ----
@@ -174,14 +174,14 @@ $ find /usr/share/pki/ca/webapps/ca/WEB-INF \
 
 Once the links are created the content can be customized as needed.
 
-Finally, ensure everything has the proper owner/permission.
+Then ensure everything has the proper owner/permission.
 For example:
 
 ----
 $ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF
 ----
 
-Verify that everything is a link except for the custom content.
+Finally, verify that everything is a link except for the custom content.
 For example:
 
 ----
@@ -215,14 +215,14 @@ $ find /usr/share/pki/ca/webapps/ca/WEB-INF/classes \
 
 Once the links are created the content can be customized as needed.
 
-Finally, ensure everything has the proper owner/permission.
+Then ensure everything has the proper owner/permission.
 For example:
 
 ----
 $ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes
 ----
 
-Verify that everything is a link except for the custom content.
+Finally, verify that everything is a link except for the custom content.
 For example:
 
 ----
@@ -254,14 +254,14 @@ $ find /usr/share/pki/ca/webapps/ca/WEB-INF/lib \
 
 Once the links are created the content can be customized as needed.
 
-Finally, ensure everything has the proper owner/permission.
+Then ensure everything has the proper owner/permission.
 For example:
 
 ----
 $ chown -R pkiuser:pkiuser /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib
 ----
 
-Verify that everything is a link except for the custom content.
+Finally, verify that everything is a link except for the custom content.
 For example:
 
 ----
