@@ -152,7 +152,7 @@ $ ls -l /var/lib/pki/pki-tomcat/webapps/ca
 
 = Customizing WEB-INF Folder =
 
-This step is only required if there is a need to customize the `WEB-INF` folder.
+This step is only required if there is a need to customize the `WEB-INF` folder or any of its subfolders.
 
 Replace the `WEB-INF` link in the new webapp folder with a real folder.
 For example:
