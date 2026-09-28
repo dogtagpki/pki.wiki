@@ -1,0 +1,45 @@
+= Overview =
+
+This page describes the process to create an authentication manager instance using a registered authentication plugin.
+
+= Creating Authentication Manager using pkiconsole =
+
+* Select the *Authentication Instance* tab:
+
+image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_begin_authentication_plugin_instance.gif[Dogtag PKI]
+
+* Press the *Add* button, and a dialog box entitled *Select Authentication Plugin Implementation* appears:
+
+image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_select_authentication_plugin_instance.gif[Dogtag PKI]
+
+* Highlight `SSNAuth`, and press the *Next* button.  A dialog entitled *Authentication Instance Editor* appears:
+** For the *Authentication Instance ID:* field, type in `SSNEnroll`.
+** For the *Authentication Plugin ID:* field, the string `SSNAuth` should already be present (and non-editable).
+** For the required *baseSubjectDN:* field, type in the desired base subject DN to be appended to the UID on each certificate.
+** For the required *ssnfile:* field, type in the fully qualified path to the `SSNEnroll.cfg` file.
+
+|===
+| Field | Example Value
+
+| Authentication Instance ID:
+| SSNEnroll
+
+| Authentication Plugin ID:
+| SSNAuth
+
+| baseSubjectDN:
+| `o=<Organization>`, c=US
+
+| ssnfile:
+| `<pki-instance>/conf/SSNEnroll.cfg`
+|===
+
+image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_edit_authentication_plugin_instance.gif[Dogtag PKI]
+
+* Press the *OK* button to dismiss the dialog box, and this plugin should now appear on the list of authentication plugin instances displayed on this panel.  If it does not, try pressing the *Refresh* button until it does:
+
+image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_end_authentication_plugin_instance.gif[Dogtag PKI]
+
+* Close the console.
+
+* Dismiss the command line window on the Linux host.
