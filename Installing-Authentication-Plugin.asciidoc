@@ -60,68 +60,11 @@ $ cp SSNAuth.class /usr/share/pki/ca/webapps/ca/WEB-INF/classes/SSNAuth.class
 
 == Register the Authentication Plugin ==
 
-* Select the *Authentication Plug-in Registration* tab:
-
-image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_begin_register_authentication_plugin.gif[Dogtag PKI]
-
-* Press the *Register* button, and a dialog box entitled *Register Authentication Plug-in Implementation* appears:
-** For the *Plug-in name:* field, type in `SSNAuth`.
-** For the *Class name:* field, type in the path to the `SSNAuth.class` class finishing with the name `SSNAuth` (do NOT type in the `.class` extension).
-
-image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_register_authentication_plugin.gif[Dogtag PKI]
-
-*NOTE:* For the purposes of this tutorial, it is ONLY necessary to type in a *Class Name* of `SSNAuth`.  This is due to the fact that the default search path order for plugins ALWAYS searches for plugins in the following order:
-
-1. the `<pki-instance>/webapps/<pki-subsystem>/WEB-INF/classes` directory (and all subdirectories under this directory for this _specific_ instance)
-2. a combination of default PKI JAR files and default PKI JRE JAR files
-
-For example, if the `SSNAuth.class` had been placed in a directory called `<pki-instance>/webapps/<pki-subsystem>/WEB-INF/classes/mydir/mysubdir`, the java source code would need to contain a `package mydir.mysubdir;` statement, be rebuilt, and the subsequent `SSNAuth.class` binary would then need to be placed into this directory. Finally, the user would need to type `mydir.mysubdir.SSNAuth` within this dialog box to register their plugin.
-
-* Press the *OK* button to dismiss the dialog box, and this plugin should now appear in alphabetical order on the list of authentication plugins displayed on this panel.  If it does not, try pressing the *Refresh* button until it does:
-
-image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_end_register_authentication_plugin.gif[Dogtag PKI]
+See link:Registering-Authentication-Plugin[Registering Authentication Plugin].
 
 == Create an Instance of the Authentication Plugin ==
 
-* Select the *Authentication Instance* tab:
-
-image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_begin_authentication_plugin_instance.gif[Dogtag PKI]
-
-* Press the *Add* button, and a dialog box entitled *Select Authentication Plugin Implementation* appears:
-
-image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_select_authentication_plugin_instance.gif[Dogtag PKI]
-
-* Highlight `SSNAuth`, and press the *Next* button.  A dialog entitled *Authentication Instance Editor* appears:
-** For the *Authentication Instance ID:* field, type in `SSNEnroll`.
-** For the *Authentication Plugin ID:* field, the string `SSNAuth` should already be present (and non-editable).
-** For the required *baseSubjectDN:* field, type in the desired base subject DN to be appended to the UID on each certificate.
-** For the required *ssnfile:* field, type in the fully qualified path to the `SSNEnroll.cfg` file.
-
-|===
-| Field | Example Value
-
-| Authentication Instance ID:
-| SSNEnroll
-
-| Authentication Plugin ID:
-| SSNAuth
-
-| baseSubjectDN:
-| `o=<Organization>`, c=US
-
-| ssnfile:
-| `<pki-instance>/conf/SSNEnroll.cfg`
-|===
-
-image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_edit_authentication_plugin_instance.gif[Dogtag PKI]
-
-* Press the *OK* button to dismiss the dialog box, and this plugin should now appear on the list of authentication plugin instances displayed on this panel.  If it does not, try pressing the *Refresh* button until it does:
-
-image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_end_authentication_plugin_instance.gif[Dogtag PKI]
-
-* Close the console.
-
-* Dismiss the command line window on the Linux host.
+See link:Creating-Authentication-Manager[Creating Authentication Manager].
 
 == Stop Each Selected PKI Instance ==
 
