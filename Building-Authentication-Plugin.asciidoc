@@ -1,0 +1,48 @@
+= Overview =
+
+This page describes the process to build an authentication plugin.
+
+= Building Authentication Plugin =
+
+* Invoke a command line window on the Linux host.
+* Download link:https://raw.githubusercontent.com/wiki/dogtagpki/pki/files/pki_authentication.tar.gz[pki_authentication.tar.gz].
+* Unpackage `pki_authentication.tar.gz`:
+
+```
+$ gtar -zxvf pki_authentication.tar.gz
+```
+
+* A directory called `authentication` will be created containing the following files:
+
+** link:https://raw.githubusercontent.com/wiki/dogtagpki/pki/files/SSNAuth.java[SSNAuth.java] - the source code for this authentication plugin,
+** link:https://raw.githubusercontent.com/wiki/dogtagpki/pki/files/SSNEnroll.cfg[SSNEnroll.cfg] - the configuration file for this authentication plugin, and 
+** link:https://raw.githubusercontent.com/wiki/dogtagpki/pki/files/build.sh[build.sh] - the build script used to create this authentication plugin.
+* Go to the `authentication` subdirectory:
+
+```
+$ cd authentication
+```
+
+* It may be necessary to edit the `build.sh` as the original jar names may have changed:
+
+```
+CLASSPATH=${PKIHOME}/pki-cmsutil.jar:${PKIHOME}/pki-cms.jar:${CLASSPATH}
+CLASSPATH=${PKIHOME}/pki-nsutil.jar:${PKIHOME}/pki-certsrv.jar:${CLASSPATH}
+```
+
+* To build this authentication plugin in the current directory, execute this command:
+
+```
+$ ./build.sh
+```
+
+*NOTE:* If version 1.5.x or later of `javac` is used, the user may see something similar to the following warning:
+
+```
+Note: SSNAuth.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+```
+
+This warning may be safely ignored, as it refers to features specific to Java SDK 1.5 or later.
+
+* A file called `SSNAuth.class` should be created in this `authentication` directory.
