@@ -4,9 +4,9 @@ This page describes the process to build an authentication plugin.
 
 = Building Authentication Plugin for PKI 10 or Later =
 
-A sample plugin is available at link:https://github.com/edewata/pki/blob/master/base/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java[/usr/share/pki/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java].
+An example of a custom authentication plugin is available at link:https://github.com/edewata/pki/blob/master/base/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java[/usr/share/pki/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java].
 
-Before building the sample plugin, create a link:Customizing-PKI-Subsystem[custom CA subsystem] in `/var/lib/pki/pki-tomcat/webapps/ca`.
+Before building the example, prepare a link:Customizing-PKI-Subsystem[custom CA subsystem] in `/var/lib/pki/pki-tomcat/webapps/ca`.
 
 To build the sample plugin:
 
@@ -18,7 +18,7 @@ $ javac \
     com/example/pki/server/auth/CustomAuthPlugin.java
 ----
 
-The binaries will be stored in `/var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes`.
+The plugin binaries will be stored in `/var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes`.
 
 = Building Authentication Plugin for PKI 9 or Older =
 
