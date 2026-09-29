@@ -1,3 +1,7 @@
+= Overview =
+
+This page describes the process to install an authentication plugin.
+
 = Installing Authentication Plugin =
 
 PKI authentication plugins are only relevant to CA subsystems.
@@ -186,7 +190,3 @@ $ cd /etc/rc.d/init.d
 * For each selected PKI instance, execute `./<pki-instance> start`, where `<pki-instance>` is the name of the selected PKI instance, to startup this instance of the PKI server.
 
 * Dismiss the command line window on the Linux host.
-
-= See Also =
-
-* link:Testing-Authentication-Plugin[Testing Authentication Plugin]
