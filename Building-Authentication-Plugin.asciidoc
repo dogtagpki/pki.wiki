@@ -2,7 +2,9 @@
 
 This page describes the process to build an authentication plugin.
 
-= Building Authentication Plugin for PKI 10 or Later =
+= Building Authentication Plugin =
+
+== Building for PKI 10 or later ==
 
 An example of a custom authentication plugin is available at link:https://github.com/edewata/pki/blob/master/base/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java[/usr/share/pki/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java].
 
@@ -20,7 +22,7 @@ $ javac \
 
 The plugin binaries will be stored in `/var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes`.
 
-= Building Authentication Plugin for PKI 9 or Older =
+== Building for PKI 9 or older ==
 
 * Download link:https://raw.githubusercontent.com/wiki/dogtagpki/pki/files/pki_authentication.tar.gz[pki_authentication.tar.gz].
 * Unpackage `pki_authentication.tar.gz`:
