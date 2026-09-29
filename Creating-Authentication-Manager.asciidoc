@@ -2,6 +2,23 @@
 
 This page describes the process to create an authentication manager instance using a registered authentication plugin.
 
+= Creating Authentication Manager using pki-server ca-auth-manager-add =
+
+----
+$ pki-server ca-auth-plugin-add --class-name <class name> <plugin name>
+----
+
+See also link:PKI-Server-CA-Authentication-Manager-CLI[PKI Server CA Authentication Plugin CLI].
+
+Availability: Since PKI 11.10.2
+
+= Creating Authentication Manager using pki-server ca-config-set =
+
+----
+$ pki-server ca-config-set auths.instance.<manager name>.pluginName <plugin name>
+$ pki-server ca-config-set auths.instance.<manager name>.<param> <value>
+----
+
 = Creating Authentication Manager using pkiconsole =
 
 * Select the *Authentication Instance* tab:
