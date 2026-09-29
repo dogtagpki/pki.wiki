@@ -24,3 +24,7 @@ See link:Building-Authentication-Plugin[Building Authentication Plugin].
 = Installing Authentication Plugin =
 
 See link:Installing-Authentication-Plugin[Installing Authentication Plugin].
+
+= Testing Authentication Plugin =
+
+See link:Testing-Authentication-Plugin[Testing Authentication Plugin].
