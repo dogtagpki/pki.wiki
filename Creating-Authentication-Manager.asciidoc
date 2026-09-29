@@ -4,7 +4,7 @@ This page describes the process to create an authentication manager instance usi
 
 = Creating Authentication Manager =
 
-== Using pki-server ca-auth-manager (Under Development) ==
+== Creating with pki-server ca-auth-manager (Under Development) ==
 
 ----
 $ pki-server ca-auth-manager-add --class-name <class name> <plugin name>
@@ -14,14 +14,14 @@ See also link:PKI-Server-CA-Authentication-Manager-CLI[PKI Server CA Authenticat
 
 Availability: Since PKI 11.10.2
 
-== Using pki-server ca-config ==
+== Creating with pki-server ca-config ==
 
 ----
 $ pki-server ca-config-set auths.instance.<manager name>.pluginName <plugin name>
 $ pki-server ca-config-set auths.instance.<manager name>.<param> <value>
 ----
 
-== Using pkiconsole ==
+== Creating with pkiconsole ==
 
 * Select the *Authentication Instance* tab:
 
