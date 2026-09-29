@@ -2,7 +2,7 @@
 
 This page describes the process to register an authentication plugin.
 
-= Registering with pki-server ca-auth-plugin =
+= Registering with pki-server ca-auth-plugin-add =
 
 ----
 $ pki-server ca-auth-plugin-add --class-name <class name> <plugin name>
