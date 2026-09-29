@@ -2,24 +2,26 @@
 
 This page describes the process to create an authentication manager instance using a registered authentication plugin.
 
-= Creating Authentication Manager using pki-server ca-auth-manager-add =
+= Creating Authentication Manager =
+
+== Using pki-server ca-auth-manager (Under Development) ==
 
 ----
-$ pki-server ca-auth-plugin-add --class-name <class name> <plugin name>
+$ pki-server ca-auth-manager-add --class-name <class name> <plugin name>
 ----
 
 See also link:PKI-Server-CA-Authentication-Manager-CLI[PKI Server CA Authentication Plugin CLI].
 
 Availability: Since PKI 11.10.2
 
-= Creating Authentication Manager using pki-server ca-config-set =
+== Using pki-server ca-config ==
 
 ----
 $ pki-server ca-config-set auths.instance.<manager name>.pluginName <plugin name>
 $ pki-server ca-config-set auths.instance.<manager name>.<param> <value>
 ----
 
-= Creating Authentication Manager using pkiconsole =
+== Using pkiconsole ==
 
 * Select the *Authentication Instance* tab:
 
@@ -56,7 +58,3 @@ image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_e
 * Press the *OK* button to dismiss the dialog box, and this plugin should now appear on the list of authentication plugin instances displayed on this panel.  If it does not, try pressing the *Refresh* button until it does:
 
 image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_end_authentication_plugin_instance.gif[Dogtag PKI]
-
-* Close the console.
-
-* Dismiss the command line window on the Linux host.
