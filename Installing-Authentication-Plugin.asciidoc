@@ -70,50 +70,6 @@ See link:Registering-Authentication-Plugin[Registering Authentication Plugin].
 
 See link:Creating-Authentication-Manager[Creating Authentication Manager].
 
-== Stop Each Selected PKI Instance ==
-
-Stop each selected PKI instance by performing the following *shutdown* sequence:
-
-* Invoke a command line window on the Linux host.
-* Assume the role of the *root* user.
-* Type `cd /etc/init.d`.
-* For each selected PKI instance, execute `./<pki-instance> stop`, where `<pki-instance>` is the name of the selected PKI instance, to shutdown this instance of the PKI server.
-* *Optional Verification:* At this time, to verify that the `SSNEnroll` authentication plugin was actually installed, the user may verify that the `<pki-instance>/conf/CS.cfg` file, where `<pki-instance>` is the complete path to the specified CA instance, contains the following values:
-
-----
-    .
-    .
-    .
-auths.impl.SSNAuth.class=SSNAuth
-    .
-    .
-    .
-auths.instance.SSNEnroll.baseSubjectDN=o=<Organization>,c=US
-auths.instance.SSNEnroll.pluginName=SSNAuth
-auths.instance.SSNEnroll.ssnfile=<pki-instance>/conf/SSNEnroll.cfg
-    .
-    .
-    .
-----
-
-* Dismiss the command line window on the Linux host.
-
 == Creating Certificate Profile ==
 
 See link:Creating-Certificate-Profile[Creating Certificate Profile].
-
-== Start Each Selected PKI Instance ==
-
-Refresh each selected PKI instance by performing the following *startup* sequence:
-
-* Invoke a command line window on the Linux host.
-* Assume the role of the *root* user.
-* Execute:
-
-----
-$ cd /etc/rc.d/init.d
-----
-
-* For each selected PKI instance, execute `./<pki-instance> start`, where `<pki-instance>` is the name of the selected PKI instance, to startup this instance of the PKI server.
-
-* Dismiss the command line window on the Linux host.
