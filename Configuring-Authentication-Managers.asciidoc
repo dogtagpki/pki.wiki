@@ -1,4 +1,4 @@
-= Default Authentication Managers =
+= Built-in Authentication Managers =
 
 The following authentication managers are defined in CA’s CS.cfg by default:
 
@@ -212,5 +212,5 @@ auths.instance.<instance name>.keyAttributes=UID
 
 = See Also =
 
-* link:Authentication-Plugins[Authentication Plugins]
+* link:Authentication-Plugin[Authentication Plugin]
 * link:Configuring-Authentication-Plugins[Configuring Authentication Plugins]
