@@ -22,7 +22,7 @@ $ pki-server ca-config-set auths.impl.<plugin name>.class <class name>
 
 == Registering with pkiconsole ==
 
-* Select the *Authentication Plug-in Registration* tab:
+* Go to *Configuration* -> *Authentication* -> *Authentication Plug-in Registration*.
 
 image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_begin_register_authentication_plugin.gif[Dogtag PKI]
 
