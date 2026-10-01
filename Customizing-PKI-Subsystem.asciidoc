@@ -1,8 +1,8 @@
 = Overview =
 
-This page describes the process to customize a subsystem already deployed in PKI server.
+This page describes the process to customize a subsystem (e.g. CA, KRA) already deployed in PKI server.
 
-Subsystems in PKI are implemented as J2EE web applications. PKI also provides other webapps (e.g. ROOT webapp, PKI webapp) but they are not considered subsystems.
+The subsystems in PKI are implemented as J2EE web applications. PKI also provides other webapps (e.g. ROOT webapp, PKI webapp) but they are not considered subsystems.
 By default the webapps in PKI server are deployed directly from `/usr/share/pki`.
 Since this folder is owned by PKI packages, the content is read-only and will be updated automatically when the packages are upgraded.
 
