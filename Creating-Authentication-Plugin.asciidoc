@@ -13,5 +13,7 @@ In this example an authentication plugin will allow users to authenticate themse
 * link:Writing-Authentication-Plugin[Writing Authentication Plugin]
 * link:Building-Authentication-Plugin[Building Authentication Plugin]
 * link:Installing-Authentication-Plugin[Installing Authentication Plugin]
+* link:Registering-Authentication-Plugin[Registering Authentication Plugin]
+* link:Creating-Authentication-Manager[Creating Authentication Manager]
 * link:Creating-Certificate-Profile[Creating Certificate Profile]
 * link:Testing-Authentication-Plugin[Testing Authentication Plugin]
