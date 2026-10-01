@@ -6,7 +6,7 @@ Subsystems in PKI are implemented as J2EE web applications. PKI also provides ot
 By default the webapps in PKI server are deployed directly from `/usr/share/pki`.
 Since this folder is owned by PKI packages, the content is read-only and will be updated automatically when the packages are upgraded.
 
-Sometimes it's necessary to customize a webapp, for example to modify a file or to deploy a custom plugin.
+Sometimes it's necessary to customize a webapp, for example to modify a file or to install a custom plugin.
 In this case the original webapp folder needs to be copied into a new webapp folder in PKI server's instance folder, then the customization can be done in that folder.
 However, once the webapp is copied into a new folder, the content will no longer be updated automatically during package upgrade.
 The admin will be responsible to manually update the custom webapp to match the changes coming automatically in the original webapp.
@@ -21,7 +21,7 @@ For example, to customize the `logging.properties` for CA subsystem the followin
 
 Each folders should contain links to the content of the original folders except for the custom `logging.properties` in `<instance>/webapps/ca/WEB-INF/classes`.
 
-Another example, to deploy a `custom-plugin.jar` for CA subsystem the following folders should be created:
+Another example, to install a `custom-plugin.jar` for CA subsystem the following folders should be created:
 
 * a new CA webapp folder (i.e. `<instance>/webapps/ca`)
 * a new `WEB-INF` folder (i.e. `<instance>/webapps/ca/WEB-INF`)
@@ -123,7 +123,7 @@ $ find /usr/share/pki/ca/webapps/ca \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca \;
 ----
 
-Once the links are created the content can be customized as needed.
+The content can be customized by adding new files/folders or replacing the links with files/folders as needed.
 
 Then ensure everything has the proper owner/permission.
 For example:
@@ -144,7 +144,7 @@ $ ls -l /var/lib/pki/pki-tomcat/webapps/ca
 ... admin -> /usr/share/pki/ca/webapps/ca/admin
 ... agent -> /usr/share/pki/ca/webapps/ca/agent
 ... ee -> /usr/share/pki/ca/webapps/ca/ee
-... index.jsp -> /usr/share/pki/ca/webapps/ca/index.jsp
+... index.jsp (custom main page)
 ... js -> /usr/share/pki/ca/webapps/ca/js
 ... services.template -> /usr/share/pki/ca/webapps/ca/services.template
 ... ui -> /usr/share/pki/ca/webapps/ca/ui
@@ -172,7 +172,7 @@ $ find /usr/share/pki/ca/webapps/ca/WEB-INF \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF \;
 ----
 
-Once the links are created the content can be customized as needed.
+The content can be customized by adding new files/folders or replacing the links with files/folders as needed.
 
 Then ensure everything has the proper owner/permission.
 For example:
@@ -213,7 +213,7 @@ $ find /usr/share/pki/ca/webapps/ca/WEB-INF/classes \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes \;
 ----
 
-Once the links are created the content can be customized as needed.
+The content can be customized by adding new files/folders or replacing the links with files/folders as needed.
 
 Then ensure everything has the proper owner/permission.
 For example:
@@ -227,6 +227,7 @@ For example:
 
 ----
 $ ls -l /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes
+... com (custom plugin Java classes)
 ... logging.properties -> /usr/share/pki/ca/webapps/ca/WEB-INF/classes/logging.properties
 ----
 
@@ -252,7 +253,7 @@ $ find /usr/share/pki/ca/webapps/ca/WEB-INF/lib \
     -exec ln -s {} /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib \;
 ----
 
-Once the links are created the content can be customized as needed.
+The content can be customized by adding new files/folders or replacing the links with files/folders as needed.
 
 Then ensure everything has the proper owner/permission.
 For example:
@@ -266,6 +267,7 @@ For example:
 
 ----
 $ ls -l /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/lib
+.... custom-plugin.jar (custom plugin JAR file)
 .... pki-ca.jar -> ../../../../../../../../usr/share/java/pki/pki-ca.jar
 .... pki-server.jar -> ../../../../../../../../usr/share/java/pki/pki-server.jar
 .... resteasy-servlet-initializer.jar -> ../../../../../server/common/lib/resteasy-servlet-initializer.jar
