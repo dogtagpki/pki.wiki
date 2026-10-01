@@ -2,15 +2,11 @@
 
 This page describes the process to install an authentication plugin.
 
-= Installing Authentication Plugin =
+*Note:* The plugin is not automatically replicated. It needs to be installed on each PKI server instance.
 
-PKI authentication plugins are only relevant to CA subsystems.
+= Installing Plugin Binaries =
 
-To install this authentication plugin to be _unique to a particular CA instance_, perform the following commands for each desired CA subsystem:
-
-* Assume the role of the root user.
-
-* Execute:
+Install the plugin binaries with the following command:
 
 ----
 $ cp SSNAuth.class <pki-instance>/webapps/<pki-subsystem>/WEB-INF/classes
@@ -18,29 +14,13 @@ $ cp SSNAuth.class <pki-instance>/webapps/<pki-subsystem>/WEB-INF/classes
 
 where `<pki-instance>` is the complete path to the desired CA instance, and `<pki-subsystem>` is always `ca` for all authentication plugins. (For example, the default instance directory for the first instance is `/var/lib/pki-ca`).
 
-* Execute:
+Update the owner/permission with the following command:
 
 ----
 $ chown <pki-instance-owner>:<pki-instance-group> <pki-instance>/webapps/<pki-subsystem>/WEB-INF/classes/SSNAuth.class
 ----
 
 where `<pki-instance-owner>` is the user id of the owner of the specified instance, `<pki-instance-group>` is the group id of the owner of the specified instance, `<pki-instance>` is the complete path to the specified CA instance, and `<pki-subsystem>` is always `ca` for all authentication plugins.
-
-* Execute:
-
-----
-$ cp SSNEnroll.cfg <pki-instance>/conf
-----
-
-where `<pki-instance>` is the complete path to the desired CA instance.
-
-* Execute:
-
-----
-$ chown <pki-instance-owner>:<pki-instance-group> <pki-instance>/conf/SSNEnroll.cfg
-----
-
-where `<pki-instance-owner>` is the user id of the owner of the specified instance, `<pki-instance-group>` is the group id of the owner of the specified instance, and `<pki-instance>` is the complete path to the specified CA instance.
 
 *NOTE:* It was recently reported that these `<pki-instance>` specific paths no longer work in newer versions of Dogtag; as root, try executing the following instead: 
 
@@ -49,10 +29,20 @@ $ mkdir -p /usr/share/pki/ca/webapps/ca/WEB-INF/classes
 $ cp SSNAuth.class /usr/share/pki/ca/webapps/ca/WEB-INF/classes/SSNAuth.class
 ----
 
-= Registering Authentication Plugin =
+= Installing Plugin Configuration =
 
-See link:Registering-Authentication-Plugin[Registering Authentication Plugin].
+Install the plugin configuration with the following command:
 
-= Creating Authentication Manager =
+----
+$ cp SSNEnroll.cfg <pki-instance>/conf
+----
 
-See link:Creating-Authentication-Manager[Creating Authentication Manager].
+where `<pki-instance>` is the complete path to the desired CA instance.
+
+Update the owner/permission with the following command:
+
+----
+$ chown <pki-instance-owner>:<pki-instance-group> <pki-instance>/conf/SSNEnroll.cfg
+----
+
+where `<pki-instance-owner>` is the user id of the owner of the specified instance, `<pki-instance-group>` is the group id of the owner of the specified instance, and `<pki-instance>` is the complete path to the specified CA instance.
