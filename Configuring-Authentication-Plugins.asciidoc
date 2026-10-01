@@ -1,4 +1,4 @@
-= Default Authentication Plugins =
+= Built-in Authentication Plugins =
 
 The following authentication plugins are defined in CA's `CS.cfg` by default:
 
@@ -79,6 +79,6 @@ auths.revocationChecking.validityInterval=120
 
 = See Also =
 
-* link:Authentication-Plugins[Authentication Plugins]
+* link:Authentication-Plugin[Authentication Plugin]
 * link:Configuring-Authentication-Managers[Configuring Authentication Managers]
 * link:PKI-Server-CA-Authentication-Plugin-CLI[PKI Server CA Authentication Plugin CLI]
