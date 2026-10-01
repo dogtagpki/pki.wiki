@@ -8,19 +8,10 @@ In this example an authentication plugin will allow users to authenticate themse
 
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca.adoc[Install CA]
 
-= Building Authentication Plugin =
+= Creating Authentication Plugin =
 
-See link:Building-Authentication-Plugin[Building Authentication Plugin].
-
-= Installing Authentication Plugin =
-
-See link:Installing-Authentication-Plugin[Installing Authentication Plugin].
-
-
-= Creating Certificate Profile =
-
-See link:Creating-Certificate-Profile[Creating Certificate Profile].
-
-= Testing Authentication Plugin =
-
-See link:Testing-Authentication-Plugin[Testing Authentication Plugin].
+* link:Writing-Authentication-Plugin[Writing Authentication Plugin]
+* link:Building-Authentication-Plugin[Building Authentication Plugin]
+* link:Installing-Authentication-Plugin[Installing Authentication Plugin]
+* link:Creating-Certificate-Profile[Creating Certificate Profile]
+* link:Testing-Authentication-Plugin[Testing Authentication Plugin]
