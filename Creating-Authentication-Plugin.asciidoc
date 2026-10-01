@@ -1,8 +1,8 @@
 = Overview =
 
-The administrator of a Public Key Infrastructure (PKI) Certificate System (CS) server would like users to obtain their certificates by merely entering their user id (UID) and their Social Security Number (SSN).  This tutorial describes step-by-step how an administrator can build, install, and run an authentication plugin so that users may authenticate themselves to the Certificate Authority (CA) by merely entering their UID and SSN. 
+This page describes the process to build, install, and run link:Authentication-Plugins[Authentication Plugins].
 
-This plugin is for demonstration purposes only and it is only compatible with DCS 1.0.0 or later.
+In this example an authentication plugin will allow users to authenticate themselves to the CA by providing their user ID (i.e. UID) and Social Security Number (i.e. SSN). 
 
 = Prerequisites =
 
@@ -15,7 +15,6 @@ Before continuing with this document, the reader is advised to read the followin
 
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/Installing_CA.md[Installing CA] - instructions for installing a CA,
 * link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/cms/authentication/package-summary.html[com.netscape.cms.authentication] - out-of-the-box authentication plugin samples, and
-* link:Authentication-Plugins[Authentication Plugins] - a complete ''generic'' description of the composition of an authentication plugin.
 
 = Building Authentication Plugin =
 
