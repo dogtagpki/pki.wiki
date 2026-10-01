@@ -41,7 +41,6 @@ $ chown <pki-instance-owner>:<pki-instance-group> <pki-instance>/conf/SSNEnroll.
 ----
 
 where `<pki-instance-owner>` is the user id of the owner of the specified instance, `<pki-instance-group>` is the group id of the owner of the specified instance, and `<pki-instance>` is the complete path to the specified CA instance.
-* Dismiss the command line window on the Linux host.
 
 *NOTE:* It was recently reported that these `<pki-instance>` specific paths no longer work in newer versions of Dogtag; as root, try executing the following instead: 
 
