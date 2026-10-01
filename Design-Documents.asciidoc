@@ -21,7 +21,7 @@
 * link:REST-Services[REST Services]
 * link:Request-ExtData-Format[Request ExtData Format]
 * link:SELinux[SELinux]
-* link:Authentication-Plugins[Authentication Plugins]
+* link:Authentication-Plugin[Authentication Plugin]
 * link:GSS-API-Authentication[GSS-API Authentication]
 * link:https://frasertweedale.github.io/blog-redhat/posts/2019-07-26-dogtag-replica-ranges.html[Dogtag replica range management]
 * link:Database-Upgrade-Framework[Database Upgrade Framework]
