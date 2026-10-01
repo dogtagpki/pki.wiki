@@ -6,7 +6,8 @@ In this example an authentication plugin will allow users to authenticate themse
 
 = Prerequisites =
 
-* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca.adoc[Install CA]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca.adoc[Install] CA subsystem
+* link:Customizing-PKI-Subsystem[Customize] the CA subsystem
 
 = Creating Authentication Plugin =
 
