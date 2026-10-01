@@ -6,7 +6,7 @@ This page describes the process to build an authentication plugin.
 
 == Building for PKI 10 or later ==
 
-An example of a custom authentication plugin is available at link:https://github.com/edewata/pki/blob/master/base/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java[/usr/share/pki/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java].
+An example of a custom authentication plugin is available at link:https://github.com/edewata/pki/blob/auth/base/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java[/usr/share/pki/server/examples/java/com/example/pki/server/auth/CustomAuthPlugin.java].
 
 Before building the example, prepare a link:Customizing-PKI-Subsystem[custom CA subsystem] in `/var/lib/pki/pki-tomcat/webapps/ca`.
 
