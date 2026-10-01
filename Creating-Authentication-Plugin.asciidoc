@@ -1,8 +1,8 @@
 = Overview =
 
-This page describes the process to build, install, and run an link:Authentication-Plugins[Authentication Plugin].
+This page describes the process to build, install, and run a custom link:Authentication-Plugins[Authentication Plugin].
 
-In this example the authentication plugin will allow users to authenticate themselves to the CA by providing their user ID (i.e. UID) and Social Security Number (i.e. SSN). 
+In this example the plugin will allow users to authenticate themselves to the CA by providing their user ID (i.e. UID) and Social Security Number (i.e. SSN). 
 
 = Prerequisites =
 
