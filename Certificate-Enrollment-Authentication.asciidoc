@@ -4,5 +4,5 @@ Certificate System provides authentication options for certificate enrollment. T
 
 = See Also =
 
-* link:Authentication-Plugins[Authentication Plugins]
+* link:Authentication-Plugin[Authentication Plugin]
 * link:Creating-Authentication-Plugin[Creating Authentication Plugin]
