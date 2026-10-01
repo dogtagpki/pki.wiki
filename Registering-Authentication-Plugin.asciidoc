@@ -2,9 +2,7 @@
 
 This page describes the process to register an authentication plugin.
 
-= Registering Authentication Plugin =
-
-== Registering with pki-server ca-auth-plugin ==
+= Registering with pki-server ca-auth-plugin =
 
 ----
 $ pki-server ca-auth-plugin-add --class-name <class name> <plugin name>
@@ -14,13 +12,13 @@ See also link:PKI-Server-CA-Authentication-Plugin-CLI[PKI Server CA Authenticati
 
 **Availability:** Since PKI 11.10.2
 
-== Registering with pki-server ca-config ==
+= Registering with pki-server ca-config =
 
 ----
 $ pki-server ca-config-set auths.impl.<plugin name>.class <class name>
 ----
 
-== Registering with pkiconsole ==
+= Registering with pkiconsole =
 
 * Go to *Configuration* -> *Authentication* -> *Authentication Plug-in Registration*.
 
@@ -43,3 +41,10 @@ For example, if the `SSNAuth.class` had been placed in a directory called `<pki-
 
 image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_end_register_authentication_plugin.gif[Dogtag PKI]
 
+= Verification =
+
+The following parameters should be configured in `<instance>/conf/CS.cfg`:
+
+----
+auths.impl.<plugin name>.class=<class name>
+----
