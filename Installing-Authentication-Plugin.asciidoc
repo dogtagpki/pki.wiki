@@ -50,22 +50,10 @@ $ mkdir -p /usr/share/pki/ca/webapps/ca/WEB-INF/classes
 $ cp SSNAuth.class /usr/share/pki/ca/webapps/ca/WEB-INF/classes/SSNAuth.class
 ----
 
-= Customizing Authentication Plugin =
-
-== Launch the PKI Console ==
-
-* Invoke a command line window on the Linux host.
-* Invoke the PKI console and login.
-* Login to a PKI instance, providing the requested *Username* and *Password*.
-* A new screen entitled *Certificate System* should appear with two tabs labeled *Configuration*, and *Status*.
-* Select the *Configuration* tab.
-* Click on the *Authentication* option presented in the menu on the left-side of this panel.
-* Two tabs should appear on the right-side labeled *Authentication Instance* and *Authentication Plugin Registration*.
-
-== Register the Authentication Plugin ==
+= Registering Authentication Plugin =
 
 See link:Registering-Authentication-Plugin[Registering Authentication Plugin].
 
-== Create an Instance of the Authentication Plugin ==
+= Creating Authentication Manager =
 
 See link:Creating-Authentication-Manager[Creating Authentication Manager].
