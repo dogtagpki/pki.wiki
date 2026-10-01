@@ -1,35 +1,21 @@
 = Introduction =
 
-Authentication plugins are used to _verify a user's identity_ to a particular Public Key Infrastructure (PKI) Certificate System (CS) server instance.  This can be accomplished in numerous ways as detailed by the various out-of-the-box authentication plugin samples included in the PKI source code, or as described in detail in link:Creating-Authentication-Plugin[Creating Authentication Plugin].
+Authentication plugins are used to verify a user's identity to a particular PKI subsystem.
 
-An authentication plugin is generally the second type of plugin called during the life-cycle of a certificate request.  Although numerous different authentication plugins may exist, only one may be called during a particular certificate request.  The following diagram shows an authentication plugin's relative position within the scope of an entire PKI server instance:
+An authentication plugin is generally the second type of plugin called during the life-cycle of a certificate request.
+Although numerous different authentication plugins may exist, only one may be called during a particular certificate request.
+The following diagram shows an authentication plugin's relative position within the scope of an entire PKI server instance:
 
 image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/authentication_plugin.gif[Dogtag PKI]
 
-Additional information about authentication plugins may be found in the corresponding link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/certsrv/authentication/package-summary.html[com.netscape.certsrv.authentication] javadocs.
+See also link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/certsrv/authentication/package-summary.html[com.netscape.certsrv.authentication].
 
 = Built-in Authentication Plugins =
 
-See link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/cms/authentication/package-summary.html[com.netscape.cms.authentication].
+PKI server provides several built-in authentication plugins:
 
-= Writing Authentication Plugin =
+* link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/cms/authentication/package-summary.html[com.netscape.cms.authentication]
 
-See link:Writing-Authentication-Plugin[Writing Authentication Plugin].
+= Creating Authentication Plugin =
 
-= Customizing Authentication Plugin =
-
-After creating, building, and installing a custom authentication plugin and all of its supplementary items, follow these steps to customize the effort:
-
-== Registering Authentication Plugin ==
-
-Utilize the PKI console to register the implementation of this custom authentication plugin.
-
-== Creating Instance of the Authentication Plugin ==
-
-Utilize the PKI console to create an instance of this custom authentication plugin.
-
-== Customizing End-Entity Enrollment Forms for Authentication Plugin ==
-
-If the authentication plugin requires interaction with the profiles framework:
-
-* Utilize a command-line editor to record the necessary profile information in each appropriate `<instance>/profiles/<subsystem>` directory, as well as recording the necessary configuration information in each appropriate `<instance>/conf/CS.cfg` file to create and display a profile for use from the end-entity enrollment form.
+To create a custom authentication plugin, see link:Creating-Authentication-Plugin[Creating Authentication Plugin].
