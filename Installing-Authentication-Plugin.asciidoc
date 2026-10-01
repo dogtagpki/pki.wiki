@@ -69,7 +69,3 @@ See link:Registering-Authentication-Plugin[Registering Authentication Plugin].
 == Create an Instance of the Authentication Plugin ==
 
 See link:Creating-Authentication-Manager[Creating Authentication Manager].
-
-== Creating Certificate Profile ==
-
-See link:Creating-Certificate-Profile[Creating Certificate Profile].
