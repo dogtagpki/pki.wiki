@@ -13,7 +13,7 @@ To build the plugin example:
 ----
 $ cd /usr/share/pki/server/examples/java
 $ javac \
-    -cp "/usr/share/pki/lib/*:/usr/share/pki/server/common/lib/*:/usr/share/pki/server/webapps/pki/WEB-INF/lib/*" \
+    -cp "/usr/share/pki/server/common/lib/*:/usr/share/pki/server/webapps/pki/WEB-INF/lib/*" \
     -d /var/lib/pki/pki-tomcat/webapps/ca/WEB-INF/classes \
     com/example/pki/server/auth/CustomAuthPlugin.java
 ----
