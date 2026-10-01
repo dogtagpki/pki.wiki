@@ -1,0 +1,23 @@
+= Overview =
+
+An authentication plugin is used to verify a user's identity to a particular PKI subsystem.
+
+An authentication plugin is generally the second type of plugin called during the life-cycle of a certificate request.
+Although numerous different authentication plugins may exist, only one may be called during a particular certificate request.
+The following diagram shows an authentication plugin's relative position within the scope of an entire PKI server instance:
+
+image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/authentication_plugin.gif[Dogtag PKI]
+
+= Built-in Authentication Plugins =
+
+PKI server provides several built-in authentication plugins:
+
+* link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/cms/authentication/package-summary.html[com.netscape.cms.authentication]
+
+= Creating Authentication Plugin =
+
+To create a custom authentication plugin, see link:Creating-Authentication-Plugin[Creating Authentication Plugin].
+
+= See Also =
+
+* link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/certsrv/authentication/package-summary.html[com.netscape.certsrv.authentication]
