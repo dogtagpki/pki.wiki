@@ -6,15 +6,7 @@ In this example an authentication plugin will allow users to authenticate themse
 
 = Prerequisites =
 
-For the illustrative purposes of this tutorial, it will be necessary for the user to setup a basic test CA which can be thrown away at the completion of this tutorial.
-
-This tutorial assumes that the user is at least somewhat familiar with the administrative and operational tasks required to run a basic CA within a PKI CS.  The user should know what an "instance" is, and should be able to install
-and configure a CA, and obtain an administration certificate for at least one instance of this CA.  Additionally, the user should be familiar with basic command line tools for copying, editing, and removing files and how they work on their chosen operating system.
-
-Before continuing with this document, the reader is advised to read the following information:
-
-* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca.adoc[Installing CA] - instructions for installing a CA
-* link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/cms/authentication/package-summary.html[com.netscape.cms.authentication] - out-of-the-box authentication plugin samples
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca.adoc[Install CA]
 
 = Building Authentication Plugin =
 
