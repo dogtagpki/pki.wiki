@@ -16,6 +16,11 @@ See link:Building-Authentication-Plugin[Building Authentication Plugin].
 
 See link:Installing-Authentication-Plugin[Installing Authentication Plugin].
 
+
+= Creating Certificate Profile =
+
+See link:Creating-Certificate-Profile[Creating Certificate Profile].
+
 = Testing Authentication Plugin =
 
 See link:Testing-Authentication-Plugin[Testing Authentication Plugin].
