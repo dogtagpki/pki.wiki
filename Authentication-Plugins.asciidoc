@@ -8,6 +8,10 @@ image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/authenticatio
 
 Additional information about authentication plugins may be found in the corresponding link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/certsrv/authentication/package-summary.html[com.netscape.certsrv.authentication] javadocs.
 
+= Built-in Authentication Plugins =
+
+See link:https://www.dogtagpki.org/pki/javadocs/dogtag_9/pki-common/index.html?com/netscape/cms/authentication/package-summary.html[com.netscape.cms.authentication].
+
 = Writing Authentication Plugin =
 
 See link:Writing-Authentication-Plugin[Writing Authentication Plugin].
