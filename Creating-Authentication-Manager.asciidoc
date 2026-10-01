@@ -23,7 +23,7 @@ $ pki-server ca-config-set auths.instance.<manager name>.<param> <value>
 
 == Creating with pkiconsole ==
 
-* Select the *Authentication Instance* tab:
+* Go to *Configuration* -> *Authentication* -> *Authentication Instance*.
 
 image::https://raw.githubusercontent.com/wiki/dogtagpki/pki/images/PKI_console_begin_authentication_plugin_instance.gif[Dogtag PKI]
 
