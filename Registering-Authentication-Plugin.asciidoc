@@ -18,7 +18,7 @@ See also link:PKI-Server-CA-Authentication-Plugin-CLI[PKI Server CA Authenticati
 $ pki-server ca-config-set auths.impl.<plugin name>.class <class name>
 ----
 
-= Registering with pkiconsole =
+= Registering with pkiconsole (Deprecated) =
 
 * Go to *Configuration* -> *Authentication* -> *Authentication Plug-in Registration*.
 
