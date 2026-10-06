@@ -1,5 +1,7 @@
 = Overview =
 
+The `pki-server ca-auth-manager-*` commands provide a way to manage authentication managers in CA.
+
 NOTE: This feature is still under development.
 
 = Listing Authentication Managers =
