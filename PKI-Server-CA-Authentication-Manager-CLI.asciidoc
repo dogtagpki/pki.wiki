@@ -84,7 +84,7 @@ To create `SharedToken` authentication manager:
 
 ----
 $ pki-server ca-auth-manager-add \
-    -t SharedToken \
+    --plugin SharedToken \
     -h pki1.example.com \
     -p 3389 \
     --dnPattern "UID=\$attr.uid" \
@@ -102,7 +102,7 @@ To create `UidPwdDirAuth` authentication manager:
 
 ----
 $ pki-server ca-auth-manager-add \
-    -t UidPwdDirAuth \
+    --plugin UidPwdDirAuth \
     -h pki1.example.com \
     -p 3389 \
     --dnPattern "UID=\$attr.uid" \
