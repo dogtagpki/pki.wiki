@@ -19,7 +19,7 @@ $ pki-server ca-config-set auths.instance.<manager name>.pluginName <plugin name
 $ pki-server ca-config-set auths.instance.<manager name>.<param> <value>
 ----
 
-= Creating with pkiconsole =
+= Creating with pkiconsole (Deprecated) =
 
 * Go to *Configuration* -> *Authentication* -> *Authentication Instance*.
 
