@@ -5,7 +5,7 @@ This page describes the process to create an authentication manager instance usi
 = Creating with pki-server ca-auth-manager (Under Development) =
 
 ----
-$ pki-server ca-auth-manager-add --class-name <class name> <plugin name>
+$ pki-server ca-auth-manager-add --plugin <plugin name> <manager name>
 ----
 
 See also link:PKI-Server-CA-Authentication-Manager-CLI[PKI Server CA Authentication Plugin CLI].
