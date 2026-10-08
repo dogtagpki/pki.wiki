@@ -24,7 +24,7 @@ As the user who will be using the user account, prepare an NSS database:
 $ pki client-init
 ----
 
-Then generate and submit a certificate request:
+Then generate a certificate request and submit it to the CA:
 
 * link:Generating-Certificate-Request[Generating Certificate Request]
 * link:Submitting-Certificate-Request[Submitting Certificate Request]
