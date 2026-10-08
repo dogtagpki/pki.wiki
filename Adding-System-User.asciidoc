@@ -24,7 +24,10 @@ As the user who will be using the user account, prepare an NSS database:
 $ pki client-init
 ----
 
-Then generate and submit a certificate request.
+Then generate and submit a certificate request:
+
+* link:Generating-Certificate-Request[Generating Certificate Request]
+* link:Submitting-Certificate-Request[Submitting Certificate Request]
 
 == PKCS #10 Request ==
 
@@ -41,8 +44,6 @@ Submitted certificate request
   Operation Result: success
 ----
 
-See link:Generating-Certificate-Request[Generating Certificate Request].
-
 == CRMF Request ==
 
 If key archival is needed, first obtain KRA transport certificate (see link:Getting-KRA-Transport-Certificate[Getting KRA Transport Certificate]).
@@ -51,95 +52,6 @@ Then generate and submit a CRMF request with the following command:
 
 ----
 $ pki client-cert-request uid=testuser --profile caDualCert --type crmf --transport transport.pem
------------------------------
-Submitted certificate request
------------------------------
-  Request ID: 28
-  Type: enrollment
-  Request Status: pending
-  Operation Result: success
-----
-
-== Manual Steps ==
-
-link:Generating-Certificate-Request[Generate] a CSR:
-
-----
-$ PKCS10Client -d ~/.dogtag/nssdb -a rsa -l 1024 -o testuser.csr -n "uid=testuser"
-PKCS10Client: Debug: got token.
-PKCS10Client: Debug: thread token set.
-PKCS10Client: token Internal Key Storage Token logged in...
-PKCS10Client: key pair generated.
-PKCS10Client: pair.getPublic() called.
-PKCS10Client: CertificationRequestInfo() created.
-PKCS10Client: CertificationRequest created.
-PKCS10Client: calling Utils.b64encode.
-PKCS10Client: b64encode completes.
------BEGIN NEW CERTIFICATE REQUEST-----
-MIIBfTCB5wIBADAaMRgwFgYKCZImiZPyLGQBARMIdGVzdHVzZXIwgZ8wDQYJKoZI
-hvcNAQEBBQADgY0AMIGJAoGBAPEcxFJBu2lNmIS+MNaZKO43h0dIhKZWZ8wEomQc
-tc9guIUGM5eFU+psj6n0XQCPMIVRe7mrzYHF8mlwAp416P5/97g9U6JOKkTXc5ia
-HVE1JRhykHiQ17Lp7Y6xXxfe6xKAXDoLOPJ4fNdadtbVeIGjudWktjgwh5CQBXsA
-GFP5AgMBAAGgJDAiBggrBgEFBQcHFzEWBBTmaclfLv+kkK5z5kTMP54dlnecUDAN
-BgkqhkiG9w0BAQQFAAOBgQAXrm979HwcG63Z64u+aybYrfOgyWxQ4kTtCA+NKYge
-HC6Z/mlb10J/wggOzrHUbE4IFyjbBo2k1FKe8zYcXIB6Ok5Z0TXueR1zKcb8hE35
-o9dkH2sGJsSqMLN8NRyY5QeqOKmtaX8pm1aPhJ0wkvOYou52YqJdq6LF9KXmBGOH
-hA==
-
------END NEW CERTIFICATE REQUEST-----
-PKCS10Client: done. Request written to file: testuser.csr
-----
-
-Download the request template into a file:
-
-----
-$ pki ca-cert-request-profile-show caUserCert --output testuser.xml
-----
-
-Copy the CSR and subject DN into the file:
-
-----
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<CertEnrollmentRequest>
-    ...
-    <Input id="i1">
-        <Attribute name="cert_request_type">
-            <Value>pkcs10</Value>
-            ...
-        </Attribute>
-        <Attribute name="cert_request">
-            <Value>
------BEGIN NEW CERTIFICATE REQUEST-----
-MIIBfTCB5wIBADAaMRgwFgYKCZImiZPyLGQBARMIdGVzdHVzZXIwgZ8wDQYJKoZI
-hvcNAQEBBQADgY0AMIGJAoGBAPEcxFJBu2lNmIS+MNaZKO43h0dIhKZWZ8wEomQc
-tc9guIUGM5eFU+psj6n0XQCPMIVRe7mrzYHF8mlwAp416P5/97g9U6JOKkTXc5ia
-HVE1JRhykHiQ17Lp7Y6xXxfe6xKAXDoLOPJ4fNdadtbVeIGjudWktjgwh5CQBXsA
-GFP5AgMBAAGgJDAiBggrBgEFBQcHFzEWBBTmaclfLv+kkK5z5kTMP54dlnecUDAN
-BgkqhkiG9w0BAQQFAAOBgQAXrm979HwcG63Z64u+aybYrfOgyWxQ4kTtCA+NKYge
-HC6Z/mlb10J/wggOzrHUbE4IFyjbBo2k1FKe8zYcXIB6Ok5Z0TXueR1zKcb8hE35
-o9dkH2sGJsSqMLN8NRyY5QeqOKmtaX8pm1aPhJ0wkvOYou52YqJdq6LF9KXmBGOH
-hA==
-
------END NEW CERTIFICATE REQUEST-----
-            </Value>
-            ...
-        </Attribute>
-    </Input>
-    <Input id="i2">
-        ...
-        <Attribute name="sn_uid">
-            <Value>testuser</Value>
-            ...
-        </Attribute>
-    </Input>
-    ...
-</CertEnrollmentRequest>
-----
-
-Submit the request with the following command:
-
-----
-$ pki ca-cert-request-submit testuser.xml
 -----------------------------
 Submitted certificate request
 -----------------------------
