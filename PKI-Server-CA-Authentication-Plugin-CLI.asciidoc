@@ -9,54 +9,54 @@ NOTE: This feature is still under development.
 ----
 $ pki-server ca-auth-plugin-find
   Plugin ID: FlatFileAuth
-  Class Name: com.netscape.cms.authentication.FlatFileAuth
+  Class: com.netscape.cms.authentication.FlatFileAuth
 
   Plugin ID: CMCUserSignedAuth
-  Class Name: com.netscape.cms.authentication.CMCUserSignedAuth
+  Class: com.netscape.cms.authentication.CMCUserSignedAuth
 
   Plugin ID: UidPwdGroupDirAuth
-  Class Name: com.netscape.cms.authentication.UidPwdGroupDirAuthentication
+  Class: com.netscape.cms.authentication.UidPwdGroupDirAuthentication
 
   Plugin ID: UserPwdDirAuth
-  Class Name: com.netscape.cms.authentication.UserPwdDirAuthentication
+  Class: com.netscape.cms.authentication.UserPwdDirAuthentication
 
   Plugin ID: SharedToken
-  Class Name: com.netscape.cms.authentication.SharedSecret
+  Class: com.netscape.cms.authentication.SharedSecret
 
   Plugin ID: SessionAuthentication
-  Class Name: com.netscape.cms.authentication.SessionAuthentication
+  Class: com.netscape.cms.authentication.SessionAuthentication
 
   Plugin ID: UidPwdPinDirAuth
-  Class Name: com.netscape.cms.authentication.UidPwdPinDirAuthentication
+  Class: com.netscape.cms.authentication.UidPwdPinDirAuthentication
 
   Plugin ID: AgentCertAuth
-  Class Name: com.netscape.cms.authentication.AgentCertAuthentication
+  Class: com.netscape.cms.authentication.AgentCertAuthentication
 
   Plugin ID: TokenAuth
-  Class Name: com.netscape.cms.authentication.TokenAuthentication
+  Class: com.netscape.cms.authentication.TokenAuthentication
 
   Plugin ID: UidPwdDirAuth
-  Class Name: com.netscape.cms.authentication.UidPwdDirAuthentication
+  Class: com.netscape.cms.authentication.UidPwdDirAuthentication
 
   Plugin ID: SSLclientCertAuth
-  Class Name: com.netscape.cms.authentication.SSLclientCertAuthentication
+  Class: com.netscape.cms.authentication.SSLclientCertAuthentication
 
   Plugin ID: CMCAuth
-  Class Name: com.netscape.cms.authentication.CMCAuth
+  Class: com.netscape.cms.authentication.CMCAuth
 ----
 
 = Adding Authentication Plugin =
 
 ----
 $ pki-server ca-auth-plugin-add \
-    --class-name com.example.pki.auth.CustomAuth \
-    CustomAuth
+    --class com.example.pki.server.auth.CustomAuthPlugin \
+    CustomAuthPlugin
 ----
 
 = Removing Authentication Plugin =
 
 ----
-$ pki-server ca-auth-plugin-del CustomAuth
+$ pki-server ca-auth-plugin-del CustomAuthPlugin
 ----
 
 = See Also =
