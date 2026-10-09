@@ -1,6 +1,6 @@
 = Overview =
 
-PKI provides CLI to manage user certificates. All user certificate commands must be executed as the subsystem administrator.
+The `pki <subsystem>-user-*` commands provide a way to manage user certificates. All commands must be executed as the subsystem administrator.
 
 = Commands =
 
@@ -13,17 +13,18 @@ $ pki <admin authentication> <subsystem>-user-find-cert <user ID>
 For example:
 
 ----
-$ pki -n caadmin ca-user-cert-find caadmin
+$ pki -n caadmin ca-user-cert-find testuser
 -----------------
 1 entries matched
 -----------------
-  Cert ID: 2;6;CN=CA Signing Certificate,O=EXAMPLE;CN=PKI Administrator,E=caadmin@example.com,O=EXAMPLE
+  Cert ID: 2;8;CN=CA Signing Certificate,O=EXAMPLE;CN=PKI Administrator,E=caadmin@example.com,O=EXAMPLE
   Version: 2
-  Serial Number: 0x6
+  Serial Number: 0x8
   Issuer: CN=CA Signing Certificate,O=EXAMPLE
-  Subject: CN=PKI Administrator,E=caadmin@example.com,O=EXAMPLE
+  Subject: UID=testuser,E=testuser@example.com,O=EXAMPLE
 ----------------------------
 Number of entries returned 1
+----------------------------
 ----
 
 == Viewing a user certificate ==
@@ -35,15 +36,15 @@ $ pki <admin authentication> <subsystem>-user-cert-show <user ID> <certificate I
 For example:
 
 ----
-$ pki -n caadmin ca-user-cert-show caadmin "2;6;CN=CA Signing Certificate,O=EXAMPLE;CN=PKI Administrator,E=caadmin@example.com,O=EXAMPLE"
-----------------------------------------------------------------------------------------------------------
-Certificate "2;6;CN=CA Signing Certificate,O=EXAMPLE;CN=PKI Administrator,E=caadmin@example.com,O=EXAMPLE"
-----------------------------------------------------------------------------------------------------------
-  Cert ID: 2;6;CN=CA Signing Certificate,O=EXAMPLE;CN=PKI Administrator,E=caadmin@example.com,O=EXAMPLE
+$ pki -n caadmin ca-user-cert-show caadmin "2;8;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE"
+---------------------------------------------------------------------------------------------------
+Certificate "2;8;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE"
+---------------------------------------------------------------------------------------------------
+  Cert ID: 2;8;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE
   Version: 2
-  Serial Number: 0x6
+  Serial Number: 0x8
   Issuer: CN=CA Signing Certificate,O=EXAMPLE
-  Subject: CN=PKI Administrator,E=caadmin@example.com,O=EXAMPLE
+  Subject: UID=testuser,E=testuser@example.com,O=EXAMPLE
 ----
 
 == Exporting user certificate ==
@@ -58,7 +59,7 @@ $ pki <admin authentication> <subsystem>-user-cert-show <user ID> <certificate I
 $ pki <admin authentication> <subsystem>-user-cert-add <user ID> --input <filename>
 ----
 
-For example, prepare a certificate file (e.g. caadmin.crt):
+For example, prepare a certificate file (e.g. testuser.crt):
 
 ----
 -----BEGIN CERTIFICATE-----
@@ -84,15 +85,15 @@ A8YlxDzydJhZY92zl6IlBV5oIMvhrVgCDuf/XVEUJ/YE1YZYy0BEnPnZtk/1t3rs
 Then execute the following command:
 
 ----
-$ pki -n caadmin ca-user-cert-add caadmin --input caadmin.crt
-------------------------------------------------------------------------
-Added certificate "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=caadmin"
-------------------------------------------------------------------------
-  Cert ID: 2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=caadmin
+$ pki -n caadmin ca-user-cert-add testuser --input testuser.crt
+----------------------------------------------------------------------------------------------------------
+Added certificate "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE"
+----------------------------------------------------------------------------------------------------------
+  Cert ID: 2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE
   Version: 2
   Serial Number: 0xb
   Issuer: CN=CA Signing Certificate,O=EXAMPLE
-  Subject: UID=caadmin
+  Subject: UID=testuser,E=testuser@example.com,O=EXAMPLE
 ----
 
 == Adding user certificate from certificate repository ==
@@ -104,7 +105,7 @@ $ pki <admin authentication> <subsystem>-user-cert-add <user ID> --serial <seria
 For example:
 
 ----
-$ pki -n caadmin ca-user-cert-add caadmin --serial 0x7
+$ pki -n caadmin ca-user-cert-add testuser --serial 0xb
 ----
 
 == Deleting a user certificate ==
@@ -116,10 +117,10 @@ $ pki <admin authentication> <subsystem>-user-cert-del <user ID> <cert ID>
 For example:
 
 ----
-$ pki -n caadmin ca-user-cert-del caadmin "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=caadmin"
---------------------------------------------------------------------------
-Deleted certificate "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=caadmin"
---------------------------------------------------------------------------
+$ pki -n caadmin ca-user-cert-del caadmin "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE"
+------------------------------------------------------------------------------------------------------------
+Deleted certificate "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE"
+------------------------------------------------------------------------------------------------------------
 ----
 
 = See Also =
