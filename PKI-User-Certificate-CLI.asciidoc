@@ -4,6 +4,8 @@ The `pki <subsystem>-user-*` commands provide a way to manage user certificates.
 
 = Listing User Certificates =
 
+To list the certificates assigned to a user:
+
 ----
 $ pki <admin authentication> <subsystem>-user-find-cert <user ID>
 ----
@@ -27,6 +29,8 @@ Number of entries returned 1
 
 = Displaying User Certificate =
 
+To display a certificate assigned to a user:
+
 ----
 $ pki <admin authentication> <subsystem>-user-cert-show <user ID> <certificate ID>
 ----
@@ -47,6 +51,8 @@ Certificate "2;8;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@exa
 
 = Exporting User Certificate =
 
+To export a certificate assigned to a user:
+
 ----
 $ pki <admin authentication> <subsystem>-user-cert-show <user ID> <certificate ID> --output <filename>
 ----
@@ -54,6 +60,8 @@ $ pki <admin authentication> <subsystem>-user-cert-show <user ID> <certificate I
 = Importing User Certificate =
 
 == Importing from file ==
+
+To import and assign a certificate to a user from a file:
 
 ----
 $ pki <admin authentication> <subsystem>-user-cert-add <user ID> --input <filename>
@@ -98,6 +106,8 @@ Added certificate "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testu
 
 == Importing from certificate repository ==
 
+To import and assign a certificate to a user from the certificate repository:
+
 ----
 $ pki <admin authentication> <subsystem>-user-cert-add <user ID> --serial <serial number>
 ----
@@ -109,6 +119,8 @@ $ pki -n caadmin ca-user-cert-add testuser --serial 0xb
 ----
 
 = Deleting User Certificate =
+
+To delete and unassign a certificate from a user:
 
 ----
 $ pki <admin authentication> <subsystem>-user-cert-del <user ID> <cert ID>
