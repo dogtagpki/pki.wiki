@@ -117,7 +117,7 @@ $ pki <admin authentication> <subsystem>-user-cert-del <user ID> <cert ID>
 For example:
 
 ----
-$ pki -n caadmin ca-user-cert-del caadmin "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE"
+$ pki -n caadmin ca-user-cert-del testuser "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE"
 ------------------------------------------------------------------------------------------------------------
 Deleted certificate "2;11;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser,E=testuser@example.com,O=EXAMPLE"
 ------------------------------------------------------------------------------------------------------------
