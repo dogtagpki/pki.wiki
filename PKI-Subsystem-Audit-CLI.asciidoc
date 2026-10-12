@@ -1,6 +1,6 @@
 = Overview =
 
-The `pki <subsystem>-audit` commands provide an interface the administrator to manage audit configuration remotely.
+The `pki <subsystem>-audit` commands provide an interface to manage audit configuration and to access audit logs remotely.
 
 = Displaying Audit Configuration =
 
@@ -100,6 +100,42 @@ Modified audit configuration
 ----
 
 Optionally, the updated configuration can be stored into a file using the `--output` parameter.
+
+= Listing Audit Log Files =
+
+To list all available audit log files:
+
+----
+$ pki -n auditor ca-audit-file-find
+-----------------
+3 entries matched
+-----------------
+  File name: ca_audit.20170331225716
+  Size: 2883
+
+  File name: ca_audit.20170401001030
+  Size: 189
+
+  File name: ca_audit
+  Size: 6705
+----------------------------
+Number of entries returned 3
+----------------------------
+----
+
+= Retrieving Audit Log File =
+
+To retrieve an audit log file and store it locally:
+
+----
+$ pki -n auditor ca-audit-file-retrieve <filename>
+----
+
+To retrieve an audit log file and store it in a different file:
+
+----
+$ pki -n auditor ca-audit-file-retrieve <filename> --output <new filename>
+----
 
 = See Also =
 
