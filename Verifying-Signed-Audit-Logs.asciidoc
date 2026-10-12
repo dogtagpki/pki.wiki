@@ -2,7 +2,7 @@
 
 Signed audit logs can be verified using the following procedure.
 
-= Client-Side Verification =
+= Verifying Audit Logs Remotely =
 
 Audit log files can be verified by the auditors after downloading the files to the client.
 
@@ -86,7 +86,7 @@ Valid signatures: 9
 Invalid signatures: 1
 ----
 
-= Server-Side Verification =
+= Verifying Audit Logs Locally =
 
 Audit log files can be verified by the admin directly on the server-side without downloading the files with the following command:
 
