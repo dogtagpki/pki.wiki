@@ -1,6 +1,6 @@
 = Overview =
 
-The `pki <subsystem>-audit-*` commands provide a way to manage audit configuration.
+The `pki <subsystem>-audit` commands provide an interface the administrator to manage audit configuration remotely.
 
 = Displaying Audit Configuration =
 
