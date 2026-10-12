@@ -16,8 +16,8 @@ Commands:
 
 = Commands =
 
-* link:PKI-Audit-CLI[PKI Audit CLI]
+* link:PKI-Subsystem-Audit-CLI[PKI OCSP Audit CLI]
 * link:PKI-OCSP-Certificate-CLI[PKI OCSP Certificate CLI]
-* link:PKI-Group-CLI[PKI Group CLI]
-* link:PKI-Selftest-CLI[PKI Selftest CLI]
-* link:PKI-User-CLI[PKI User CLI]
+* link:PKI-Group-CLI[PKI OCSP Group CLI]
+* link:PKI-Selftest-CLI[PKI OCSP Selftest CLI]
+* link:PKI-User-CLI[PKI OCSP User CLI]
