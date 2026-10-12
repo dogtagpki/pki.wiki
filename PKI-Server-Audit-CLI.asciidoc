@@ -154,4 +154,4 @@ $ pki-server ca-audit-file-verify
 * link:PKI-Server-OCSP-CLI[PKI Server OCSP CLI]
 * link:PKI-Server-TKS-CLI[PKI Server TKS CLI]
 * link:PKI-Server-TPS-CLI[PKI Server TPS CLI]
-* link:PKI-Audit-CLI[PKI Audit CLI]
+* link:PKI-Subsystem-Audit-CLI[PKI Subsystem Audit CLI]
