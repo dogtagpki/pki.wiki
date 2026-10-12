@@ -60,3 +60,4 @@ $ pki -n auditor ca-audit-file-retrieve <filename> --output <new filename>
 
 * link:Verifying-Signed-Audit-Logs[Verifying Signed Audit Logs]
 * link:Audit-Review-and-Search-Design[Audit Review and Search Design]
+* link:PKI-Subsystem-Audit-CLI[PKI Subsystem Audit CLI]
