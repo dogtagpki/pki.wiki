@@ -10,10 +10,10 @@ Commands:
 
 = Commands =
 
-* link:PKI-Audit-CLI[PKI Audit CLI]
+* link:PKI-Subsystem-Audit-CLI[PKI KRA Audit CLI]
 * link:PKI-KRA-Certificate-CLI[PKI KRA Certificate CLI]
-* link:PKI-Group-CLI[PKI Group CLI]
+* link:PKI-Group-CLI[PKI KRA Group CLI]
 * link:PKI-KRA-Key-CLI[PKI KRA Key CLI]
-* link:PKI-Range-CLI[PKI Range CLI]
-* link:PKI-Selftest-CLI[PKI Selftest CLI]
-* link:PKI-User-CLI[PKI User CLI]
+* link:PKI-Range-CLI[PKI KRA Range CLI]
+* link:PKI-Selftest-CLI[PKI KRA Selftest CLI]
+* link:PKI-User-CLI[PKI KRA User CLI]
