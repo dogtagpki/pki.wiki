@@ -1,6 +1,6 @@
 = Overview =
 
-The `pki-server ca-auth-manager` CLI provides an interface to manage authentication managers in CA.
+The `pki-server <subsystem>-auth-manager` CLI provides an interface to manage authentication managers.
 
 NOTE: This feature is still under development.
 
