@@ -27,12 +27,12 @@ Commands:
 
 = Common Subsystem Commands =
 
-* link:https://github.com/dogtagpki/pki/blob/master/docs/user/tools/Using-PKI-Audit-CLI.adoc[PKI Audit CLI]
-* link:PKI-Group-CLI[PKI Group CLI]
-* link:PKI-User-CLI[PKI User CLI]
-* link:PKI-Job-CLI[PKI Job CLI]
-* link:PKI-Range-CLI[PKI Range CLI]
-* link:PKI-Selftest-CLI[PKI Selftest CLI]
+* link:PKI-Subsystem-Audit-CLI[PKI CA Audit CLI]
+* link:PKI-Group-CLI[PKI CA Group CLI]
+* link:PKI-User-CLI[PKI CA User CLI]
+* link:PKI-Job-CLI[PKI CA Job CLI]
+* link:PKI-Range-CLI[PKI CA Range CLI]
+* link:PKI-Selftest-CLI[PKI CA Selftest CLI]
 
 = See Also =
 
