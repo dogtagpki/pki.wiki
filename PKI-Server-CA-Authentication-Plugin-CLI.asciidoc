@@ -1,6 +1,6 @@
 = Overview =
 
-The `pki-server ca-auth-plugin` CLI provides an interface to manage authentication plugins in CA.
+The `pki-server <subsystem>-auth-plugin` CLI provides an interface to manage authentication plugins.
 
 NOTE: This feature is still under development.
 
