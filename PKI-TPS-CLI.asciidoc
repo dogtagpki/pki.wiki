@@ -25,10 +25,10 @@ Type `pki <command> --help` to see the command usage.
 
 = Commands =
 
-* link:https://github.com/dogtagpki/pki/blob/master/docs/user/tools/Using-PKI-Audit-CLI.adoc[PKI Audit CLI]
-* link:PKI-Group-CLI[PKI Group CLI]
-* link:PKI-Selftest-CLI[PKI Selftest CLI]
-* link:PKI-User-CLI[PKI User CLI]
+* link:PKI-Subsystem-Audit-CLI[PKI TPS Audit CLI]
+* link:PKI-Group-CLI[PKI TPS Group CLI]
+* link:PKI-Selftest-CLI[PKI TPS Selftest CLI]
+* link:PKI-User-CLI[PKI TPS User CLI]
 * link:PKI-TPS-Activity-CLI[PKI TPS Activity CLI]
 * link:PKI-TPS-Authenticator-CLI[PKI TPS Authenticator CLI]
 * link:PKI-TPS-Certificate-CLI[PKI TPS Certificate CLI]
