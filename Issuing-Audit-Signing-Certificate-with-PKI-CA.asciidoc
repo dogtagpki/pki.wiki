@@ -1,21 +1,45 @@
-= Issuing Certificate =
+= Overview =
 
-Submit the certificate request with the following command:
+This page describes the process to issue an audit signing certificate which consists of submitting a certificate request, approve the request, and exporting the issued certificate.
 
-----
-$ pki ca-cert-request-submit --profile caAuditSigningCert --csr-file audit_signing.csr
-----
+= Issuing Certificate with pki ca-cert-issue =
 
-Approve the request with the following command:
+To submit the certificate request, approve it, and export the issued certificate execute the following command:
 
 ----
-$ pki -n caadmin ca-cert-request-review <request ID> --action approve
+$ pki \
+    -n caadmin \
+    ca-cert-issue \
+    --profile caAuditSigningCert \
+    --csr-file audit_signing.csr \
+    --output-file ca_audit_signing.crt
 ----
 
-Retrieve the certificate with the following commands:
+= Issuing Certificate Manually =
+
+To submit the certificate request execute the following command:
 
 ----
-$ pki ca-cert-show <certificate ID> --output audit_signing.crt
+$ pki ca-cert-request-submit \
+    --profile caAuditSigningCert \
+    --csr-file audit_signing.csr
+----
+
+To approve the request execute the following command:
+
+----
+$ pki \
+    -n caadmin \
+    ca-cert-request-approve \
+    <request ID>
+----
+
+To export the issued certificate execute the following commands:
+
+----
+$ pki ca-cert-export \
+    --output-file audit_signing.crt \
+    <certificate ID>
 ----
 
 = See Also =
