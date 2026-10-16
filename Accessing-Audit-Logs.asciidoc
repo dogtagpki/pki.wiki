@@ -58,8 +58,17 @@ To retrieve an audit log file and store it in a different file:
 $ pki -n auditor ca-audit-file-retrieve <filename> --output <new filename>
 ----
 
+= Searching for Audit Events =
+
+Searching for particular events can be done using `grep`, for example:
+
+----
+$ grep "\[AuditEvent=ACCESS_SESSION_ESTABLISH\]" <audit log files>
+----
+
 = See Also =
 
 * link:Verifying-Signed-Audit-Logs[Verifying Signed Audit Logs]
 * link:Audit-Review-and-Search-Design[Audit Review and Search Design]
+* link:PKI-Audit-CLI[PKI Audit CLI]
 * link:PKI-Subsystem-Audit-CLI[PKI Subsystem Audit CLI]
