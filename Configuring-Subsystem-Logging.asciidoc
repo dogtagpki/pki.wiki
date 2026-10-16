@@ -23,7 +23,7 @@ See link:https://www.dogtagpki.org/wiki/PKI_Server_Transaction_Log[PKI Server Tr
 
 == Subsystem Audit ==
 
-See link:Configuring-Signed-Audit[Configuring Signed Audit].
+See link:Audit[Audit].
 
 == Subsystem Debug Log ==
 
