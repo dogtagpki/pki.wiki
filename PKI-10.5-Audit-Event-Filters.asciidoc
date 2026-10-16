@@ -274,6 +274,6 @@ See link:PKI-10.5-Configuration-Upgrade[PKI 10.5 Configuration Upgrade].
 
 = See Also =
 
-* link:Signed-Audit-Event-Filters[Signed Audit Event Filters]
+* link:Audit-Event-Filters[Audit Event Filters]
 * link:https://github.com/dogtagpki/pki/issues/2809[PKI Ticket #2809 - Audit event filter]
 * link:https://bugzilla.mozilla.org/show_bug.cgi?id=1376300[Mozilla Bug #1376300 - Missing getter methods in JDAPFilter classes]
