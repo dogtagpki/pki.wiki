@@ -51,5 +51,5 @@ See also link:https://www.dogtagpki.org/wiki/PKI_Server_Audit_Events_Design[PKI 
 
 = See Also =
 
-* link:Configuring-Signed-Audit[Configuring Signed Audit]
+* link:Configuring-Audit[Configuring Audit]
 * link:Signed-Audit-Event-Filters[Signed Audit Event Filters]
