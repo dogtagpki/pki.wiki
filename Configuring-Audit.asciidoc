@@ -88,7 +88,7 @@ LOGGING_SIGNED_AUDIT_ACCESS_SESSION_ESTABLISH_SUCCESS=\
 
 = Event Filters =
 
-If an event type is listed in `log.instance.SignedAudit.events`, all events of that type will be recorded as audit logs, which sometimes could generate too many logs. To reduce the number of logs, the events can be limited using link:Signed-Audit-Event-Filters[Signed Audit Event Filters], for example:
+If an event type is listed in `log.instance.SignedAudit.events`, all events of that type will be recorded as audit logs, which sometimes could generate too many logs. To reduce the number of logs, the events can be limited using link:Audit-Event-Filters[Audit Event Filters], for example:
 
 ----
 log.instance.SignedAudit.filters.ACCESS_SESSION_ESTABLISH=(Outcome=Failure)
