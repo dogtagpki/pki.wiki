@@ -32,6 +32,8 @@ $ pki -n auditor ca-audit-file-retrieve <filename>
 
 This is documented in link:PKI-Audit-CLI[PKI Audit CLI].
 
+**Availability:** Since PKI 10.4.
+
 = Searching for Audit Log Events =
 
 Searching for particular events can be done using `grep`, for example:
