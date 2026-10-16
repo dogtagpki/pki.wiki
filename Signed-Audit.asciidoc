@@ -1,6 +1,6 @@
 = Overview =
 
-If log signing is enabled, the server will periodically generate log entries containing the signature. For example:
+If log signing is enabled, the server will periodically generate log entries containing the signature which can be used to validate previous log entries. For example:
 
 ----
 <log entry 1>
