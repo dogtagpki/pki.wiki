@@ -71,7 +71,7 @@ The events to be audited can be configured with the following parameter:
 log.instance.SignedAudit.events=ACCESS_SESSION_ESTABLISH,ACCESS_SESSION_TERMINATED,...
 ----
 
-Some events are enabled by default. See link:Signed-Audit-Events[Signed Audit Events].
+Some events are enabled by default. See link:Audit-Events[Audit Events].
 
 The available events are listed in this link:https://github.com/dogtagpki/pki/blob/master/base/server/cmsbundle/src/LogMessages.properties[LogMessages.properties], for example:
 
