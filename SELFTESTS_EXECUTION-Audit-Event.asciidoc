@@ -1,5 +1,6 @@
 The `SELFTESTS_EXECUTION` audit event is generated when the subsystem is started to indicate the status of selftests execution.
 
 ----
-[AuditEvent=SELFTESTS_EXECUTION][SubjectID=$System$][Outcome=Success] self tests execution (see selftests.log for details)
+[AuditEvent=SELFTESTS_EXECUTION][SubjectID=$System$][Outcome=Success] self tests
+ execution (see selftests.log for details)
 ----
