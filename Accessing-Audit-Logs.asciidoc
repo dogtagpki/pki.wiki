@@ -1,6 +1,6 @@
 = Overview =
 
-This page describes the process to access the audit logs on PKI server.
+This page describes the process to access the audit logs on PKI server remotely as an auditor.
 
 **Availability:** Since PKI 10.4.2.
 
