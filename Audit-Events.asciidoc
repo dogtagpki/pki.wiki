@@ -12,7 +12,7 @@ Subsystem-specific audit events are described in the following pages:
 
 See also link:https://www.dogtagpki.org/wiki/PKI_Server_Audit_Events_Design[PKI Server Audit Events Design].
 
-= Selftest Events =
+= Startup Events =
 
 * link:SELFTESTS_EXECUTION-Audit-Event[SELFTESTS_EXECUTION]
 
