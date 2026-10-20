@@ -2,19 +2,96 @@
 
 This page describes the process to set up an auditor user to access the audit logs.
 
-= Setting up Auditor User =
+= Creating Auditor User =
 
-First, link:Adding-System-User[create a system user] with user certificate authentication.
-
-Then add the user into the `Auditors` group, for example:
+As the admin of the subsystem create a new system user for the auditor, for example:
 
 ----
-$ pki -n caadmin ca-group-member-add Auditors <user>
+$ pki \
+    -n caadmin \
+    ca-user-add \
+    --fullName "Auditor" \
+    --password Secret.123 \
+    auditor
 ----
 
-The auditor will be able to access the audit logs as follows:
+= Adding Auditor User to Auditors Group =
+
+Add the auditor user into the `Auditors` group, for example:
 
 ----
-$ pki -n auditor ca-audit-file-...
+$ pki \
+    -n caadmin \
+    ca-group-member-add \
+    Auditors \
+    auditor
 ----
 
+= Authenticating with Username and Password =
+
+To authenticate the auditor with username and password the admin needs to set the password of the auditor user, for example:
+
+----
+$ pki \
+    -n caadmin \
+    ca-user-mod \
+    --password Secret.123 \
+    auditor
+----
+
+Then the auditor can access the audit logs with the username and password, for example:
+
+----
+$ pki \
+    -u auditor \
+    -w Secret.123 \
+    ca-audit-file-find
+----
+
+= Authenticating with Client Certificate =
+
+To authenticate the auditor with client certificate the auditor needs to generate a certificate request, for example:
+
+----
+$ pki nss-cert-request \
+    --subject UID=auditor \
+    --csr auditor.csr
+----
+
+Then the CA agent needs to issue the certificate, for example:
+
+----
+$ pki \
+    -n caadmin \
+    ca-cert-issue \
+    --profile caUserCert \
+    --csr-file auditor.csr \
+    --subject UID=auditor \
+    --output-file auditor.crt
+----
+
+Once the certificate is issued, the admin needs to assign it to the auditor user, for example:
+
+----
+$ pki \
+    -n caadmin \
+    ca-user-cert-add \
+    --input auditor.crt \
+    auditor
+----
+
+The auditor will also need to import the certificate to the client, for example:
+
+----
+$ pki nss-cert-import \
+    --cert auditor.crt \
+    auditor
+----
+
+Then the auditor can access the audit logs with the certificate, for example:
+
+----
+$ pki \
+    -n auditor \
+    ca-audit-file-find
+----
