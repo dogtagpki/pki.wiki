@@ -44,15 +44,15 @@ Number of entries returned 3
 ----------------------------
 ----
 
-= Retrieving Audit Log File =
+= Exporting Audit Log File =
 
-To retrieve an audit log file and store it locally:
+To export an audit log file and store it locally:
 
 ----
 $ pki -n auditor ca-audit-file-retrieve <filename>
 ----
 
-To retrieve an audit log file and store it in a different file:
+To export an audit log file and store it in another file:
 
 ----
 $ pki -n auditor ca-audit-file-retrieve <filename> --output <new filename>
