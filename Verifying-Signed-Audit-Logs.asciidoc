@@ -6,10 +6,10 @@ The process can be done either locally by the administrator or remotely by the a
 
 = Verifying Audit Logs Locally =
 
-Audit log files can be verified by the administrator directly on the server-side without exporting the files with the following command:
+Audit log files can be verified by the administrator directly on the server-side without exporting the files using `pki-server <subsystem>-audit-file-verify` command, for example:
 
 ----
-$ pki-server <subsystem>-audit-file-verify
+$ pki-server ca-audit-file-verify
 
 Verification process complete.
 Valid signatures: 10
