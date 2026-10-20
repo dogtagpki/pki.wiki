@@ -4,23 +4,9 @@ This page describes the process to access the audit logs on PKI server remotely 
 
 **Availability:** Since PKI 10.4.2.
 
-= Setting up Auditor User =
+= Prerequisites =
 
-In order to access the audit logs, the administrator needs to create a user for the auditor.
-
-First, link:Adding-System-User[create a system user] with user certificate authentication.
-
-Then add the user into the `Auditors` group:
-
-----
-$ pki -n caadmin ca-group-member-add Auditors <user>
-----
-
-The auditor will be able to access the audit logs as follows:
-
-----
-$ pki -n auditor ca-audit-file-...
-----
+* link:Setting-Up-Auditor-User[Setting Up Auditor User]
 
 = Listing Audit Log Files =
 
