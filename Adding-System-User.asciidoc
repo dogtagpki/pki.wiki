@@ -2,253 +2,85 @@
 
 This document describes the process to add a new system user and issue a client certificate for authentication. The document assumes that the CA has been installed and the administrator and the user are using separate Linux accounts.
 
-= Creating User Account =
+= Creating System User =
 
-As the admin of the subsystem (e.g. CA), create a new system user (e.g. `testuser`):
+As the admin of the subsystem, create a new system user (e.g. `testuser`), for example:
 
 ----
-$ pki -n caadmin ca-user-add testuser --fullName "Test User"
+$ pki \
+    -n caadmin \
+    ca-user-add \
+    --fullName "Test User" \
+    testuser
 ----
 
 If necessary, add the user to the appropriate groups:
 
 ----
-$ pki -n caadmin ca-group-member-add "Certificate Manager Agents" testuser
+$ pki \
+    -n caadmin \
+    ca-group-member-add \
+    "Certificate Manager Agents" \
+    testuser
 ----
 
-= Requesting a Certificate =
+= Authenticating with Username and Password =
 
-As the user who will be using the user account, prepare an NSS database:
+To allow the user to authenticate with username and password set the password for the user, for example:
 
 ----
-$ pki client-init
+$ pki \
+    -n caadmin \
+    ca-user-mod \
+    --password Secret.123 \
+    testuser
 ----
 
-Then generate a certificate request and submit it to the CA:
+Then the user can access the server with the username and password, for example:
+
+----
+$ pki \
+    -u testuser \
+    -w Secret.123 \
+    <command>
+----
+
+= Authenticating with Client Certificate =
+
+To allow the user to authenticate with client certificate the user needs to generate a certificate request and submit it to the CA:
 
 * link:Generating-Certificate-Request[Generating Certificate Request]
 * link:Submitting-Certificate-Request[Submitting Certificate Request]
 
-== PKCS #10 Request ==
+The CA agent will need to approve the request and issue the certificate:
 
-If key archival is not needed, generate and submit a PKCS #10 request with the following command:
+* link:Handling-Certificate-Request[Handling Certificate Request]
 
-----
-$ pki client-cert-request uid=testuser
------------------------------
-Submitted certificate request
------------------------------
-  Request ID: 28
-  Type: enrollment
-  Request Status: pending
-  Operation Result: success
-----
-
-== CRMF Request ==
-
-If key archival is needed, first obtain KRA transport certificate (see link:Getting-KRA-Transport-Certificate[Getting KRA Transport Certificate]).
-
-Then generate and submit a CRMF request with the following command:
-
-----
-$ pki client-cert-request uid=testuser --profile caDualCert --type crmf --transport transport.pem
------------------------------
-Submitted certificate request
------------------------------
-  Request ID: 28
-  Type: enrollment
-  Request Status: pending
-  Operation Result: success
-----
-
-= Approving the Request =
-
-As a CA agent, approve the request. Then as an admin of the subsystem assign the certificate to the user.
-
-== Simplified Steps ==
-
-To approve the request:
-
-----
-$ pki -n caadmin ca-cert-request-review 28 --action approve
--------------------------------
-Approved certificate request 28
--------------------------------
-  Request ID: 28
-  Type: enrollment
-  Request Status: complete
-  Operation Result: success
-  Certificate ID: 0x1c
-----
-
-To assign the certificate to the user:
-
-----
-$ pki -n caadmin ca-user-cert-add testuser --serial 0x1c
-----
-
-== Manual Steps ==
-
-To approve the request:
-
-----
-$ pki -n caadmin ca-cert-request-review 28 --action approve
--------------------------------
-Approved certificate request 28
--------------------------------
-  Request ID: 28
-  Type: enrollment
-  Request Status: complete
-  Operation Result: success
-  Certificate ID: 0x1c
-----
-
-To download the certificate:
-
-----
-$ pki ca-cert-show 0x1c --output testuser.crt
-------------------
-Certificate "0x1c"
-------------------
-  Serial Number: 0x1c
-  Issuer: CN=CA Signing Certificate,O=EXAMPLE
-  Subject: UID=testuser
-  Status: VALID
-  Not Before: Wed Nov 13 19:47:31 EST 2013
-  Not After: Mon May 12 20:47:31 EDT 2014
-----
-
-To assign the certificate to the user:
+Then the admin will need to assign the certificate to the user account, for example:
 
 ----
 $ pki -n caadmin ca-user-cert-add testuser --input testuser.crt
--------------------------------------------------------------------------
-Added certificate "2;28;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser"
--------------------------------------------------------------------------
-  Cert ID: 2;28;CN=CA Signing Certificate,O=EXAMPLE;UID=testuser
-  Version: 2
-  Serial Number: 0x1c
-  Issuer: CN=CA Signing Certificate,O=EXAMPLE
-  Subject: UID=testuser
 ----
 
-= Retrieving the Certificate =
-
-As the user, download the certificate and import it into the security database.
-
-== Simplified Steps ==
-
-To download and import the certificate into security database:
+Finally, the user needs to import the certificate into the client's NSS database:
 
 ----
-$ pki client-cert-import testuser --serial 0x1c
+$ pki nss-cert-import --cert testuser.crt testuser
 ----
 
-== Manual Steps ==
-
-To download the certificate:
+Then the user can access the server with the client certificate, for example:
 
 ----
-$ pki ca-cert-show 0x1c --output testuser.crt
-------------------
-Certificate "0x1c"
-------------------
-  Serial Number: 0x1c
-  Issuer: CN=CA Signing Certificate,O=EXAMPLE
-  Subject: UID=testuser
-  Status: VALID
-  Not Before: Wed Nov 13 19:47:31 EST 2013
-  Not After: Mon May 12 20:47:31 EDT 2014
-----
-
-To import into security database:
-
-----
-$ pki -n testuser client-cert-import --cert testuser.crt
-----
-
-= Using the Certificate =
-
-The certificate can be used by the user as follows:
-
-----
-$ pki -n testuser <command>
-----
-
-To export the user certificate into a PKCS #12 file:
-
-----
-$ pki client-cert-show testuser --pkcs12 testuser.p12 --pkcs12-password Secret.123
-----
-
-To export the CA certificate into a PEM file:
-
-----
-$ pki client-cert-show "CA Signing Certificate" --cert ca.pem
-----
-
-= Example =
-
-From user's perspective, first initialize NSS database:
-
-----
-$ pki client-init
-----
-
-Then request a certificate:
-
-----
-$ pki client-cert-request uid=testuser
------------------------------
-Submitted certificate request
------------------------------
-  Request ID: 28
-  Type: enrollment
-  Request Status: pending
-  Operation Result: success
-----
-
-Wait for approval, then retrieve the certificate:
-
-----
-$ pki client-cert-import testuser --serial 0x1c
-----
-
-From admin's perspective, first create the user account:
-
-----
-$ pki -n caadmin ca-user-add testuser --fullName "Test User"
----------------------
-Added user "testuser"
----------------------
-  User ID: testuser
-  Full name: Test User
-----
-
-Then approve the request:
-
-----
-$ pki -n caadmin ca-cert-request-review 28 --action approve
--------------------------------
-Approved certificate request 28
--------------------------------
-  Request ID: 28
-  Type: enrollment
-  Request Status: complete
-  Operation Result: success
-  Certificate ID: 0x1c
-----
-
-Finally assign the certificate to the user:
-
-----
-$ pki -n caadmin ca-user-cert-add testuser --serial 0x1c
+$ pki \
+    -n testuser \
+    <command>
 ----
 
 = See Also =
 
 * link:https://github.com/dogtagpki/pki/blob/master/docs/user/tools/Using-PKI-CA-Certificate-CLI.adoc[PKI CA Certificate CLI]
 * link:PKI-User-Certificate-CLI[PKI User Certificate CLI]
+* link:Certificate-Enrollment[Certificate-Enrollment]
 * link:Renewing-System-User-Certificate[Renewing System User Certificate]
 * link:Default-CA-Admin[Default CA Admin]
 * link:Adding-CA-Admin[Adding CA Admin]
