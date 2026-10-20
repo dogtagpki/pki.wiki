@@ -16,7 +16,7 @@ $ pki \
 
 = Adding User to Groups =
 
-To grant the user certain permissions add the user to the appropriate groups :
+To grant the user certain permissions add the user into the appropriate groups :
 
 ----
 $ pki \
