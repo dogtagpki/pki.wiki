@@ -2,7 +2,7 @@
 
 This page describes the process to set up a system user for the auditor to access the audit logs.
 
-= Creating System User =
+= Creating Auditor User =
 
 As the admin of the subsystem create a new system user for the auditor, for example:
 
@@ -15,7 +15,7 @@ $ pki \
     auditor
 ----
 
-= Adding User to Auditors Group =
+= Adding Auditor User to Auditors Group =
 
 Add the auditor user into the `Auditors` group, for example:
 
@@ -27,9 +27,9 @@ $ pki \
     auditor
 ----
 
-= Authenticating with Username and Password =
+= Creating Auditor Password =
 
-To allow the auditor to authenticate with username and password the admin needs to set the password of the auditor, for example:
+To allow the auditor to authenticate with a password the admin needs to create the password for the auditor, for example:
 
 ----
 $ pki \
@@ -48,9 +48,9 @@ $ pki \
     ca-audit-file-find
 ----
 
-= Authenticating with Client Certificate =
+= Creating Auditor Certificate =
 
-To authenticate the auditor with client certificate the auditor needs to generate a certificate request, for example:
+To authenticate the auditor with a certificate the auditor needs to generate a certificate request, for example:
 
 ----
 $ pki nss-cert-request \
