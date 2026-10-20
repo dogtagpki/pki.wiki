@@ -1,12 +1,26 @@
 = Overview =
 
-Signed audit logs can be verified using the following procedure.
+This page describes the process to verify signed audit logs.
+
+The process can be done either locally by the administrator or remotely by the auditor.
+
+= Verifying Audit Logs Locally =
+
+Audit log files can be verified by the administrator directly on the server-side without exporting the files with the following command:
+
+----
+$ pki-server <subsystem>-audit-file-verify
+
+Verification process complete.
+Valid signatures: 10
+Invalid signatures: 0
+----
 
 = Verifying Audit Logs Remotely =
 
-Audit log files can be verified by the auditors after downloading the files to the client.
+Audit log files can be verified by the auditor after exporting the files to the client.
 
-== Initializing PKI client ==
+== Installing CA signing certificate ==
 
 Import CA certificate into PKI client:
 
@@ -16,6 +30,8 @@ $ pki client-cert-import "CA Signing Certificate" --ca-server
 Imported certificate "CA Signing Certificate"
 ---------------------------------------------
 ----
+
+== Installing audit signing certificate ==
 
 Find the audit signing certificate for the subsystem logs to verify, for example:
 
@@ -47,9 +63,9 @@ Imported certificate "CA Audit Signing Certificate"
 ---------------------------------------------------
 ----
 
-== Exporting audit logs ==
+== Exporting audit log files ==
 
-Use link:PKI-Subsystem-Audit-CLI[PKI Subsystem Audit CLI] to export the audit logs.
+Use link:PKI-Subsystem-Audit-CLI[PKI Subsystem Audit CLI] to export the audit log files.
 
 == Verifying audit logs ==
 
@@ -86,14 +102,3 @@ Valid signatures: 9
 Invalid signatures: 1
 ----
 
-= Verifying Audit Logs Locally =
-
-Audit log files can be verified by the admin directly on the server-side without exporting the files with the following command:
-
-----
-$ pki-server <subsystem>-audit-file-verify
-
-Verification process complete.
-Valid signatures: 10
-Invalid signatures: 0
-----
