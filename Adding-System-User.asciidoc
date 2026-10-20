@@ -49,7 +49,7 @@ $ pki \
 
 = Creating User Certificate =
 
-To allow the user to authenticate with client certificate the user needs to generate a certificate request and submit it to the CA:
+To allow the user to authenticate with a certificate the user needs to generate a certificate request and submit it to the CA:
 
 * link:Generating-Certificate-Request[Generating Certificate Request]
 * link:Submitting-Certificate-Request[Submitting Certificate Request]
@@ -70,7 +70,7 @@ Finally, the user needs to import the certificate into the client's NSS database
 $ pki nss-cert-import --cert testuser.crt testuser
 ----
 
-Then the user can access PKI services with the client certificate, for example:
+Then the user can access PKI services with the certificate, for example:
 
 ----
 $ pki \
