@@ -89,3 +89,4 @@ $ pki \
 * link:Adding-CA-Agent[Adding CA Agent]
 * link:Adding-KRA-Agent[Adding KRA Agent]
 * link:Adding-TPS-Operator[Adding TPS Operator]
+* link:Creating-Auditor[Creating Auditor]
