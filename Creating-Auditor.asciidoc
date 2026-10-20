@@ -50,7 +50,7 @@ $ pki \
 
 = Creating Auditor Certificate =
 
-To authenticate the auditor with a certificate the auditor needs to generate a certificate request, for example:
+To allow the authenticator to authenticate a certificate the auditor needs to generate a certificate request, for example:
 
 ----
 $ pki nss-cert-request \
