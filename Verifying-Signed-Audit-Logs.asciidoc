@@ -22,50 +22,60 @@ Audit log files can be verified by the auditor after exporting the files to the 
 
 == Installing CA signing certificate ==
 
-Import CA certificate into PKI client:
+Export the CA signing certificate, for example:
 
 ----
-$ pki client-cert-import "CA Signing Certificate" --ca-server
----------------------------------------------
-Imported certificate "CA Signing Certificate"
----------------------------------------------
+$ pki-server cert-export \
+    --cert-file ca_signing.crt \
+    ca_signing
+----
+
+Then import the CA signing certificate into the client's NSS database:
+
+----
+$ pki nss-cert-import \
+    --cert ca_signing.crt \
+    --trust CT,C,C \
+    ca_signing
 ----
 
 == Installing audit signing certificate ==
 
-Find the audit signing certificate for the subsystem logs to verify, for example:
+Export the audit signing certificate, for example:
 
 ----
-$ pki ca-cert-find --name "CA Audit Signing Certificate"
----------------
-1 entries found
----------------
-  Serial Number: 0x5
-  Subject DN: CN=CA Audit Signing Certificate,O=EXAMPLE
-  Status: VALID
-  Type: X.509 version 3
-  Key Algorithm: PKCS #1 RSA with 2048-bit key
-  Not Valid Before: Fri Jul 08 03:56:08 CEST 2016
-  Not Valid After: Thu Jun 28 03:56:08 CEST 2018
-  Issued On: Fri Jul 08 03:56:08 CEST 2016
-  Issued By: system
-----------------------------
-Number of entries returned 1
-----------------------------
+$ pki-server cert-export \
+    --cert-file ca_audit_signing.crt \
+    ca_audit_signing
 ----
 
-Import the audit signing certificate into PKI client:
+Then import the audit signing certificate into the client's NSS database:
 
 ----
-$ pki client-cert-import "CA Audit Signing Certificate" --serial 0x5 --trust ",,P"
----------------------------------------------------
-Imported certificate "CA Audit Signing Certificate"
----------------------------------------------------
+$ pki nss-cert-import \
+    --cert ca_audit_signing.crt \
+    --trust ,,P \
+    ca_audit_signing
 ----
 
 == Exporting audit log files ==
 
-Use link:PKI-Subsystem-Audit-CLI[PKI Subsystem Audit CLI] to export the audit log files.
+List the audit log files, for example:
+
+----
+$ pki \
+    -n caauditor \
+    ca-audit-file-find
+----
+
+Then export each file:
+
+----
+$ pki \
+    -n caauditor \
+    ca-audit-file-retrieve \
+    <filename>
+----
 
 == Verifying audit logs ==
 
@@ -79,19 +89,19 @@ ca_audit
 EOF
 ----
 
-Run the audit tool:
+Then run the audit verification tool:
 
 ----
-$ AuditVerify -d ~/.dogtag/nssdb -n "CA Audit Signing Certificate" -a audit.txt
+$ AuditVerify -d ~/.dogtag/nssdb -n ca_audit_signing -a audit.txt
 Verification process complete.
 Valid signatures: 10
 Invalid signatures: 0
 ----
 
-Verification failures will be displayed as follows:
+If there is an invalid signature it will be displayed as follows:
 
 ----
-$ AuditVerify -d ~/.dogtag/nssdb -n "CA Audit Signing Certificate" -a audit.txt
+$ AuditVerify -d ~/.dogtag/nssdb -n ca_audit_signing -a audit.txt
 ======
 File: /home/user/pki/ca_audit
 ======
