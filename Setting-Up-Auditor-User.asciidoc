@@ -95,3 +95,7 @@ $ pki \
     -n auditor \
     ca-audit-file-find
 ----
+
+= See Also =
+
+* link:Accessing-Audit-Logs[Accessing Audit Logs]
