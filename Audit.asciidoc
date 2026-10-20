@@ -6,6 +6,10 @@ PKI server provides a mechanism to audit the events that happen in the server.
 
 See link:Configuring-Audit[Configuring Audit].
 
+= Setting Up Auditor User =
+
+See link:Setting-Up-Auditor-User[Setting Up Auditor User].
+
 = Accessing Audit Logs =
 
 See link:Accessing-Audit-Logs[Accessing Audit Logs].
