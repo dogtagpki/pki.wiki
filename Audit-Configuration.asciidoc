@@ -1,8 +1,8 @@
 = Overview =
 
-This page describes audit configuration in PKI server.
+This page describes audit configuration in all PKI subsystems.
 
-By default audit is enabled so various operations in PKI server will generate audit logs.
+By default audit is enabled so various operations in PKI subsystem will generate audit logs.
 The audit signing certificate is also created, but log signing is disabled by default.
 
 = Configuration =
