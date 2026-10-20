@@ -4,7 +4,7 @@ This document describes the process to add a new system user and issue a client 
 
 = Creating System User =
 
-As the admin of the subsystem, create a new system user (e.g. `testuser`), for example:
+As the admin of the subsystem, create a new system user, for example:
 
 ----
 $ pki \
@@ -14,7 +14,9 @@ $ pki \
     testuser
 ----
 
-If necessary, add the user to the appropriate groups:
+= Adding User to Groups =
+
+To grant the user certain permissions add the user to the appropriate groups :
 
 ----
 $ pki \
@@ -26,7 +28,7 @@ $ pki \
 
 = Authenticating with Username and Password =
 
-To allow the user to authenticate with username and password set the password for the user, for example:
+To allow the user to authenticate with username and password the admin needs to set the password for the user, for example:
 
 ----
 $ pki \
@@ -36,7 +38,7 @@ $ pki \
     testuser
 ----
 
-Then the user can access the server with the username and password, for example:
+Then the user can access PKI services with the username and password, for example:
 
 ----
 $ pki \
@@ -68,7 +70,7 @@ Finally, the user needs to import the certificate into the client's NSS database
 $ pki nss-cert-import --cert testuser.crt testuser
 ----
 
-Then the user can access the server with the client certificate, for example:
+Then the user can access PKI services with the client certificate, for example:
 
 ----
 $ pki \
