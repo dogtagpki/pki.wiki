@@ -1,6 +1,6 @@
 = Overview =
 
-This document describes the process to add a new system user and issue a client certificate for authentication. The document assumes that the CA has been installed and the administrator and the user are using separate Linux accounts.
+This document describes the process to add a new system user and issue a client certificate for authentication.
 
 = Creating System User =
 
@@ -26,7 +26,7 @@ $ pki \
     testuser
 ----
 
-= Authenticating with Username and Password =
+= Creating User Password =
 
 To allow the user to authenticate with username and password the admin needs to set the password for the user, for example:
 
@@ -47,7 +47,7 @@ $ pki \
     <command>
 ----
 
-= Authenticating with Client Certificate =
+= Creating User Certificate =
 
 To allow the user to authenticate with client certificate the user needs to generate a certificate request and submit it to the CA:
 
