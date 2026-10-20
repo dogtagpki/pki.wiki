@@ -1,6 +1,6 @@
 = Overview =
 
-This page describes the process to set up an auditor to access the audit logs.
+This page describes the process to set up a system user for the auditor to access the audit logs.
 
 = Creating System User =
 
@@ -29,7 +29,7 @@ $ pki \
 
 = Authenticating with Username and Password =
 
-To authenticate the auditor with username and password the admin needs to set the password of the auditor user, for example:
+To allow the auditor to authenticate with username and password the admin needs to set the password of the auditor, for example:
 
 ----
 $ pki \
