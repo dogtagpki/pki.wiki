@@ -1,0 +1,20 @@
+= Overview =
+
+This page describes the process to set up an auditor user to access the audit logs.
+
+= Setting up Auditor User =
+
+First, link:Adding-System-User[create a system user] with user certificate authentication.
+
+Then add the user into the `Auditors` group, for example:
+
+----
+$ pki -n caadmin ca-group-member-add Auditors <user>
+----
+
+The auditor will be able to access the audit logs as follows:
+
+----
+$ pki -n auditor ca-audit-file-...
+----
+
