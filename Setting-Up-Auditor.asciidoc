@@ -1,8 +1,8 @@
 = Overview =
 
-This page describes the process to set up an auditor user to access the audit logs.
+This page describes the process to set up an auditor to access the audit logs.
 
-= Creating Auditor User =
+= Creating System User =
 
 As the admin of the subsystem create a new system user for the auditor, for example:
 
@@ -15,7 +15,7 @@ $ pki \
     auditor
 ----
 
-= Adding Auditor User to Auditors Group =
+= Adding User to Auditors Group =
 
 Add the auditor user into the `Auditors` group, for example:
 
@@ -98,4 +98,5 @@ $ pki \
 
 = See Also =
 
+* link:Adding-System-User[Adding System User]
 * link:Accessing-Audit-Logs[Accessing Audit Logs]
