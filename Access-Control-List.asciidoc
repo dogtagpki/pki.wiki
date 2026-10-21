@@ -2,7 +2,12 @@
 
 The Access Control List (ACL) defines the operations that can be done by a user against a resource in PKI subsystem.
 
-== LDAP-based ACL ==
+There are two types of ACL implementations:
+
+* LDAP-based ACL
+* Java-based ACL
+
+= LDAP-based ACL =
 
 The ACL in CA, KRA, OCSP, TKS, and TPS subsystems is defined as rules stored in LDAP.
 See also:
@@ -13,7 +18,14 @@ See also:
 * link:TKS-ACL[TKS ACL]
 * link:TPS-ACL[TPS ACL]
 
-When the subsystem is installed, the default ACL will be stored in the following LDAP entry:
+The ACL can be customized as follows:
+
+* link:PKI-Server-Subsystem-User-Role-CLI[modifying the user roles] (i.e. the group membership)
+* modifying the rules in LDAP (this is not recommended since it might interfere with upgrades)
+
+== Default ACL rules ==
+
+When the subsystem is installed, the default rules will be stored in the following LDAP entry:
 
 ----
 dn: cn=aclResources,dc=<subsystem>,dc=pki,dc=example,dc=com
@@ -26,25 +38,7 @@ resourceACLS: ...
 ...
 ----
 
-The LDAP-based ACL can be customized as follows:
-
-* modifying the user roles (i.e. the group membership)
-* modifying the rules in LDAP (this is not recommended since it might interfere with upgrades)
-
-== Java-based ACL ==
-
-The ACL in ACME and EST subsystems is defined as security constraints in `web.xml`.
-See also:
-
-* link:ACME-ACL[ACME ACL]
-* link:EST-ACL[EST ACL]
-
-The Java-based ACL can be customized as follows:
-
-* modifying the user roles (i.e. the group membership)
-* link:Customizing-PKI-Subsystem[modifying the security constraints in web.xml] (this is not recommended since it might interfere with upgrades)
-
-= Displaying LDAP-based ACL =
+== Displaying ACL rules ==
 
 To display the current rules, execute an `ldapsearch` command, for example:
 
@@ -53,7 +47,7 @@ $ ldapsearch -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 
     -b "cn=aclResources,dc=tps,dc=pki,dc=example,dc=com"
 ----
 
-= Modifying LDAP-based ACL =
+== Modifying ACL rules ==
 
 To modify the rules, execute an `ldapmodify` command to remove the old `resourceACLS` attribute and add the new one, for example:
 
@@ -76,6 +70,19 @@ EOF
 ----
 
 Then restart the server.
+
+= Java-based ACL =
+
+The ACL in ACME and EST subsystems is defined as security constraints in `web.xml`.
+See also:
+
+* link:ACME-ACL[ACME ACL]
+* link:EST-ACL[EST ACL]
+
+The ACL can be customized as follows:
+
+* link:PKI-Server-Subsystem-User-Role-CLI[modifying the user roles] (i.e. the group membership)
+* link:Customizing-PKI-Subsystem[modifying the security constraints in web.xml] (this is not recommended since it might interfere with upgrades)
 
 = See Also =
 
