@@ -1,0 +1,33 @@
+= Overview =
+
+The ACL in ACME is defined as security constraints in link:https://github.com/dogtagpki/pki/blob/master/base/acme/webapps/acme/WEB-INF/web.xml[web.xml].
+
+= GET /login =
+
+Allow anybody to get login information.
+
+= POST /login =
+
+Allow somebody with credentials to log in.
+
+= POST /logout =
+
+Allow anybody to log out.
+
+= POST /enable/* =
+
+Allow administrators to enable ACME services.
+
+Roles:
+
+* `Administrators`
+* `Enterprise ACME Administrators`
+
+= POST /disable/* =
+
+Allow administrators to disable ACME services.
+
+Roles:
+
+* `Administrators`
+* `Enterprise ACME Administrators`
