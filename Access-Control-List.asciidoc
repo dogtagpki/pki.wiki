@@ -2,7 +2,10 @@
 
 The Access Control List (ACL) defines the operations that can be done by a user against a resource in PKI subsystem.
 
-Each PKI subsystem has its own ACL:
+== LDAP-based ACL ==
+
+The ACL in CA, KRA, OCSP, TKS, and TPS subsystems is defined as rules stored in LDAP.
+See also:
 
 * link:CA-ACL[CA ACL]
 * link:KRA-ACL[KRA ACL]
@@ -23,20 +26,36 @@ resourceACLS: ...
 ...
 ----
 
-Then the ACL can be customized as needed.
+The LDAP-based ACL can be customized as follows:
 
-= Displaying ACL =
+* modifying the user roles (i.e. the group membership)
+* modifying the rules in LDAP (this is not recommended since it might interfere with upgrades)
 
-To display the current ACL, execute an `ldapsearch` command. For example:
+== Java-based ACL ==
+
+The ACL in ACME and EST subsystems is defined as security constraints in `web.xml`.
+See also:
+
+* link:ACME-ACL[ACME ACL]
+* link:EST-ACL[EST ACL]
+
+The Java-based ACL can be customized as follows:
+
+* modifying the user roles (i.e. the group membership)
+* link:Customizing-PKI-Subsystem[modifying the security constraints in web.xml] (this is not recommended since it might interfere with upgrades)
+
+= Displaying LDAP-based ACL =
+
+To display the current rules, execute an `ldapsearch` command, for example:
 
 ----
 $ ldapsearch -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 \
     -b "cn=aclResources,dc=tps,dc=pki,dc=example,dc=com"
 ----
 
-= Modifying ACL =
+= Modifying LDAP-based ACL =
 
-To modify the ACL, execute an `ldapmodify` command to remove the old `resourceACLS` attribute and add the new one. For example:
+To modify the rules, execute an `ldapmodify` command to remove the old `resourceACLS` attribute and add the new one, for example:
 
 ----
 $ ldapmodify -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 << EOF
