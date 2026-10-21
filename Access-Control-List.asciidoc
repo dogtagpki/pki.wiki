@@ -18,27 +18,48 @@ See also:
 * link:TKS-ACL[TKS ACL]
 * link:TPS-ACL[TPS ACL]
 
+The rule has the following format:
+
+----
+<resource>:<comma-separated operations>:<semicolon-separated instructions>:<description>
+----
+
+The instruction has the following format:
+
+----
+<allow|deny> (<comma-separated operations>) <user|group|IP>="<value>" [ || <user|group|IP>="<value>" ... ]
+----
+
+For example:
+
+----
+certServer.tps.profile-mappings:read,change-status,add,modify,remove:allow (read
+,change-status) group="Administrators" || group="TPS Agents";allow (add,modify,r
+emove) group="Administrators":Admins and agents can read and change status, but 
+only admins can add, modify, and remove.
+----
+
 The ACL can be customized as follows:
 
 * link:PKI-Server-Subsystem-User-Role-CLI[modifying the user roles] (i.e. the group membership)
 * modifying the rules in LDAP (this is not recommended since it might interfere with upgrades)
 
-== Default ACL rules ==
+== Default LDAP-based ACL ==
 
-When the subsystem is installed, the default rules will be stored in the following LDAP entry:
+When the subsystem is installed, the default ACL will be stored in the following LDAP entry:
 
 ----
 dn: cn=aclResources,dc=<subsystem>,dc=pki,dc=example,dc=com
 objectClass: top
 objectClass: CertACLS
 cn: aclResources
-resourceACLS: ...
-resourceACLS: ...
-resourceACLS: ...
+resourceACLS: <rule>
+resourceACLS: <rule>
+resourceACLS: <rule>
 ...
 ----
 
-== Displaying ACL rules ==
+== Displaying LDAP-based ACL ==
 
 To display the current rules, execute an `ldapsearch` command, for example:
 
@@ -47,7 +68,7 @@ $ ldapsearch -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 
     -b "cn=aclResources,dc=tps,dc=pki,dc=example,dc=com"
 ----
 
-== Modifying ACL rules ==
+== Modifying LDAP-based ACL ==
 
 To modify the rules, execute an `ldapmodify` command to remove the old `resourceACLS` attribute and add the new one, for example:
 
