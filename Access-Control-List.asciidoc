@@ -18,7 +18,7 @@ See also:
 * link:TKS-ACL[TKS ACL]
 * link:TPS-ACL[TPS ACL]
 
-The rule has the following format:
+Each rule defines whether a user is allowed to execute an operation against a resource:
 
 ----
 <resource>:<comma-separated operations>:<semicolon-separated instructions>:<description>
@@ -27,8 +27,21 @@ The rule has the following format:
 The instruction has the following format:
 
 ----
-<allow|deny> (<comma-separated operations>) <user|group|IP>="<value>" [ || <user|group|IP>="<value>" ... ]
+<allow|deny> (<comma-separated operations>) <expression>
 ----
+
+The expression has the following format:
+----
+<user|group|ipaddress>="<value>"
+----
+
+Multiple expressions can be joined using OR (`||`) or AND (`&&`) operators to become a single expression:
+
+----
+<expression> || <expression>
+----
+
+Note that the operators are evaluated from left to right without precedence.
 
 For example:
 
