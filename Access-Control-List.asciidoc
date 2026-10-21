@@ -1,6 +1,6 @@
 = Overview =
 
-The Access Control List (ACL) defines the operations that can be done by a user in a PKI subsystem.
+The Access Control List (ACL) defines the operations that can be done by a user against a resource in PKI subsystem.
 
 Each PKI subsystem has its own ACL:
 
