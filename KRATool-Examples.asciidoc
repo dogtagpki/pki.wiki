@@ -495,12 +495,10 @@ Some HSMs don't support certain payload wrapping algorithms. This scenario shows
 
 === When to Use Software Token Fallback
 
--Use `-use_nss_for_payload_processing` when:
-
--* `-use_nss_for_payload_processing` is needed only when the HSM itself cannot perform the wrapping/unwrapping operation for the selected payload algorithm. In testing with recent Thales and Entrust/nCipher HSM models, this has not been necessary for any supported algorithm combination.
--* Source HSM doesn't support the target payload wrap algorithm
--* Target HSM doesn't support unwrap operations needed for migration
--* Performance testing on software before HSM deployment
+* `-use_nss_for_payload_processing` is needed only when the HSM itself cannot perform the wrapping/unwrapping operation for the selected payload algorithm. In testing with recent Thales and Entrust/nCipher HSM models, this has not been necessary for any supported algorithm combination.
+* Source HSM doesn't support the target payload wrap algorithm
+* Target HSM doesn't support unwrap operations needed for migration
+* Performance testing on software before HSM deployment
 
 One known exception: a bug in pki-kratool before 11.10.2 could require this flag in FIPS mode even when the HSM fully supported the operation, failing with:
 
