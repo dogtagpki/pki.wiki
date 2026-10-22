@@ -13,7 +13,7 @@ $ pki-server ca-authz-manager-find
 
   Manager ID: DirAclAuthz
   Plugin ID: DirAclAuthz
-  Attributes:
+  Properties:
     ldap: internaldb
 ----
 
@@ -31,7 +31,7 @@ $ pki-server ca-authz-manager-show DirAclAuthz
 
 ----
 $ pki-server ca-authz-manager-add \
-    --attr ldap=internaldb \
+    -D ldap=internaldb \
     CustomAuthzPlugin
 ----
 
