@@ -124,3 +124,4 @@ The ACL can be customized as follows:
 
 * link:Enabling-TPS-Agent-Approval[Enabling TPS Agent Approval]
 * link:REST-API-Authentication[REST API Authentication]
+* link:PKI-Server-Subsystem-ACL-CLI[PKI Server Subsystem ACL CLI]
