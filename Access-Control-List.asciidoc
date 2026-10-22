@@ -38,10 +38,10 @@ The expression has the following format:
 Multiple expressions can be joined using OR (`||`) or AND (`&&`) operators to become a single expression:
 
 ----
-<expression> || <expression>
+<expression> || <expression> && <expression>
 ----
 
-Note that the operators are evaluated from left to right without precedence.
+Note that the operators are evaluated from left to right with the same precedence.
 
 For example:
 
