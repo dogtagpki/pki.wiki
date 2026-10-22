@@ -10,14 +10,14 @@
 
 This guide demonstrates how to use KRATool to migrate archived keys between PKI Key Recovery Authority (KRA) instances, including cross-scheme cryptographic migration scenarios.
 
-Availability: Cross-scheme migration is available since PKI 11.10.
+Availability: Cross-scheme migration is available since PKI 10.13.14 and PKI 11.10.
 
 === What is Cross-Scheme Migration?
 
 Cross-scheme migration allows you to change cryptographic algorithms during key migration:
 
-* *RSA wrapping algorithms*: Migrate from RSA PKCS#1 v1.5 to RSA-OAEP (or vice versa)
-* *Payload wrapping algorithms*: Migrate from AES/CBC to AES KeyWrap (or vice versa)
+* *RSA wrapping algorithms*: Migrate from RSA PKCS#1 v1.5 to RSA-OAEP
+* *Payload wrapping algorithms*: Migrate from AES/CBC to AES KeyWrap, or migrate a legacy DES3-wrapped source to AES (DES3 is supported as a source algorithm only; the target must always be AES)
 * *Key sizes*: Change session key sizes (e.g., 128-bit to 256-bit AES)
 * *Session key regeneration*: Optionally regenerate session keys during migration
 
@@ -32,7 +32,8 @@ Cross-scheme migration allows you to change cryptographic algorithms during key 
 
 === Software Requirements
 
-* PKI KRA 10.13+ or 11.6+ with cross-scheme support
+* Cross-scheme migration is available since PKI 10.13.14 and PKI 11.10.
+* For reliable operation in FIPS mode, use pki-kratool 11.10.2+ -- see <<fips-mode>>
 * KRATool standalone package installed
 * Source KRA with archived keys
 * Target KRA instance configured
@@ -42,6 +43,13 @@ Cross-scheme migration allows you to change cryptographic algorithms during key 
 * Basic understanding of PKI KRA operations
 * Familiarity with NSS databases and certificate management
 * Understanding of wrapped key cryptography concepts
+
+[[fips-mode]]
+=== FIPS Mode
+
+KRATool supports running against FIPS-enabled NSS databases and HSM tokens.
+
+* *cloneKey fallback*: In FIPS mode, direct session-key cloning on the HSM can be restricted. KRATool automatically falls back to the RSA-keypair transfer method for the rest of the run when this happens. See <<cloneKey-fallback-message>> and Performance Considerations.
 
 == Migration Scenarios
 
@@ -487,11 +495,22 @@ Some HSMs don't support certain payload wrapping algorithms. This scenario shows
 
 === When to Use Software Token Fallback
 
-Use `-use_nss_for_payload_processing` when:
+-Use `-use_nss_for_payload_processing` when:
 
-* Source HSM doesn't support the target payload wrap algorithm
-* Target HSM doesn't support unwrap operations needed for migration
-* Performance testing on software before HSM deployment
+-* `-use_nss_for_payload_processing` is needed only when the HSM itself cannot perform the wrapping/unwrapping operation for the selected payload algorithm. In testing with recent Thales and Entrust/nCipher HSM models, this has not been necessary for any supported algorithm combination.
+-* Source HSM doesn't support the target payload wrap algorithm
+-* Target HSM doesn't support unwrap operations needed for migration
+-* Performance testing on software before HSM deployment
+
+One known exception: a bug in pki-kratool before 11.10.2 could require this flag in FIPS mode even when the HSM fully supported the operation, failing with:
+
+[source,text]
+----
+ERROR: FIPS mode requires processing token to be logged in, but it is not.
+ERROR: Failed to import session key to processing token: FIPS mode: Processing token requires login but is not logged in
+----
+
+If you hit this on pki-kratool older than 11.10.2, either upgrade, or add `-use_nss_for_payload_processing` as a workaround. See <<fips-login-error>>.
 
 === Example: AES/CBC to AES KeyWrap Migration
 
@@ -673,8 +692,7 @@ KRATool \
   -target_rsa_wrap_algorithm RSA-OAEP \
   -source_kra_naming_context "topology-02-KRA-KRA" \
   -target_kra_naming_context "topology-02-KRA-1-KRA" \
-  -regenerate_session_key \
-  -use_nss_for_payload_processing
+  -regenerate_session_key
 ----
 
 IMPORTANT: Key parameters for TPS/TMS migration:
@@ -683,8 +701,8 @@ IMPORTANT: Key parameters for TPS/TMS migration:
 * `-source_hsm_token_pwdfile` - Separate password file for HSM (if different from NSS DB password)
 * `-source_storage_certificate_nickname` - Full nickname with token prefix
 * `-regenerate_session_key` - Forces regeneration of session keys (needed when changing key sizes or payload algorithms)
-* `-use_nss_for_payload_processing` - Performs payload unwrap/rewrap in NSS DB instead of HSM (use when HSM doesn't support the payload algorithm)
 * Naming contexts must match source and target KRA LDAP suffixes
+* `-use_nss_for_payload_processing` is not needed here -- add it only if the HSM can't perform the wrapping/unwrapping for the selected algorithm (see Scenario 3)
 
 === Step 5: Verify Migration Output
 
@@ -1050,17 +1068,19 @@ Supported values:
 +
 * `"AES/CBC/PKCS5Padding"`
 * `"AES KeyWrap/Wrapped"` (KWP - recommended)
-* `"AES/KWP/NoPadding"` (AES-KWP)
+* `"AES KeyWrap/NoPadding"`
 * `"AES KeyWrap/Padding"`
+* `"DES3/CBC/Padding"` (legacy source only -- see note below)
 
 `-target_payload_wrap_algorithm <algorithm>`::
-Payload wrapping algorithm for target KRA. Same values as source.
+Payload wrapping algorithm for target KRA. Same values as source, except `"DES3/CBC/Padding"` is not supported as a target -- the target must always be AES.
 
 `-source_payload_wrap_keysize <bits>`::
-Source session key size in bits. Values: `128`, `192`, or `256`.
+Source session key size in bits. Values: `128` or `256` for AES. +
+For a legacy `"DES3/CBC/Padding"` source, use `168` -- the commonly cited DES3 effective key strength. KRATool accepts `168` only for DES3/DESede and internally represents it as the PKCS#11 192-bit (24-byte, including parity bits) DES3 key length.
 
 `-target_payload_wrap_keysize <bits>`::
-Target session key size in bits. Values: `128`, `192`, or `256`.
+Target session key size in bits. Values: `128` or `256` (AES only -- DES3 is not a valid target).
 
 `-regenerate_session_key`::
 Force session key regeneration without prompting. Use when changing key sizes or algorithms.
@@ -1160,6 +1180,26 @@ tail -n +8 kra-import.ldif > kra-keys-only.ldif
 * Certificate serial 0x35 (hex) = 53 (decimal)
 * Key serial 0x213 (hex) = 531 (decimal)
 * Correct format: `certsToAdd: 53,ca1,531,kra1`
+
+[[fips-login-error]]
+==== "FIPS mode requires processing token to be logged in, but it is not"
+
+*Cause:* Running in FIPS mode against a build of pki-kratool older than 11.10.2.
+
+*Solution:* Upgrade to pki-kratool 11.10.2+. As a workaround on older builds, add `-use_nss_for_payload_processing` (Scenario 3).
+
+[[cloneKey-fallback-message]]
+==== "Note: Direct clone not supported (...) - using RSA keypair transfer method for all records"
+
+*Cause:* Informational, not an error. The HSM or FIPS policy doesn't allow direct session-key cloning (Stage 1), so KRATool switched to the RSA-keypair transfer method (Stage 2) for the remainder of the run.
+
+*Solution:* None needed -- migration continues normally, at the lower "HSM without cloneKey" throughput (see Performance Considerations). The fallback decision is cached after the first record, so this message appears once per run, not once per record.
+
+==== CKA_DECRYPT warning on nShield Connect XC
+
+*Cause:* nShield Connect XC HSMs warn when `CKA_DECRYPT` is set on an unwrapping key.
+
+*Solution:* None needed -- this is expected. KRA session keys are generated with both encrypt/decrypt and wrap/unwrap attributes, which is standard KRA behavior; the operation still completes successfully.
 
 === Debugging Tips
 
@@ -1504,6 +1544,11 @@ The repository organizational entry in LDIF exports contains a `serialno` field.
 |Keep or regenerate
 |No algorithm change
 
+|DES3/CBC
+|AES KeyWrap
+|Must regenerate
+|Legacy migration; source keysize `168` (or `192`); target must be AES
+
 |128-bit
 |256-bit
 |Automatic regeneration
@@ -1522,6 +1567,6 @@ The repository organizational entry in LDIF exports contains a `serialno` field.
 
 ---
 
-Document Version: 1.0
+Document Version: 1.1
 
-Last Updated: March 2026
+Last Updated: October 2026
