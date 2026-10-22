@@ -59,7 +59,7 @@ The ACL can be customized as follows:
 
 == Default LDAP-based ACL ==
 
-When the subsystem is installed, the default ACL will be stored in the following LDAP entry:
+When the subsystem is installed, the default ACL will be stored in the following LDAP entry and each rule will be stored in a separate `resourceACLS` attribute:
 
 ----
 dn: cn=aclResources,dc=<subsystem>,dc=pki,dc=example,dc=com
