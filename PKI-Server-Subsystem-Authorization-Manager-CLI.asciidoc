@@ -1,0 +1,46 @@
+= Overview =
+
+The `pki-server <subsystem>-authz-manager` commands provide an interface to manage authorization managers.
+
+NOTE: This feature is still under development.
+
+= Listing Authorization Managers =
+
+----
+$ pki-server ca-authz-manager-find
+  Manager ID: BasicAclAuthz
+  Plugin ID: BasicAclAuthz
+
+  Manager ID: DirAclAuthz
+  Plugin ID: DirAclAuthz
+  Properties:
+    ldap: internaldb
+----
+
+= Displaying Authorization Manager =
+
+----
+$ pki-server ca-authz-manager-show DirAclAuthz
+  Manager ID: DirAclAuthz
+  Plugin ID: DirAclAuthz
+  Attributes:
+    ldap: internaldb
+----
+
+= Adding Authorization Manager =
+
+----
+$ pki-server ca-authz-manager-add \
+    -D ldap=internaldb \
+    CustomAuthzPlugin
+----
+
+= Removing Authorization Manager =
+
+----
+$ pki-server ca-authz-manager-del CustomAuthzPlugin
+----
+
+= See Also =
+
+* link:PKI-Server-CA-CLI[PKI Server CA CLI]

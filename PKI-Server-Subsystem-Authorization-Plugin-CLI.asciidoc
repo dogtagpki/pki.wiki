@@ -1,0 +1,35 @@
+= Overview =
+
+The `pki-server <subsystem>-authz-plugin` commands provide an interface to manage authorization plugins.
+
+NOTE: This feature is still under development.
+
+= Listing Authorization Plugins =
+
+----
+$ pki-server ca-authz-plugin-find
+  Plugin ID: BasicAclAuthz
+  Class: com.netscape.cms.authorization.BasicAclAuthz
+
+  Plugin ID: DirAclAuthz
+  Class: com.netscape.cms.authorization.DirAclAuthz
+----
+
+= Adding Authorization Plugin =
+
+----
+$ pki-server ca-authz-plugin-add \
+    --class com.example.pki.server.auth.CustomAuthzPlugin \
+    CustomAuthzPlugin
+----
+
+= Removing Authorization Plugin =
+
+----
+$ pki-server ca-authz-plugin-del CustomAuthzPlugin
+----
+
+= See Also =
+
+* link:PKI-Server-CA-CLI[PKI Server CA CLI]
+

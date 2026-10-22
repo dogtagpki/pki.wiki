@@ -33,3 +33,8 @@ $ pki-server <subsystem>-user-cert-del <user ID> <role ID>
 ----
 
 *Availability:* Since PKI 11.5
+
+= See Also =
+
+* link:PKI-Server-Subsystem-Group-CLI[PKI Server Subsystem Group CLI]
+* link:PKI-User-Membership-CLI[PKI User Membership CLI]

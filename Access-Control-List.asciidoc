@@ -1,38 +1,91 @@
-= Default ACL =
+= Overview =
 
-The default ACL for each PKI subsystem is defined in the following files:
+PKI subsystems contain resources protected using Access Control Lists (ACLs).
+Each ACL controls which operations that users can perform against a resource.
 
-* link:https://github.com/dogtagpki/pki/blob/master/base/ca/database/ds/acl.ldif[/usr/share/pki/ca/database/ds/acl.ldif]
-* link:https://github.com/dogtagpki/pki/blob/master/base/kra/database/ds/acl.ldif[/usr/share/pki/kra/database/ds/acl.ldif]
-* link:https://github.com/dogtagpki/pki/blob/master/base/ocsp/database/ds/acl.ldif[/usr/share/pki/ocsp/database/ds/acl.ldif]
-* link:https://github.com/dogtagpki/pki/blob/master/base/tks/database/ds/acl.ldif[/usr/share/pki/tks/database/ds/acl.ldif]
-* link:https://github.com/dogtagpki/pki/blob/master/base/tps/database/ds/acl.ldif[/usr/share/pki/tps/database/ds/acl.ldif]
+There are two types of ACL implementations:
 
-When the subsystem is installed, the ACL will be stored in the following LDAP entry:
+* LDAP-based ACL
+* Java-based ACL
+
+= LDAP-based ACL =
+
+The ACLs in CA, KRA, OCSP, TKS, and TPS subsystems are defined in `resourceACLS` attributes in LDAP.
+See also:
+
+* link:CA-ACL[CA ACL]
+* link:KRA-ACL[KRA ACL]
+* link:OCSP-ACL[OCSP ACL]
+* link:TKS-ACL[TKS ACL]
+* link:TPS-ACL[TPS ACL]
+
+The ACL has the following format:
+
+----
+<resource>:<comma-separated operations>:<semicolon-separated rules>:<description>
+----
+
+The rule has the following format:
+
+----
+<allow|deny> (<comma-separated operations>) <expression>
+----
+
+The expression has the following format:
+
+----
+<user|group|ipaddress>="<value>"
+----
+
+Multiple expressions can be joined using OR (`||`) or AND (`&&`) operator into a single expression, for example:
+
+----
+<expression> || <expression> && <expression>
+----
+
+Note that the operators are evaluated from left to right with the same precedence.
+
+For example:
+
+----
+certServer.tps.profile-mappings:read,change-status,add,modify,remove:allow (read
+,change-status) group="Administrators" || group="TPS Agents";allow (add,modify,r
+emove) group="Administrators":Admins and agents can read and change status, but 
+only admins can add, modify, and remove.
+----
+
+The ACL can be customized as follows:
+
+* link:PKI-Server-Subsystem-User-Role-CLI[modifying the user roles] (i.e. the group membership)
+* modifying the `resourceACLS` attribute in LDAP (this is not recommended since it might interfere with upgrades)
+
+== Default LDAP-based ACL ==
+
+When the subsystem is installed, the default ACLs will be stored in the following LDAP entry:
 
 ----
 dn: cn=aclResources,dc=<subsystem>,dc=pki,dc=example,dc=com
 objectClass: top
 objectClass: CertACLS
 cn: aclResources
-resourceACLS: ...
-resourceACLS: ...
-resourceACLS: ...
+resourceACLS: <ACL>
+resourceACLS: <ACL>
+resourceACLS: <ACL>
 ...
 ----
 
-= Displaying ACL =
+== Displaying LDAP-based ACL ==
 
-To display the current ACL, execute an `ldapsearch` command. For example:
+To display the current ACLs, execute an `ldapsearch` command, for example:
 
 ----
 $ ldapsearch -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 \
     -b "cn=aclResources,dc=tps,dc=pki,dc=example,dc=com"
 ----
 
-= Modifying ACL =
+== Modifying LDAP-based ACL ==
 
-To modify the ACL, execute an `ldapmodify` command to remove the old `resourceACLS` attribute and add the new one. For example:
+To modify an ACL, execute an `ldapmodify` command to remove the old `resourceACLS` attribute and add the new one, for example:
 
 ----
 $ ldapmodify -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 << EOF
@@ -54,12 +107,21 @@ EOF
 
 Then restart the server.
 
+= Java-based ACL =
+
+The ACLs in ACME and EST subsystems are defined as security constraints in `web.xml`.
+See also:
+
+* link:ACME-ACL[ACME ACL]
+* link:EST-ACL[EST ACL]
+
+The ACL can be customized as follows:
+
+* link:PKI-Server-Subsystem-User-Role-CLI[modifying the user roles] (i.e. the group membership)
+* link:Customizing-PKI-Subsystem[modifying the security constraint in web.xml] (this is not recommended since it might interfere with upgrades)
+
 = See Also =
 
-* link:CA-ACL[CA ACL]
-* link:KRA-ACL[KRA ACL]
-* link:OCSP-ACL[OCSP ACL]
-* link:TKS-ACL[TKS ACL]
-* link:TPS-ACL[TPS ACL]
 * link:Enabling-TPS-Agent-Approval[Enabling TPS Agent Approval]
 * link:REST-API-Authentication[REST API Authentication]
+* link:PKI-Server-Subsystem-ACL-CLI[PKI Server Subsystem ACL CLI]

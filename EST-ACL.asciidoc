@@ -1,0 +1,15 @@
+= Overview =
+
+The ACL in EST is defined as security constraints in link:https://github.com/dogtagpki/pki/blob/master/base/est/webapps/est/WEB-INF/web.xml[web.xml].
+
+= GET /* =
+
+Require TLS for all resources.
+
+= POST /* =
+
+Require authenticated client for POST resources.
+
+= Other HTTP Methods /* =
+
+Reject unused methods.
