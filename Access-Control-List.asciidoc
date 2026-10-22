@@ -1,6 +1,6 @@
 = Overview =
 
-The Access Control List (ACL) defines the operations that can be done by a user against a resource in PKI subsystem.
+An Access Control List (ACL) defines which operations that users can perform against a resource in PKI subsystem.
 
 There are two types of ACL implementations:
 
@@ -9,7 +9,7 @@ There are two types of ACL implementations:
 
 = LDAP-based ACL =
 
-The ACL in CA, KRA, OCSP, TKS, and TPS subsystems is defined as rules stored in LDAP.
+The ACLs in CA, KRA, OCSP, TKS, and TPS subsystems are defined in `resourceACLS` attributes in LDAP.
 See also:
 
 * link:CA-ACL[CA ACL]
@@ -18,7 +18,7 @@ See also:
 * link:TKS-ACL[TKS ACL]
 * link:TPS-ACL[TPS ACL]
 
-Each rule defines whether a user is allowed to execute an operation against a resource:
+Each ACL has the following format:
 
 ----
 <resource>:<comma-separated operations>:<semicolon-separated instructions>:<description>
@@ -31,11 +31,12 @@ The instruction has the following format:
 ----
 
 The expression has the following format:
+
 ----
 <user|group|ipaddress>="<value>"
 ----
 
-Multiple expressions can be joined using OR (`||`) or AND (`&&`) operators to become a single expression:
+Multiple expressions can be joined using OR (`||`) or AND (`&&`) operators to become a single expression, for example:
 
 ----
 <expression> || <expression> && <expression>
@@ -55,26 +56,26 @@ only admins can add, modify, and remove.
 The ACL can be customized as follows:
 
 * link:PKI-Server-Subsystem-User-Role-CLI[modifying the user roles] (i.e. the group membership)
-* modifying the rules in LDAP (this is not recommended since it might interfere with upgrades)
+* modifying the `resourceACLS` attribute in LDAP (this is not recommended since it might interfere with upgrades)
 
 == Default LDAP-based ACL ==
 
-When the subsystem is installed, the default ACL will be stored in the following LDAP entry and each rule will be stored in a separate `resourceACLS` attribute:
+When the subsystem is installed, the default ACLs will be stored in the following LDAP entry in separate `resourceACLS` attributes:
 
 ----
 dn: cn=aclResources,dc=<subsystem>,dc=pki,dc=example,dc=com
 objectClass: top
 objectClass: CertACLS
 cn: aclResources
-resourceACLS: <rule>
-resourceACLS: <rule>
-resourceACLS: <rule>
+resourceACLS: <ACL>
+resourceACLS: <ACL>
+resourceACLS: <ACL>
 ...
 ----
 
 == Displaying LDAP-based ACL ==
 
-To display the current rules, execute an `ldapsearch` command, for example:
+To display the current ACLs, execute an `ldapsearch` command, for example:
 
 ----
 $ ldapsearch -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 \
@@ -83,7 +84,7 @@ $ ldapsearch -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 
 
 == Modifying LDAP-based ACL ==
 
-To modify the rules, execute an `ldapmodify` command to remove the old `resourceACLS` attribute and add the new one, for example:
+To modify an ACL, execute an `ldapmodify` command to remove the old `resourceACLS` attribute and add the new one, for example:
 
 ----
 $ ldapmodify -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 << EOF
@@ -107,7 +108,7 @@ Then restart the server.
 
 = Java-based ACL =
 
-The ACL in ACME and EST subsystems is defined as security constraints in `web.xml`.
+The ACLs in ACME and EST subsystems are defined as security constraints in `web.xml`.
 See also:
 
 * link:ACME-ACL[ACME ACL]
@@ -116,7 +117,7 @@ See also:
 The ACL can be customized as follows:
 
 * link:PKI-Server-Subsystem-User-Role-CLI[modifying the user roles] (i.e. the group membership)
-* link:Customizing-PKI-Subsystem[modifying the security constraints in web.xml] (this is not recommended since it might interfere with upgrades)
+* link:Customizing-PKI-Subsystem[modifying the security constraint in web.xml] (this is not recommended since it might interfere with upgrades)
 
 = See Also =
 
