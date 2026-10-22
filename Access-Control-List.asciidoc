@@ -1,6 +1,7 @@
 = Overview =
 
-An Access Control List (ACL) defines which operations that users can perform against a resource in PKI subsystem.
+PKI subsystems contain resources protected using Access Control Lists (ACLs).
+Each ACL controls which operations that users can perform against a resource.
 
 There are two types of ACL implementations:
 
@@ -18,13 +19,13 @@ See also:
 * link:TKS-ACL[TKS ACL]
 * link:TPS-ACL[TPS ACL]
 
-Each ACL has the following format:
+The ACL has the following format:
 
 ----
-<resource>:<comma-separated operations>:<semicolon-separated instructions>:<description>
+<resource>:<comma-separated operations>:<semicolon-separated rules>:<description>
 ----
 
-The instruction has the following format:
+The rule has the following format:
 
 ----
 <allow|deny> (<comma-separated operations>) <expression>
@@ -36,7 +37,7 @@ The expression has the following format:
 <user|group|ipaddress>="<value>"
 ----
 
-Multiple expressions can be joined using OR (`||`) or AND (`&&`) operators to become a single expression, for example:
+Multiple expressions can be joined using OR (`||`) or AND (`&&`) operator into a single expression, for example:
 
 ----
 <expression> || <expression> && <expression>
@@ -60,7 +61,7 @@ The ACL can be customized as follows:
 
 == Default LDAP-based ACL ==
 
-When the subsystem is installed, the default ACLs will be stored in the following LDAP entry in separate `resourceACLS` attributes:
+When the subsystem is installed, the default ACLs will be stored in the following LDAP entry:
 
 ----
 dn: cn=aclResources,dc=<subsystem>,dc=pki,dc=example,dc=com
