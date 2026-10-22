@@ -29,8 +29,10 @@
 * link:PKI-Server-CA-Authentication-Plugin-CLI[PKI Server CA Authentication Plugin CLI]
 * link:PKI-Server-CA-Authentication-Manager-CLI[PKI Server CA Authentication Manager CLI]
 
-= CA ACL Management =
+= CA Authorization Management =
 
+* link:PKI-Server-Subsystem-Authorization-Plugin-CLI[PKI Server CA Authorization Plugin CLI]
+* link:PKI-Server-Subsystem-Authorization-Manager-CLI[PKI Server CA Authorization Manager CLI]
 * link:PKI-Server-Subsystem-ACL-CLI[PKI Server CA ACL CLI]
 
 = CA Connector Management =
