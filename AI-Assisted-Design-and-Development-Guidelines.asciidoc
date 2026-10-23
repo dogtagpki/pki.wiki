@@ -2,7 +2,7 @@
 Author: Christina Fu (cfu)
 Assisted-by: Claude
 ////
-= AI-Assisted Design & Development Guidelines (Dogtag PKI) =
+= Overview =
 
 _Status: draft. Details to be added as we go. Comments welcome._
 
@@ -10,9 +10,18 @@ AI tools enable rapid code generation, but a structured process still
 matters. Team members should be involved at the design stage, before
 reviewing large PRs of generated code.
 
-*Workflow:* Investigation report -> Design review -> Implementation -> Code review.
+The process has six steps:
 
-== 1. Initial Feature Investigation Report ==
+* Generate an initial feature investigation report.
+* Review the investigation report and agree on an overall architecture,
+  breaking the feature into smaller areas for individual design where
+  needed.
+* Design each area.
+* Review the designs.
+* Develop.
+* Review the code.
+
+== Initial Feature Investigation Report ==
 
 A concise report so the team understands what the feature entails.
 
@@ -32,17 +41,49 @@ A concise report so the team understands what the feature entails.
   Technology Preview first, then one or more follow-on releases up to a fully
   supported (GA) version.
 
-== 2. Design Review ==
+Example prompt:
 
-Implementation begins only after a design document is drafted and reviewed,
-covering:
+....
+Analyze the requirements in ticket <number> and generate an initial
+feature investigation report.
+....
 
-* Feature requirements.
-* High-level architecture.
-* Open questions with resolutions.
-* An *Intent & Rationale* summary (see prompt below).
+== Investigation Report Review ==
 
-== 3. Code Review ==
+The team reviews the investigation report together and:
+
+* Agrees on an overall architecture for the feature.
+* Decides whether the feature should be broken into smaller areas, and if
+  so, assigns each area for individual design.
+
+== Design ==
+
+For each area identified above, produce a design covering:
+
+* Feature requirements for the area.
+* High-level architecture / approach.
+* Code impact: which components or files will be added or modified, and
+  how behavior changes before versus after.
+* Backward compatibility considerations.
+* Open questions to resolve in review.
+
+== Design Review ==
+
+Implementation begins only after each area's design is reviewed. The review:
+
+* Confirms requirements and architecture match the investigation report's
+  scope.
+* Resolves open questions.
+* Captures an *Intent & Rationale* summary (see prompt below) once
+  decisions are locked in.
+
+== Development ==
+
+Implement per the reviewed design(s). The repo's `AGENTS.md` encodes
+conventions (commit style, estimation reuse, proactive security flagging)
+that agents apply automatically during this phase.
+
+== Code Review ==
 
 Put the *Intent & Rationale* summary (see prompt below) in the git commit
 message body, below the subject line, so it stays with the change in git
@@ -59,6 +100,3 @@ reviewer to understand what I was going for and why. Keep it brief, and only
 include what actually shaped the final decisions. Flag anything security- or
 standards-related separately.
 ....
-
-(Effort estimation follows the same model: the principle lives in the repo's
-`AGENTS.md` and agents apply it automatically.)
