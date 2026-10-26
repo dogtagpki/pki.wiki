@@ -3,7 +3,7 @@
 PKI subsystems contain resources protected using Access Control Lists (ACLs).
 Each ACL controls which operations that users can perform against a resource.
 
-There are two types of ACL implementations:
+There are two types of ACL used in PKI:
 
 * LDAP-based ACL
 * Java-based ACL
@@ -79,7 +79,11 @@ resourceACLS: <ACL>
 To display the current ACLs, execute an `ldapsearch` command, for example:
 
 ----
-$ ldapsearch -H ldap://$HOSTNAME:389 -x -D "cn=Directory Manager" -w Secret.123 \
+$ ldapsearch \
+    -H ldap://$HOSTNAME:389 \
+    -x \
+    -D "cn=Directory Manager" \
+    -w Secret.123 \
     -b "cn=aclResources,dc=tps,dc=pki,dc=example,dc=com"
 ----
 
