@@ -57,7 +57,7 @@ only admins can add, modify, and remove.
 The ACL can be customized as follows:
 
 * link:PKI-Server-Subsystem-User-Role-CLI[modifying the user roles] (i.e. the group membership)
-* modifying the `resourceACLS` attribute in LDAP (this is not recommended since it might interfere with upgrades)
+* modifying the `resourceACLS` attributes in LDAP (this is not recommended since it might interfere with upgrades)
 
 == Default LDAP-based ACL ==
 
@@ -122,7 +122,7 @@ See also:
 The ACL can be customized as follows:
 
 * link:PKI-Server-Subsystem-User-Role-CLI[modifying the user roles] (i.e. the group membership)
-* link:Customizing-PKI-Subsystem[modifying the security constraint in web.xml] (this is not recommended since it might interfere with upgrades)
+* link:Customizing-PKI-Subsystem[modifying the security constraints in web.xml] (this is not recommended since it might interfere with upgrades)
 
 = See Also =
 
