@@ -13,8 +13,9 @@ See also link:ACME-Responder-Demo[ACME Responder Demo].
 
 The ACME responder supports the following domain validation methods:
 
-* HTTP-01
-* DNS-01
+* link:ACME-HTTP-01-Challenge[HTTP-01]
+* link:ACME-DNS-01-Challenge[DNS-01]
+* link:ACME-TLS-ALPN-01-Challenge[TLS-ALPN-01] (TBA)
 
 = Supported Deployments =
 
