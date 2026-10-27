@@ -1,0 +1,36 @@
+= Overview =
+
+The ACME Responder supports domain validation using HTTP-01 challenge as described in link:https://datatracker.ietf.org/doc/html/rfc8555[RFC 8555].
+
+= Certbot =
+
+To enroll a certificate with automatic HTTP-01 validation, execute the following command:
+
+```
+$ certbot certonly --standalone \
+    --server http://$HOSTNAME:8080/acme/directory \
+    -d pki.example.com \
+    --preferred-challenges http
+```
+
+To enroll a certificate with manual HTTP-01 validation, execute the following command:
+
+```
+$ certbot certonly --manual \
+    --server http://$HOSTNAME:8080/acme/directory \
+    -d pki.example.com \
+    --preferred-challenges http
+```
+
+Configure the challenge response on a web server as instructed by certbot,
+then check with the following command:
+
+```
+$ curl http://pki.example.com/.well-known/acme-challenge/<token>
+```
+
+Once the challenge response is configured properly, complete the enrollment using certbot.
+
+= See Also =
+
+* link:https://github.com/dogtagpki/pki/blob/master/docs/user/acme/Using_PKI_ACME_Responder_with_Certbot.md[Using PKI ACME Responder with Certbot]
