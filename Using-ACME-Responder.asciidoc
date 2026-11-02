@@ -1,0 +1,33 @@
+= Overview =
+
+This document describes how to use ACME responder.
+
+= Checking ACME Responder Status =
+
+To check the status of the ACME responder, execute the following command:
+
+----
+$ pki acme-info
+  Status: Available
+  Terms of Service: https://www.example.com/acme/tos.pdf
+  Website: https://www.example.com
+  CAA Identities: example.com
+  External Account Required: false
+----
+
+If the services are disabled, the command will show the following result:
+
+----
+$ pki acme-info
+  Status: Unavailable
+----
+
+= Supported ACME Clients =
+
+* link:https://github.com/dogtagpki/pki/blob/master/docs/user/acme/Using_PKI_ACME_Responder_with_Certbot.md[Certbot]
+
+= See Also =
+
+* link:https://github.com/dogtagpki/pki/blob/master/docs/user/acme/Using_PKI_ACME_Responder.md[Using PKI ACME Responder]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/acme/installing-acme-responder.adoc[Installing PKI ACME Responder]
+* link:https://github.com/dogtagpki/pki/blob/master/docs/admin/acme/Managing_PKI_ACME_Responder.md[Managing PKI ACME Responder]
