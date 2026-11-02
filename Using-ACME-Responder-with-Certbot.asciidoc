@@ -50,6 +50,8 @@ $ curl http://pki.example.com/.well-known/acme-challenge/<token>
 
 Once the challenge response is configured properly, complete the enrollment using `certbot`.
 
+See also link:ACME-HTTP-01-Challenge[ACME HTTP-01 Challenge].
+
 == Certificate enrollment with DNS-01 ==
 
 To enroll a certificate with manual DNS-01 validation, execute the following command:
@@ -78,6 +80,8 @@ $ dig _acme-challenge.<DNS name> TXT
 ----
 
 Once the `TXT` record is propagated properly, complete the enrollment using `certbot`.
+
+See also link:https://github.com/dogtagpki/pki/wiki/ACME-DNS-01-Challenge[ACME DNS-01 Challenge].
 
 = Certificate Renewal =
 
