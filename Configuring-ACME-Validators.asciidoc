@@ -1,0 +1,11 @@
+= Overview =
+
+This document describes the process to configure validators for ACME responder.
+The validators configuration is located at `/var/lib/pki/pki-tomcat/conf/acme/validators.conf`.
+
+= Default Validators =
+
+----
+dns-01.class=org.dogtagpki.acme.validator.DNS01Validator
+http-01.class=org.dogtagpki.acme.validator.HTTP01Validator
+----
