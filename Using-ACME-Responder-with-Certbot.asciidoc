@@ -1,20 +1,20 @@
 = Overview =
 
-This document describes how to use the ACME Responder with certbot.
-Note that `certbot` does not accept self-signed CA certificate,
+This document describes how to use the ACME Responder with Certbot.
+Note that Certbot does not accept self-signed CA certificate,
 so the examples below are executed over insecure HTTP connections.
 
 WARNING: Do not use ACME over insecure HTTP connections in production environment.
 
 = Certificate Enrollment =
 
-The ACME Responder supports certificate enrollment using `certbot`.
+The ACME Responder supports certificate enrollment using Certbot.
 The certificate enrollment can be done with either of the following domain validations:
 
 * HTTP-01
 * DNS-01
 
-When enrolling a certificate, `certbot` will try to create an ACME account on the responder,
+When enrolling a certificate, Certbot will try to create an ACME account on the responder,
 unless an account was already created previously.
 
 If a new account is required, enter an email address when asked by certbot
@@ -41,14 +41,14 @@ $ certbot certonly --manual \
     --preferred-challenges http
 ----
 
-Configure the challenge response on a web server as instructed by certbot,
+Configure the challenge response on a web server as instructed by Certbot,
 then check with the following command:
 
 ----
 $ curl http://pki.example.com/.well-known/acme-challenge/<token>
 ----
 
-Once the challenge response is configured properly, complete the enrollment using `certbot`.
+Once the challenge response is configured properly, complete the enrollment using Certbot.
 
 See also link:ACME-HTTP-01-Challenge[ACME HTTP-01 Challenge].
 
@@ -72,14 +72,14 @@ $ certbot certonly --manual \
     --preferred-challenges dns
 ----
 
-Create a `TXT` record in the DNS server as instructed by `certbot`.
-Check the `TXT` record propagation with the following command:
+Create a TXT record in the DNS server as instructed by Certbot.
+Check the TXT record propagation with the following command:
 
 ----
 $ dig _acme-challenge.<DNS name> TXT
 ----
 
-Once the `TXT` record is propagated properly, complete the enrollment using `certbot`.
+Once the TXT record is propagated properly, complete the enrollment using Certbot.
 
 See also link:https://github.com/dogtagpki/pki/wiki/ACME-DNS-01-Challenge[ACME DNS-01 Challenge].
 
