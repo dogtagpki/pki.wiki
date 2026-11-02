@@ -1,0 +1,21 @@
+= Overview =
+
+The ACME Responder supports domain validation using TLS-ALPN-01 challenge as described in link:https://www.rfc-editor.org/info/rfc8737/[RFC 8737].
+
+WARNING: This feature is still under development.
+
+= Workflow =
+
+* The ACME client requests a certificate for a domain from the ACME responder.
+* The ACME responder generates a token and responds with a TLS-ALPN-01 challenge.
+* The ACME client uses the token and the account key to create a key authorization.
+* The ACME client generates a self-signed certificate containing:
+** A `subjectAlternativeName` (SAN) extension specifying the domain.
+** An `acmeIdentifier` extension specifying the key authorization.
+* The ACME client configures an SSL server that supports ALPN with the self-signed certificate.
+* The ACME client notifies the ACME responder that it is ready for validation.
+* The ACME responder connects to the SSL server with ALPN protocol.
+* The SSL server returns the self-signed certificate to the ACME responder.
+* The ACME responder validates the key authorization in the self-signed certificate.
+* The ACME responder issues an actual certificate.
+* The ACME client retrieves the actual certificate.
