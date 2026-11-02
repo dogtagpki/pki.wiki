@@ -4,6 +4,25 @@ The ACME Responder supports domain validation using HTTP-01 challenge as describ
 
 = Workflow =
 
+----
+   +-------------------+                      +-------------------+
+   |                   |--(1) Request Order-->|                   |
+   |    ACME Client    |                      |    ACME Server    |
+   |  (e.g., Certbot)  |<-(2) Challenge Token-|    (e.g., CA)     |
+   +-------------------+                      +-------------------+
+             |                                          |
+     (3) Write Token File                               |
+             v                                          |
+   +-------------------+                                |
+   |    Web Server     |<-------(4) Verify HTTP-01------+
+   | (e.g., Nginx/IIS) |            (Port 80)
+   +-------------------+
+             |
+     (5) Deploy SSL/TLS Cert
+             v
+   [Secured Web Traffic]
+----
+
 * The ACME client requests a certificate for a domain from the ACME responder.
 * The ACME responder generates a token and responds with a HTTP-01 challenge.
 * The ACME client uses the token and the account key to create a key authorization.
