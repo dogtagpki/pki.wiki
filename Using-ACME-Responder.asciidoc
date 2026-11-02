@@ -24,7 +24,7 @@ $ pki acme-info
 
 = Supported ACME Clients =
 
-* link:https://github.com/dogtagpki/pki/blob/master/docs/user/acme/Using_PKI_ACME_Responder_with_Certbot.md[Certbot]
+* link:Using-ACME-Responder-with-Certbot[Certbot]
 
 = See Also =
 
