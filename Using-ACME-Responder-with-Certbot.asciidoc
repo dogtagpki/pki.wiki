@@ -72,7 +72,7 @@ $ certbot certonly --manual \
     --preferred-challenges dns
 ----
 
-Create a `TXT `record in the DNS server as instructed by `certbot`.
+Create a `TXT` record in the DNS server as instructed by `certbot`.
 Check the `TXT` record propagation with the following command:
 
 ----
