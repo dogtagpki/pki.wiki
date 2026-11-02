@@ -33,4 +33,4 @@ Once the TXT record is propagated properly, complete the enrollment using certbo
 
 = See Also =
 
-* link:https://github.com/dogtagpki/pki/blob/master/docs/user/acme/Using_PKI_ACME_Responder_with_Certbot.md[Using PKI ACME Responder with Certbot]
+* link:Using-ACME-Responder-with-Certbot[Using ACME Responder with Certbot]
