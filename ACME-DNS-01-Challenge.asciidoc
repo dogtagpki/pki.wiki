@@ -4,6 +4,22 @@ The ACME Responder supports domain validation using DNS-01 challenge as describe
 
 = Workflow =
 
+----
+   +-------------------+                        +-------------------+
+   |                   |--(1) Request Order---->|                   |
+   |    ACME Client    |                        |    ACME Server    |
+   |  (e.g., Certbot)  |<-(2) Cryptographic-----|    (e.g., CA)     |
+   +-------------------+      Challenge Token   +-------------------+
+             |                                                |
+   (3) Update TXT Record via API                              |
+             v                                                |
+   +-------------------+                                      |
+   |    DNS Provider   |                                      |
+   | (e.g., Cloudflare,|                                      |
+   |  AWS Route 53)    |<-------(4) Perform DNS Lookup--------+
+   +-------------------+       _://yourdomain.com
+----
+
 * The ACME client requests a certificate for a domain from the ACME responder.
 * The ACME responder generates a token and responds with a DNS-01 challenge.
 * The ACME client uses the token and the account key to create a key authorization.
