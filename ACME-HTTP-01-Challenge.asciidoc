@@ -2,6 +2,18 @@
 
 The ACME Responder supports domain validation using HTTP-01 challenge as described in link:https://datatracker.ietf.org/doc/html/rfc8555[RFC 8555].
 
+= Workflow =
+
+* The ACME client requests a certificate for a domain from the ACME responder.
+* The ACME responder generates a token and responds with a HTTP-01 challenge.
+* The ACME client uses the token and the account key to create a key authorization.
+* The ACME client configures a web server that supports HTTP protocol and stores the key authorization.
+* The ACME client notifies the ACME responder that it is ready for validation.
+* The ACME responder connects to the web server using HTTP protocol and retrieves the key authorization.
+* The ACME responder validates the key authorization.
+* The ACME responder issues an actual certificate.
+* The ACME client retrieves the actual certificate.
+
 = Certbot =
 
 To enroll a certificate with automatic HTTP-01 validation, execute the following command:
