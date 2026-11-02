@@ -8,4 +8,5 @@ The validators configuration is located at `/var/lib/pki/pki-tomcat/conf/acme/va
 ----
 dns-01.class=org.dogtagpki.acme.validator.DNS01Validator
 http-01.class=org.dogtagpki.acme.validator.HTTP01Validator
+tls-alpn-01.class=org.dogtagpki.acme.validator.TLSALPN01Validator  # under development
 ----
