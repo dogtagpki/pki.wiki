@@ -12,9 +12,9 @@ WARNING: This feature is still under development.
 * The ACME client generates a self-signed certificate containing:
 ** A `subjectAlternativeName` (SAN) extension specifying the domain.
 ** An `acmeIdentifier` extension specifying the key authorization.
-* The ACME client configures an SSL server that supports ALPN with the self-signed certificate.
+* The ACME client configures a TLS server that supports ALPN protocol and installs the self-signed certificate.
 * The ACME client notifies the ACME responder that it is ready for validation.
-* The ACME responder connects to the SSL server with ALPN protocol.
+* The ACME responder connects to the TLS server with ALPN protocol.
 * The SSL server returns the self-signed certificate to the ACME responder.
 * The ACME responder validates the key authorization in the self-signed certificate.
 * The ACME responder issues an actual certificate.
