@@ -6,6 +6,29 @@ WARNING: This feature is still under development.
 
 = Workflow =
 
+----
+   +-------------------+                         +-------------------+
+   |                   |---(1) Order Request---->|                   |
+   |    ACME Client    |                         |    ACME Server    |
+   |  (e.g., Certbot/  |<--(2) Challenge Token---|    (e.g., CA)     |
+   |   Caddy Agent)    |                         |                   |
+   +-------------------+                         +-------------------+
+             |                                             |
+             |                                             |
+     (3) Configure Temporary                               |
+         Self-Signed Cert                                  |
+             |                                             |
+             v                                             |
+   +-------------------+                                   |
+   |    Web Server     |<---(4) TLS Handshake (Port 443)---+
+   | (e.g., Nginx,     |        ALPN: "acme-tls/1"
+   |  Apache, Caddy)   |
+   +-------------------+
+             |
+   (5) Validation Success
+       & Final Cert Issued
+----
+
 * The ACME client requests a certificate for a domain from the ACME responder.
 * The ACME responder generates a token and responds with a TLS-ALPN-01 challenge.
 * The ACME client uses the token and the account key to create a key authorization.
