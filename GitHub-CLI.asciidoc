@@ -3,6 +3,12 @@
 GitHub repositories can be managed using link:https://cli.github.com/[GitHub CLI].
 On Fedora the CLI is available from the link:https://koji.fedoraproject.org/koji/packageinfo?packageID=34915[gh] package.
 
+= Authentication =
+
+----
+$ gh auth login
+----
+
 = Setting Default Repository =
 
 ----
