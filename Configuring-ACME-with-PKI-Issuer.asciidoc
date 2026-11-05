@@ -5,7 +5,7 @@ to issue certificates using a PKI issuer (i.e. CA).
 It assumes that the CA has been installed as described in
 link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/Installing_CA.md[Installing CA].
 
-= Configuring ACME Issuer =
+= Configuration =
 
 A sample PKI issuer configuration is available at
 link:https://github.com/dogtagpki/pki/blob/master/base/acme/issuer/pki/issuer.conf[/usr/share/pki/acme/issuer/pki/issuer.conf].
@@ -40,21 +40,28 @@ and the password in the *password* parameter.
 
 # Configuring Certificate Profile
 
-To configure the certificate profile to use:
+To configure the ACME issuer to use a specific certificate profile in the CA:
 
 ----
 $ pki-server acme-issuer-mod -Dprofile=<profile ID>
 ----
 
-To enable ECC in `acmeServerCert` profile:
+To allow EC key types update the key constraint in the certificate profile as follows:
 
 ----
-$ sed -i \
-    '/^policyset.serverCertSet.10.constraint.name=Key Constraint/a \
-policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp256=true\
-policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp384=true\
-policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp521=true' \
-    /var/lib/pki/pki-tomcat/conf/ca/profiles/ca/acmeServerCert.cfg
+policyset.serverCertSet.10.constraint.class_id=keyConstraintImpl
+policyset.serverCertSet.10.constraint.name=Key Constraint
+policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp256=true
+policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp384=true
+policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp521=true
+----
+
+To allow EC signatures update the signing algorithm constraint in the certificate profile as follows:
+
+----
+policyset.serverCertSet.8.constraint.class_id=signingAlgConstraintImpl
+policyset.serverCertSet.8.constraint.name=No Constraint
+policyset.serverCertSet.8.constraint.params.signingAlgsAllowed=...,SHA256withEC,SHA384withEC,SHA512withEC,...
 ----
 
 # Configuring CA Authority
