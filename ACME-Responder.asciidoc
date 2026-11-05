@@ -46,7 +46,7 @@ The ACME responder uses a certificate issuer to issue the actual certificates. T
 * link:https://access.redhat.com/documentation/en-us/red_hat_certificate_system[Red Hat Certificate System CA]
 * Local NSS database (experimental)
 
-See also link:https://github.com/dogtagpki/pki/blob/master/docs/installation/acme/Configuring_ACME_Issuer.md[Configuring ACME Issuer].
+See also link:Configuring-ACME-Issuer[Configuring ACME Issuer].
 
 = Supported Authentication/Authorization Realms =
 
