@@ -38,7 +38,26 @@ To use client certificate authentication, specify the client certificate nicknam
 To use basic authentication, specify the username in the *username* parameter
 and the password in the *password* parameter.
 
-## Configuring CA authority
+# Configuring Certificate Profile
+
+To configure the certificate profile to use:
+
+----
+$ pki-server acme-issuer-mod -Dprofile=<profile ID>
+----
+
+To enable ECC in `acmeServerCert` profile:
+
+----
+$ sed -i \
+    '/^policyset.serverCertSet.10.constraint.name=Key Constraint/a \
+policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp256=true\
+policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp384=true\
+policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp521=true' \
+    /var/lib/pki/pki-tomcat/conf/ca/profiles/ca/acmeServerCert.cfg
+----
+
+# Configuring CA Authority
 
 PKI issuer can direct ACME enrollment requests to the specific CA authority.
 The authority can be specified either by using its ID or LDAP DN as part of the
@@ -46,8 +65,7 @@ The authority can be specified either by using its ID or LDAP DN as part of the
 parameters can also be added with the following command:
 
 ----
-$ pki-server acme-issuer-mod --type pki \
-    -Dauthority-id=some-ID
+$ pki-server acme-issuer-mod -Dauthority-id=<authority ID>
 ----
 
 By default PKI issuer does not pass any authority ID or LDAP DN, meaning the
