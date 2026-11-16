@@ -7,27 +7,27 @@ This page describes the process to build packages in a COPR repository (e.g. lin
 
 | apache-parent
 | link:https://src.fedoraproject.org/fork/edewata/rpms/apache-parent/tree/rawhide[edewata/rawhide]
-| The maintainer is unwilling to merge link:https://src.fedoraproject.org/rpms/apache-parent/pull-request/12[PR #12]. The package cannot be built on CentOS 9.
+| The package cannot be built on CentOS 9. The maintainer is unwilling to merge link:https://src.fedoraproject.org/rpms/apache-parent/pull-request/12[PR #12].
 
 | apache-logging-parent
 | link:https://src.fedoraproject.org/rpms/apache-logging-parent/tree/rawhide[fedora/rawhide]
 | The package cannot be built on CentOS 9.
 
 | jboss-parent
-| link:https://src.fedoraproject.org/rpms/jboss-parent/tree/rawhide[fedora/rawhide]
-| The package cannot be built on CentOS 9.
+| link:https://src.fedoraproject.org/rpms/jboss-parent/tree/f44[fedora/f44]
+| The package cannot be built on CentOS 9. The package no longer exists on Fedora 45.
 
 | jdeparser
-| link:https://src.fedoraproject.org/rpms/jdeparser/tree/rawhide[fedora/rawhide]
-| The package cannot be built on CentOS 9.
+| link:https://src.fedoraproject.org/rpms/jdeparser/tree/f44[fedora/f44]
+| The package cannot be built on CentOS 9. The package no longer exists on Fedora 45.
 
 | jboss-logging
-| link:https://src.fedoraproject.org/rpms/jboss-logging/tree/rawhide[fedora/rawhide]
-| The package cannot be built on CentOS 9.
+| link:https://src.fedoraproject.org/rpms/jboss-logging/tree/f44[fedora/f44]
+| The package cannot be built on CentOS 9. The package no longer exists on Fedora 45.
 
 | jboss-logging-tools
-| link:https://src.fedoraproject.org/rpms/jboss-logging-tools/tree/rawhide[fedora/rawhide]
-| The package cannot be built on CentOS 9.
+| link:https://src.fedoraproject.org/rpms/jboss-logging-tools/tree/f44[fedora/f44]
+| The package cannot be built on CentOS 9. The package no longer exists on Fedora 45.
 
 | jboss-jaxrs-2.0-api
 | link:https://src.fedoraproject.org/rpms/jboss-jaxrs-2.0-api/tree/rawhide[fedora/rawhide]
