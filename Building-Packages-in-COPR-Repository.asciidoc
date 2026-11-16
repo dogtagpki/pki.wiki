@@ -30,8 +30,8 @@ This page describes the process to build packages in a COPR repository (e.g. lin
 | The package cannot be built on CentOS 9. The package no longer exists on Fedora 45.
 
 | jboss-jaxrs-2.0-api
-| link:https://src.fedoraproject.org/rpms/jboss-jaxrs-2.0-api/tree/rawhide[fedora/rawhide]
-| The package cannot be built on CentOS 9.
+| link:https://src.fedoraproject.org/rpms/jboss-jaxrs-2.0-api/tree/f44[fedora/f44]
+| The package cannot be built on CentOS 9. The package no longer exists on Fedora 45.
 
 | replacer
 | link:https://src.fedoraproject.org/fork/edewata/rpms/replacer/tree/rawhide[edewata/rawhide]
