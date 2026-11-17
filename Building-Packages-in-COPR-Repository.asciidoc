@@ -66,12 +66,12 @@ This page describes the process to build packages in a COPR repository (e.g. lin
 | The package cannot be built on CentOS 9.
 
 | jackson-jaxrs-providers
-| link:https://src.fedoraproject.org/rpms/jackson-jaxrs-providers/tree/rawhide[fedora/rawhide]
-| The package cannot be built on CentOS 9.
+| link:https://src.fedoraproject.org/rpms/jackson-jaxrs-providers/tree/f44[fedora/f44]
+| The package cannot be built on CentOS 9. The package no longer exists on Fedora 45.
 
 | resteasy
-| link:https://src.fedoraproject.org/rpms/resteasy/tree/rawhide[fedora/rawhide]
-| The package cannot be built on CentOS 9. The package also cannot be built on Fedora 44 or later due to unavailability of Java 21 and incompatibility with Java 25.
+| link:https://src.fedoraproject.org/rpms/resteasy/tree/f44[fedora/f44]
+| The package cannot be built on CentOS 9. The package no longer exists on Fedora 45. The package also cannot be built on Fedora 44 or later due to unavailability of Java 21 and incompatibility with Java 25.
 
 | jss
 | link:https://github.com/dogtagpki/jss[upstream/master]
