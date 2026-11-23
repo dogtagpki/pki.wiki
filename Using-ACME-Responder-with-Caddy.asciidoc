@@ -21,4 +21,5 @@ www.example.com {
 
 = See Also =
 
+* link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/acme-caddy-test.yml[ACME Test with Caddy]
 * link:https://caddyserver.com/docs/automatic-https#tls-alpn-challenge[Caddy: TLS-ALPN challenge]
