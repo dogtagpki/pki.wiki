@@ -4,6 +4,34 @@ This document describes how to use the ACME Responder with Caddy.
 
 WARNING: This page is still under development.
 
+= Certificate Enrollment =
+
+The ACME Responder has been tested for certificate enrollment with Caddy using the following domain validations:
+
+* HTTP-01
+* TLS-ALPN-01
+
+So far it has only been tested with ECC.
+
+See link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/acme-caddy-test.yml[ACME tests with Caddy].
+
+= Prerequisites =
+
+* link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-ecc.adoc[Install CA with ECC]
+* link:https://github.com/dogtagpki/pki/wiki/Installing-ACME-Responder[Install ACME responder]
+
+= Configuring ACME Certificate Profile =
+
+Update `/var/lib/pki/pki-tomcat/conf/ca/profiles/ca/acmeServerCert.cfg` to allow EC keys:
+
+----
+policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp256=true
+policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp384=true
+policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp521=true
+----
+
+Then restart the CA.
+
 = Configuration =
 
 Caddy configuration is located at `/etc/caddy/Caddyfile`:
