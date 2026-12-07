@@ -30,20 +30,56 @@ policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp384=true
 policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp521=true
 ----
 
-Then restart the CA.
+Then restart the CA server.
 
-= Configuration =
+= Configuring ACME Domain Validator =
+
+Update `/var/lib/pki/pki-tomcat/conf/acme/validators.conf` to enable TLS-ALPN-01 validator:
+
+----
+dns-01.class=org.dogtagpki.acme.validator.DNS01Validator
+http-01.class=org.dogtagpki.acme.validator.HTTP01Validator
+tls-alpn-01.class=org.dogtagpki.acme.validator.TLSALPN01Validator
+----
+
+Then restart the ACME responder.
+
+= Configuring Caddy =
+
+Install CA signing certificate:
+
+----
+$ cp ca_signing.crt /etc/caddy
+----
+
+Create log folder:
+
+----
+$ mkdir -p /var/log/caddy
+$ chown caddy:caddy /var/log/caddy
+----
 
 Caddy configuration is located at `/etc/caddy/Caddyfile`:
 
 ----
 {
-    acme_ca https://pki.example.com
-    acme_ca_root /etc/caddy/ca_signing.crt
+    cert_issuer acme {
+        dir https://pki.example.com:8443/acme/directory
+        trusted_roots /etc/caddy/ca_signing.crt
+
+        # specify disable_http_challenge or disable_tlsalpn_challenge
+        # to test a specific domain validator
+    }
+    key_type p256
 }
 
-www.example.com {
-    respond "Hello, world!"
+caddy.example.com {
+    root * /usr/share/caddy
+    file_server
+
+    log {
+        output file /var/log/caddy/access.log
+    }
 }
 ----
 
