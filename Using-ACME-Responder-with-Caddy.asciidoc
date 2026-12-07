@@ -4,6 +4,8 @@ This document describes how to use the ACME Responder with Caddy.
 
 WARNING: This page is still under development.
 
+**Availability:** Since PKI 12.0.
+
 = Certificate Enrollment =
 
 The ACME Responder has been tested for certificate enrollment with Caddy using the following domain validations:
@@ -15,12 +17,12 @@ So far it has only been tested with ECC.
 
 See link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/acme-caddy-test.yml[ACME tests with Caddy].
 
-= Prerequisites =
+== Prerequisites ==
 
 * link:https://github.com/dogtagpki/pki/blob/master/docs/installation/ca/installing-ca-with-ecc.adoc[Install CA with ECC]
 * link:https://github.com/dogtagpki/pki/wiki/Installing-ACME-Responder[Install ACME responder]
 
-= Configuring ACME Certificate Profile =
+== Configuring ACME Certificate Profile ==
 
 Update `/var/lib/pki/pki-tomcat/conf/ca/profiles/ca/acmeServerCert.cfg` to allow EC keys:
 
@@ -32,7 +34,7 @@ policyset.serverCertSet.10.constraint.params.allowedKeys.EC.nistp521=true
 
 Then restart the CA server.
 
-= Configuring ACME Domain Validator =
+== Configuring ACME Domain Validator ==
 
 Update `/var/lib/pki/pki-tomcat/conf/acme/validators.conf` to enable TLS-ALPN-01 validator:
 
@@ -44,7 +46,7 @@ tls-alpn-01.class=org.dogtagpki.acme.validator.TLSALPN01Validator
 
 Then restart the ACME responder.
 
-= Configuring Caddy =
+== Configuring Caddy ==
 
 Install CA signing certificate:
 
@@ -83,7 +85,7 @@ caddy.example.com {
 }
 ----
 
-= Starting Caddy =
+== Starting Caddy ==
 
 Start Caddy with the following command:
 
@@ -93,7 +95,7 @@ $ systemctl start caddy
 
 It should automatically perform a certificate enrollment using the configured domain validation.
 
-= Verifying Certificate Chain =
+== Verifying Certificate Chain ==
 
 Verify the certificate chain with the following command:
 
