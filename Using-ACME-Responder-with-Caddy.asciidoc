@@ -83,6 +83,26 @@ caddy.example.com {
 }
 ----
 
+= Starting Caddy =
+
+Start Caddy with the following command:
+
+----
+$ systemctl start caddy
+----
+
+It should automatically perform a certificate enrollment using the configured domain validation.
+
+= Verifying Certificate Chain =
+
+Verify the certificate chain with the following command:
+
+----
+$ openssl s_client \
+    -connect caddy.example.com:443 \
+    -showcerts
+----
+
 = See Also =
 
 * link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/acme-caddy-test.yml[ACME Test with Caddy]
