@@ -62,10 +62,8 @@ $ curl http://pki.example.com/.well-known/acme-challenge/<token>
 
 Once the challenge response is configured properly, complete the enrollment using certbot.
 
+See link:Using-ACME-Responder-with-Certbot[Using ACME Responder with Certbot].
+
 = Using HTTP-01 Challenge with Caddy =
 
 See link:Using-ACME-Responder-with-Caddy[Using ACME Responder with Caddy].
-
-= See Also =
-
-* link:Using-ACME-Responder-with-Certbot[Using ACME Responder with Certbot]
