@@ -45,7 +45,10 @@ WARNING: This feature is still under development.
 * The ACME responder issues an actual certificate.
 * The ACME client retrieves the actual certificate.
 
+= Using Caddy with TLS-ALPN-1 Challenge =
+
+See link:Using-ACME-Responder-with-Caddy[Using ACME Responder with Caddy].
+
 = See Also =
 
 * link:https://github.com/dogtagpki/pki/blob/master/docs/admin/acme/Configuring-ACME-Validators.adoc[Configuring ACME Validators]
-* link:Using-ACME-Responder-with-Caddy[Using ACME Responder with Caddy]
