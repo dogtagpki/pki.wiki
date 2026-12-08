@@ -2,8 +2,6 @@
 
 The ACME Responder supports domain validation using TLS-ALPN-01 challenge as described in link:https://www.rfc-editor.org/info/rfc8737/[RFC 8737].
 
-WARNING: This feature is still under development.
-
 **Availability:** PKI 12.0.
 
 = Workflow =
