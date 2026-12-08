@@ -106,6 +106,5 @@ $ openssl s_client \
 
 = See Also =
 
-* link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/acme-caddy-test.yml[ACME Test with Caddy]
 * link:https://caddyserver.com/docs/caddyfile/directives/tls[Caddy: TLS Configuration]
 * link:https://caddyserver.com/docs/automatic-https[Caddy: Automatic HTTPS]
