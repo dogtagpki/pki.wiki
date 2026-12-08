@@ -1,0 +1,23 @@
+= Overview =
+
+This page describes the process to upgrade an older PKI database into a PKI 12.0 database.
+
+= Adding acmeChallengeTlsAlpn01 =
+
+----
+$ ldapmodify -H ldap://pki.example.com:389 \
+    -D "cn=Directory Manager" \
+    -W << EOF
+dn: cn=schema
+changetype: modify
+add: objectClasses
+objectClasses: ( acmeChallengeTlsAlpn01-oid NAME 'acmeChallengeTlsAlpn01'
+  SUP acmeChallenge
+  STRUCTURAL
+  MUST acmeToken )
+EOF
+----
+
+= See Also =
+
+* link:https://github.com/dogtagpki/pki/blob/master/docs/admin/acme/Configuring-ACME-Validators.adoc[Configuring ACME Validators]
