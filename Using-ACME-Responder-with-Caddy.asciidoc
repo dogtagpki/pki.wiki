@@ -2,8 +2,6 @@
 
 This document describes how to use the ACME Responder with Caddy.
 
-WARNING: This page is still under development.
-
 **Availability:** Since PKI 12.0.
 
 = Certificate Enrollment =
@@ -69,8 +67,9 @@ Caddy configuration is located at `/etc/caddy/Caddyfile`:
         dir https://pki.example.com:8443/acme/directory
         trusted_roots /etc/caddy/ca_signing.crt
 
-        # specify disable_http_challenge or disable_tlsalpn_challenge
-        # to test a specific domain validator
+        # Optional, disable unneeded domain validators:
+        # disable_http_challenge
+        # disable_tlsalpn_challenge
     }
     key_type p256
 }
@@ -108,4 +107,5 @@ $ openssl s_client \
 = See Also =
 
 * link:https://github.com/dogtagpki/pki/blob/master/.github/workflows/acme-caddy-test.yml[ACME Test with Caddy]
-* link:https://caddyserver.com/docs/automatic-https#tls-alpn-challenge[Caddy: TLS-ALPN challenge]
+* link:https://caddyserver.com/docs/caddyfile/directives/tls[Caddy: TLS Configuration]
+* link:https://caddyserver.com/docs/automatic-https[Caddy: Automatic HTTPS]
