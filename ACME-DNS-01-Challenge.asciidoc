@@ -59,6 +59,4 @@ $ dig _acme-challenge.<DNS name> TXT
 
 Once the TXT record is propagated properly, complete the enrollment using certbot.
 
-= See Also =
-
-* link:Using-ACME-Responder-with-Certbot[Using ACME Responder with Certbot]
+See link:Using-ACME-Responder-with-Certbot[Using ACME Responder with Certbot].
