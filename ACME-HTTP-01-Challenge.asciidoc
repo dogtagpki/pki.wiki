@@ -33,7 +33,7 @@ The ACME Responder supports domain validation using HTTP-01 challenge as describ
 * The ACME responder issues an actual certificate.
 * The ACME client retrieves the actual certificate.
 
-= Certbot =
+= Using Certbot with HTTP-01 Challenge =
 
 To enroll a certificate with automatic HTTP-01 validation, execute the following command:
 
