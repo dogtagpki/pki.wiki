@@ -30,7 +30,7 @@ The ACME Responder supports domain validation using DNS-01 challenge as describe
 * The ACME responder issues an actual certificate.
 * The ACME client retrieves the actual certificate.
 
-= Certbot =
+= Using Certbot with DNS-01 Challenge =
 
 To enroll a certificate with manual DNS-01 validation, execute the following command:
 
